@@ -147,6 +147,20 @@ td,th{padding:10px 14px;text-align:left;border-bottom:1px solid #ffffff22}
 details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:10px 0}
 summary{font-weight:700;cursor:pointer}details p{margin:10px 0 0;color:var(--mut)}
 footer{background:var(--navy);color:#b9c8d8;padding:40px 0;font-size:.9rem}footer .brand{color:#fff;margin-bottom:12px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:26px}
+@media(max-width:700px){.modes{grid-template-columns:1fr}}
+.mc{font:inherit;text-align:left;background:#fff;border:2px solid var(--line);border-radius:22px;padding:22px;cursor:pointer;display:flex;flex-direction:column;gap:4px;color:var(--navy);transition:border-color .15s,box-shadow .15s}
+.mc[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 4px #0fb5a633}
+.mc .ic{font-size:2rem}.mc b{font-size:1.3rem}.mc span:last-child{color:var(--mut)}
+.rt0{font-size:1.25rem;margin:26px 0 10px}
+.setc{display:flex;gap:10px;flex-wrap:wrap}
+.sc{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 16px;display:flex;gap:8px;align-items:center;cursor:pointer}
+.sc:has(input:checked){border-color:var(--teal)}
+.guide{background:#fff;border:1px solid var(--line);border-left:8px solid var(--teal);border-radius:14px;padding:14px 18px;margin:14px 0;font-size:.95rem}
+.fl{font-size:.9rem;color:var(--mut)}
+.pvw{position:relative;width:min(100%,calc(68vh*var(--ar,.56)));margin:0 auto;background:#000;border-radius:16px;overflow:hidden}
+.pvw video{display:block;width:100%;height:auto}.pvw canvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+.pctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin-top:12px}.pctl .ghost2{margin:0}.pctl label{display:flex;gap:6px;align-items:center}
 </style>
 </head>
 <body id="top">
@@ -208,22 +222,27 @@ footer{background:var(--navy);color:#b9c8d8;padding:40px 0;font-size:.9rem}foote
 
 <section class="sec alt" id="analitza"><div class="w">
  <h2 data-t="tool_t"></h2><p class="sub" data-t="tool_s"></p>
- <div class="form">
-  <label><span data-t="f_act"></span><select id="act"><option value="0" data-t="o_walk"></option><option value="1" data-t="o_run"></option><option value="2" data-t="o_both"></option></select></label>
-  <label><span data-t="f_age"></span><input type="number" id="age" min="8" max="99" data-ph="ph_age"></label>
-  <label><span data-t="f_sex"></span><select id="sex"><option value="" data-t="o_none"></option><option value="f" data-t="o_f"></option><option value="m" data-t="o_m"></option></select></label>
-  <label><span data-t="f_h"></span><input type="number" id="h" min="100" max="230"></label>
-  <label><span data-t="f_wt"></span><input type="number" id="wt" min="20" max="250"></label>
-  <div></div>
-  <div class="full"><span style="font-size:.9rem;color:var(--mut)" data-t="f_pain"></span><div class="checks" id="mols"></div></div>
-  <div class="full checks"><label><input type="checkbox" id="prev"><span data-t="c_prev"></span></label><label><input type="checkbox" id="long"><span data-t="c_long"></span></label></div>
+ <div class="modes" id="modes">
+  <button class="mc" data-m="0" aria-pressed="false"><span class="ic">🚶</span><b data-t="m_walk"></b><span data-t="m_walk_p"></span></button>
+  <button class="mc" data-m="1" aria-pressed="false"><span class="ic">🏃</span><b data-t="m_run"></b><span data-t="m_run_p"></span></button>
  </div>
- <div class="stage" id="stage"></div>
- <p class="tips" data-t="tips"></p>
- <div class="consent"><label><input type="checkbox" id="ok1"><span data-t="ok1"></span></label><label id="tut" style="display:none"><input type="checkbox" id="ok2"><span data-t="ok2"></span></label></div>
- <button class="btn" id="go" disabled data-t="go"></button>
- <div class="bar" id="bar"><i id="pg"></i></div><div id="st"></div>
-
+ <div id="flow" style="display:none">
+  <h3 class="rt0" id="ftit"></h3>
+  <div id="forms"></div>
+  <h3 class="rt0" data-t="f_set"></h3><div class="setc" id="setc"></div>
+  <p class="guide" id="guide"></p>
+  <div class="stage" id="stage"></div>
+  <div class="consent"><label><input type="checkbox" id="ok1"><span data-t="ok1"></span></label><label id="tut" style="display:none"><input type="checkbox" id="ok2"><span data-t="ok2"></span></label></div>
+  <button class="btn" id="go" disabled data-t="go"></button> <span id="need" class="src" data-t="need_t" style="display:none"></span>
+  <div class="bar" id="bar"><i id="pg"></i></div><div id="st"></div>
+  <div id="player" style="display:none">
+   <h3 class="rt0" data-t="pl_t"></h3>
+   <div class="tabs" id="ptabs"></div>
+   <div class="pvw" id="pvw"><video id="pv" muted playsinline controls></video><canvas id="pcv"></canvas></div>
+   <div class="pctl"><span data-t="spd"></span><button class="ghost2" data-s=".25">0.25×</button><button class="ghost2" data-s=".5">0.5×</button><button class="ghost2" data-s="1">1×</button><label><input type="checkbox" id="ovl" checked><span data-t="ovl"></span></label><button class="ghost2" id="exp" data-t="exp"></button></div>
+   <p class="src" id="exps" style="text-align:center"></p>
+  </div>
+ </div>
  <div id="res">
   <h3 class="rt" data-t="r_title"></h3>
   <div class="top"><div class="ring" id="ring"><span id="sc"></span></div><div style="flex:1;min-width:240px"><b id="verd" style="font-size:1.3rem"></b><p id="sumy" style="margin:4px 0;color:var(--mut)"></p><div class="chips" id="okc"></div></div></div>
@@ -497,23 +516,41 @@ q4:["Serveix per a córrer?","¿Sirve para correr?","Does it work for running?"]
 q5:["Puc fer-ho si sóc menor?","¿Puedo hacerlo si soy menor?","Can I use it if I am a minor?"],a5:["Sí, amb l'autorització d'un pare, mare o tutor (cal marcar-ho abans d'analitzar).","Sí, con la autorización de un padre, madre o tutor (hay que marcarlo antes de analizar).","Yes, with permission from a parent or guardian (tick it before analysing)."]
 });
 
+Object.assign(D,{
+lead:["Tria si vols analitzar caminar o córrer, puja un vídeo lateral i un de posterior, i PasÒptim mesura la teva tècnica, dibuixa els angles sobre el vídeo, t'ensenya exercicis i t'orienta sobre el calçat. Directe al navegador, sense instal·lar res.","Elige si quieres analizar caminar o correr, sube un vídeo lateral y uno posterior, y PasÒptim mide tu técnica, dibuja los ángulos sobre el vídeo, te enseña ejercicios y te orienta sobre el calzado. Directo en el navegador, sin instalar nada.","Choose whether to analyse walking or running, upload a side and a rear video, and PasÒptim measures your technique, draws the angles over the video, teaches you exercises and guides you on footwear. Right in your browser, nothing to install."],
+st2_p:["Un vídeo lateral i un de posterior de 5–20 s. El frontal és opcional. A terra o a la cinta.","Un vídeo lateral y uno posterior de 5–20 s. El frontal es opcional. En el suelo o en la cinta.","A 5–20 s side video and rear video. The front one is optional. On the ground or on a treadmill."],
+a4:["Sí. Tria el mode Córrer: té el seu formulari, la seva guia de gravació i uns llindars propis, que són provisionals i s'han de validar amb la prova pilot.","Sí. Elige el modo Correr: tiene su formulario, su guía de grabación y unos umbrales propios, que son provisionales y deben validarse con la prueba piloto.","Yes. Choose Running mode: it has its own form, recording guide and thresholds, which are provisional and need validating in the pilot."],
+tool_s:["Tria què vols analitzar. Cada prova té el seu formulari, la seva guia de gravació i els seus llindars. Tot passa al teu dispositiu.","Elige qué quieres analizar. Cada prueba tiene su formulario, su guía de grabación y sus umbrales. Todo ocurre en tu dispositivo.","Choose what to analyse. Each test has its own form, recording guide and thresholds. Everything happens on your device."],
+v_side:["Vídeo lateral (obligatori)","Vídeo lateral (obligatorio)","Side video (required)"],v_back:["Vídeo posterior (obligatori)","Vídeo posterior (obligatorio)","Rear video (required)"],v_front:["Vídeo frontal (opcional)","Vídeo frontal (opcional)","Front video (optional)"],
+need_t:["Cal el vídeo lateral i el posterior per poder analitzar.","Hacen falta el vídeo lateral y el posterior para poder analizar.","The side and rear videos are required to analyse."],
+m_walk:["Caminar","Caminar","Walking"],m_walk_p:["Marxa diària: passeig, feina o ritme normal.","Marcha diaria: paseo, trabajo o ritmo normal.","Everyday walking: strolling, work or normal pace."],
+m_run:["Córrer","Correr","Running"],m_run_p:["Cursa: més impacte i cadència, amb llindars propis.","Carrera: más impacto y cadencia, con umbrales propios.","Running: higher impact and cadence, with its own thresholds."],
+ft_w:["Formulari per a caminar","Formulario para caminar","Walking form"],ft_r:["Formulari per a córrer","Formulario para correr","Running form"],
+f_hrs:["Hores caminant al dia","Horas caminando al día","Hours walking per day"],hrs1:["Menys d'1 h","Menos de 1 h","Under 1 h"],hrs2:["1–3 h","1–3 h","1–3 h"],hrs3:["Més de 3 h","Más de 3 h","Over 3 h"],
+f_lvl:["Nivell","Nivel","Level"],lvl1:["Novell","Novato","Beginner"],lvl2:["Recreatiu","Recreativo","Recreational"],lvl3:["Competitiu","Competitivo","Competitive"],
+f_km:["Quilòmetres per setmana","Kilómetros por semana","Kilometres per week"],km1:["Menys de 10","Menos de 10","Under 10"],km2:["10–30","10–30","10–30"],km3:["30–60","30–60","30–60"],km4:["Més de 60","Más de 60","Over 60"],
+f_sfc:["Superfície habitual","Superficie habitual","Usual surface"],sf1:["Asfalt","Asfalto","Asphalt"],sf2:["Pista","Pista","Track"],sf3:["Terra o muntanya","Tierra o montaña","Trail or mountain"],
+f_set:["On gravaràs els vídeos?","¿Dónde grabarás los vídeos?","Where will you record the videos?"],
+set_w0:["Terra: carrer o passadís","Suelo: calle o pasillo","Ground: street or corridor"],set_w1:["Cinta de caminar","Cinta de caminar","Treadmill"],set_r0:["Pista o carrer","Pista o calle","Track or street"],set_r1:["Cinta de córrer","Cinta de correr","Treadmill"],
+f_mode:["Prova","Prueba","Test"],
+g_w0:["Terra: posa el mòbil fix a l'alçada del maluc, a 3–4 m del camí. Lateral: camina de costat a la càmera uns 5 passos seguits. Posterior: camina allunyant-te de la càmera, centrat. Cos sencer visible.","Suelo: coloca el móvil fijo a la altura de la cadera, a 3–4 m del recorrido. Lateral: camina de lado a la cámara unos 5 pasos seguidos. Posterior: camina alejándote de la cámara, centrado. Cuerpo entero visible.","Ground: fix the phone at hip height, 3–4 m from the path. Side: walk across the frame for about 5 consecutive steps. Rear: walk away from the camera, centred. Whole body visible."],
+g_w1:["Cinta de caminar: càmera fixa a l'alçada del maluc. Lateral: a 2 m al costat de la cinta. Posterior: a 2 m darrere, centrada. Camina uns 20 s a ritme còmode, sense agafar-te a les barres.","Cinta de caminar: cámara fija a la altura de la cadera. Lateral: a 2 m al lado de la cinta. Posterior: a 2 m detrás, centrada. Camina unos 20 s a ritmo cómodo, sin agarrarte a las barras.","Treadmill: fix the camera at hip height. Side: 2 m to the side of the belt. Rear: 2 m behind, centred. Walk for about 20 s at a comfortable pace without holding the rails."],
+g_r0:["Pista o carrer: grava a 60 fps o més (càmera lenta, si pots), mòbil fix a l'alçada del maluc, a 4–5 m. Lateral: corre de costat a la càmera 4–6 passos. Posterior: corre allunyant-te, centrat. Cos sencer visible i bona llum.","Pista o calle: graba a 60 fps o más (cámara lenta, si puedes), móvil fijo a la altura de la cadera, a 4–5 m. Lateral: corre de lado a la cámara 4–6 pasos. Posterior: corre alejándote, centrado. Cuerpo entero visible y buena luz.","Track or street: record at 60 fps or more (slow motion if possible), phone fixed at hip height, 4–5 m away. Side: run across the frame for 4–6 steps. Rear: run away from the camera, centred. Whole body visible and good light."],
+g_r1:["Cinta de córrer: grava a 60 fps o més, càmera fixa a l'alçada del maluc. Lateral: a 2–3 m al costat. Posterior: a 2–3 m darrere, centrada. Corre uns 20 s a ritme còmode i constant, sense agafar-te.","Cinta de correr: graba a 60 fps o más, cámara fija a la altura de la cadera. Lateral: a 2–3 m al lado. Posterior: a 2–3 m detrás, centrada. Corre unos 20 s a ritmo cómodo y constante, sin agarrarte.","Treadmill: record at 60 fps or more, camera fixed at hip height. Side: 2–3 m to the side. Rear: 2–3 m behind, centred. Run for about 20 s at a comfortable, steady pace without holding on."],
+pl_t:["Vídeo analitzat amb angles","Vídeo analizado con ángulos","Analysed video with angles"],
+pl_live:["Analitzant en directe: veuràs els angles dibuixats sobre el teu vídeo.","Analizando en directo: verás los ángulos dibujados sobre tu vídeo.","Analysing live: you will see the angles drawn over your video."],
+spd:["Velocitat","Velocidad","Speed"],ovl:["Mostra els angles","Mostrar los ángulos","Show angles"],
+exp:["Descarrega el vídeo amb angles","Descargar el vídeo con ángulos","Download video with angles"],exp_no:["El teu navegador no permet gravar el vídeo.","Tu navegador no permite grabar el vídeo.","Your browser cannot record the video."],exp_run:["Gravant el vídeo… espera que acabi la reproducció.","Grabando el vídeo… espera a que termine la reproducción.","Recording the video… wait for playback to finish."],exp_done:["Vídeo descarregat.","Vídeo descargado.","Video downloaded."],
+ov_trunk:["Tronc","Tronco","Trunk"],ov_knee:["Genoll","Rodilla","Knee"],ov_step:["Pas","Paso","Step"],ov_pelv:["Pelvis","Pelvis","Pelvis"],ov_sh:["Espatlles","Hombros","Shoulders"],ov_val:["Valg","Valgo","Valgus"],ov_heel:["Taló","Talón","Heel"],
+sh_km:["Amb molts quilòmetres per setmana, alterna dues parelles de sabatilles i vigila el desgast.","Con muchos kilómetros por semana, alterna dos pares de zapatillas y vigila el desgaste.","With high weekly mileage, rotate two pairs of shoes and watch for wear."],
+th_run:["Els llindars del mode córrer són provisionals: s'han de validar amb la prova pilot i un professional.","Los umbrales del modo correr son provisionales: deben validarse con la prueba piloto y un profesional.","Running-mode thresholds are provisional: they need validating in the pilot and with a professional."]
+});
+
 async function load(){
  M={...(await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs"))};
  const fs=await M.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
  const o=d=>({baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",delegate:d},runningMode:"VIDEO",numPoses:1});
  try{M.lmk=await M.PoseLandmarker.createFromOptions(fs,o("GPU"))}catch(e){M.lmk=await M.PoseLandmarker.createFromOptions(fs,o("CPU"))}}
-function run(k,prog){return new Promise(async res=>{
- const v=$("#v_"+k),c=$("#c_"+k),x=c.getContext("2d"),du=new M.DrawingUtils(x),fr=[];let last=-1;
- c.width=v.videoWidth;c.height=v.videoHeight;v.controls=false;v.currentTime=0;v.playbackRate=1;
- v.onended=()=>{v.controls=true;x.clearRect(0,0,c.width,c.height);res({fr,W:v.videoWidth,H:v.videoHeight})};
- const loop=()=>{if(v.ended)return;
-  if(v.currentTime!==last){last=v.currentTime;ts=Math.max(ts+1,performance.now()|0);
-   const l=M.lmk.detectForVideo(v,ts).landmarks[0];x.clearRect(0,0,c.width,c.height);
-   if(l){du.drawConnectors(l,M.PoseLandmarker.POSE_CONNECTIONS,{color:"#ffffffcc",lineWidth:3});du.drawLandmarks(l,{color:"#2447f5",radius:3});fr.push({t:last,lm:l})}
-   prog(last/v.duration)}
-  requestAnimationFrame(loop)};
- await v.play();loop()})}
-
 /* ---------- càlculs ---------- */
 const vis=(l,ids)=>ids.every(i=>(l[i].visibility??1)>.5);
 const q=(a,p)=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);return s[Math.floor(p*(s.length-1))]};
@@ -558,14 +595,43 @@ function back({fr,W,H}){const e=[[],[]];
 try{LI=+localStorage.getItem("pl")||0}catch(e){}
 const t=k=>D[k][LI];
 const st=k=>{sk=k;$("#st").textContent=k?t(k):""};
-const have={};
-$("#stage").innerHTML=["front","side","back"].map(k=>`<div class="slot"><b data-t="v_${k}"></b><small data-t="s_${k}"></small><br><label class="pick"><span data-t="pick"></span><input type="file" id="f_${k}" accept="video/*"></label><div class="vw" id="w_${k}"><video id="v_${k}" muted playsinline controls></video><canvas id="c_${k}"></canvas></div></div>`).join("");
-$("#mols").innerHTML=Object.keys(Z).map(z=>`<label><input type="checkbox" class="mol" value="${z}"><span data-t="m_${z}"></span></label>`).join("");
+const have={},urls={};let MODE=-1,SET=0;
 const li=a=>"<ul>"+a.map(s=>"<li>"+s+"</li>").join("")+"</ul>";
+const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
+
+/* llindars: el mode córrer en té de propis (provisionals) */
+const TH={1:{cad:{a:160,b:150},fwd:{a:15,b:20},rom:{a:80,b:65},over:{a:.6,b:.8},valgus:{a:.08,b:.12}}};
+const thr=(k,m=MODE)=>({...K[k],...((TH[m]||{})[k]||{})});
+
+/* ---------- formularis separats ---------- */
+const selH=(id,keys,lab)=>`<label><span data-t="${lab}"></span><select id="${id}">${keys.map((k,i)=>`<option value="${i}" data-t="${k}"></option>`).join("")}</select></label>`;
+function formHTML(m){
+ const ex=m?selH("lvl"+m,["lvl1","lvl2","lvl3"],"f_lvl")+selH("km"+m,["km1","km2","km3","km4"],"f_km")+selH("sfc"+m,["sf1","sf2","sf3"],"f_sfc"):selH("hrs"+m,["hrs1","hrs2","hrs3"],"f_hrs");
+ return `<div class="form" id="fm${m}" style="display:none">
+ <label><span data-t="f_age"></span><input type="number" id="age${m}" min="8" max="99" data-ph="ph_age"></label>
+ <label><span data-t="f_sex"></span><select id="sex${m}"><option value="" data-t="o_none"></option><option value="f" data-t="o_f"></option><option value="m" data-t="o_m"></option></select></label>
+ <label><span data-t="f_h"></span><input type="number" id="h${m}" min="100" max="230"></label>
+ <label><span data-t="f_wt"></span><input type="number" id="wt${m}" min="20" max="250"></label>${ex}
+ <div class="full"><span class="fl" data-t="f_pain"></span><div class="checks">${Object.keys(Z).map(z=>`<label><input type="checkbox" class="mol m${m}" value="${z}"><span data-t="m_${z}"></span></label>`).join("")}</div></div>
+ <div class="full checks"><label><input type="checkbox" id="prev${m}"><span data-t="c_prev"></span></label><label><input type="checkbox" id="long${m}"><span data-t="c_long"></span></label></div></div>`}
+$("#forms").innerHTML=formHTML(0)+formHTML(1);
+$("#stage").innerHTML=["side","back","front"].map(k=>`<div class="slot"><b data-t="v_${k}"></b><small data-t="s_${k}"></small><br><label class="pick"><span data-t="pick"></span><input type="file" id="f_${k}" accept="video/*"></label><div class="vw" id="w_${k}"><video id="v_${k}" muted playsinline controls></video></div></div>`).join("");
+
+function tr(){
+ $$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$$("[data-h]").forEach(e=>e.innerHTML=t(e.dataset.h));$$("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph))}
+function renderMode(){
+ $$("#modes .mc").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m==MODE));
+ $("#flow").style.display=MODE>=0?"block":"none";
+ $("#fm0").style.display=MODE==0?"grid":"none";$("#fm1").style.display=MODE==1?"grid":"none";
+ $("#setc").innerHTML=[0,1].map(i=>`<label class="sc"><input type="radio" name="set" value="${i}" ${i==SET?"checked":""}><span data-t="set_${MODE==1?"r":"w"}${i}"></span></label>`).join("");
+ $$("input[name=set]").forEach(r=>r.onchange=()=>{SET=+r.value;guide()});
+ tr();$("#ftit").textContent=MODE>=0?t(MODE?"ft_r":"ft_w"):"";guide();chk()}
+const guide=()=>{$("#guide").textContent=MODE>=0?t("g_"+(MODE?"r":"w")+SET):""};
+$$("#modes .mc").forEach(b=>b.onclick=()=>{MODE=+b.dataset.m;renderMode()});
 
 /* ---------- avaluació ---------- */
-function evalV(V){const bad=[],oks=[];
- for(const [k,e] of Object.entries(K)){const v=V[k];if(!isFinite(v))continue;
+function evalV(V,m=MODE){const bad=[],oks=[];
+ for(const k of Object.keys(K)){const e=thr(k,m),v=V[k];if(!isFinite(v))continue;
   const sev=e.d*v>=e.d*e.b?2:e.d*v>=e.d*e.a?1:0;(sev?bad:oks).push({k,e,v,sev})}
  return {bad:bad.sort((x,y)=>y.sev-x.sev),oks}}
 function analyze(F,S,B){
@@ -573,9 +639,10 @@ function analyze(F,S,B){
  const V={valgus:q(F.vl,.85),pelvis:q(F.pel,.9),shoulder:q(F.sh,.9),sway:q(F.sw,.95)-q(F.sw,.05),wide:m,narrow:m,
   fwd:avg(S.ln),bwd:-avg(S.ln),head:q(S.hd,.5),rom:(q(S.k[0],.95)-q(S.k[0],.05)+q(S.k[1],.95)-q(S.k[1],.05))/2,over:S.ov,cad:S.cad,pron:B,supin:-B};
  return {...evalV(V),V,m:{step:S.stp,cad:S.cad}}}
+const merge=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,a[k].concat(b[k])]));
 
 /* ---------- peces visuals ---------- */
-function gauge(k,v){const e=K[k],hi=e.d==1,mx=hi?e.b*1.7:e.a*2.2,pct=Math.max(0,Math.min(100,v/mx*100));
+function gauge(k,v,m=MODE){const e=thr(k,m),hi=e.d==1,mx=hi?e.b*1.7:e.a*2.2,pct=Math.max(0,Math.min(100,v/mx*100));
  const z=hi?[[e.a,"ok"],[e.b-e.a,"mid"],[mx-e.b,"bad"]]:[[e.b,"bad"],[e.a-e.b,"mid"],[mx-e.a,"ok"]];
  const sev=hi?(v>=e.b?2:v>=e.a?1:0):(v<=e.b?2:v<=e.a?1:0);
  return `<div class="gg"><div class="gh"><span>${e.t[LI]}</span><b class="s${sev}">${FM[e.f](v)}</b></div><div class="gw"><div class="gz">${z.map(([w,c])=>`<i style="width:${w/mx*100}%;background:var(--${c})"></i>`).join("")}</div><span class="gm" style="left:${pct}%"></span></div></div>`}
@@ -595,10 +662,10 @@ function shoeHTML(bad,P){
  if(nS){up("stab",85);up("heel",85);up("flex",40);up("toe",70)}
  if(nC){up("cush",80);up("rock",80);up("drop",70);up("flex",45)}
  if(P.ai>0)up("cush",p.cush+10);if(P.wt>=85){up("cush",p.cush+10);p.wei=40}if(P.ai==0){up("flex",p.flex+15);up("wei",p.wei+15)}
- const X=[];if(P.ai>0)X.push(t("sh_run"));if(P.ai==0)X.push(t("sh_walk"));if(P.wt>=85)X.push(t("sh_wt"));
+ const X=[];if(P.ai>0)X.push(t("sh_run"));if(P.ai==0)X.push(t("sh_walk"));if(P.wt>=85)X.push(t("sh_wt"));if(P.km>=2)X.push(t("sh_km"));
  return `<h3>${t("sh_"+s+"_t")}</h3><p>${t("sh_"+s+"_p")}</p><div class="sp">${PL.map(k=>`<div><span>${t("p_"+k)}</span><i><b style="width:${p[k]}%"></b></i><em>${t(p[k]<40?"lv1":p[k]<70?"lv2":"lv3")}</em></div>`).join("")}</div>${li([...X,t("sh_g1"),t("sh_g2"),t("sh_g3"),t(nS>1?"sh_g4a":"sh_g4b")])}`}
 
-/* figura esquemàtica segons la vista */
+/* figura esquemàtica de la demo */
 function figure(vw,V){const R=Math.PI/180,f=n=>n.toFixed(1),
  ln=(a,b,c="#0e2340",w=8)=>`<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" fill="none"/>`,
  dot=p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="6.5" fill="#0fb5a6" stroke="#fff" stroke-width="2.5"/>`;let s="",pts=[];
@@ -612,7 +679,80 @@ function figure(vw,V){const R=Math.PI/180,f=n=>n.toFixed(1),
   s=ln([110,170],[110,84])+`<circle cx="110" cy="54" r="16" fill="#0e2340"/>`+ln([60,84],[160,84])+ln(hl,hr)+ln(hl,kl)+ln(kl,al)+ln(hr,kr)+ln(kr,ar)+ln(al,[al[0]-Math.sin(pr)*20,al[1]+Math.cos(pr)*20],"#0fb5a6",7)+ln(ar,[ar[0]+Math.sin(pr)*20,ar[1]+Math.cos(pr)*20],"#0fb5a6",7);pts=[hl,hr,kl,kr,al,ar]}
  return `<svg viewBox="0 0 220 320"><line x1="10" y1="312" x2="210" y2="312" stroke="#cfd8e0" stroke-width="3"/>${s}${pts.map(dot).join("")}</svg>`}
 
-/* ---------- exemples de la demo ---------- */
+/* ---------- angles dibuixats sobre el vídeo ---------- */
+const CON=[[11,12],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[27,31],[29,31],[28,30],[28,32],[30,32],[11,13],[13,15],[12,14],[14,16]];
+function overlay(x,l,W,H,vw){
+ const fs=Math.max(13,H*.024),lw=Math.max(2,H*.0042),g=i=>({x:l[i].x*W,y:l[i].y*H}),ok=(...ids)=>ids.every(i=>(l[i].visibility??1)>.4);
+ x.save();x.lineCap="round";x.lineJoin="round";x.textAlign="left";x.textBaseline="middle";x.font=`700 ${fs}px system-ui,sans-serif`;
+ const line=(a,b,c="#fff",w=lw,d=[])=>{x.setLineDash(d);x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();x.setLineDash([])};
+ const dot=p=>{x.fillStyle="#0fb5a6";x.beginPath();x.arc(p.x,p.y,lw*1.8,0,7);x.fill();x.strokeStyle="#fff";x.lineWidth=lw*.5;x.stroke()};
+ const tag=(p,s,c="#fff")=>{const w=x.measureText(s).width+fs,h=fs*1.55;x.fillStyle="#0e2340e0";x.beginPath();(x.roundRect||x.rect).call(x,p.x,p.y-h/2,w,h,h/2);x.fill();x.fillStyle=c;x.fillText(s,p.x+fs*.5,p.y+1)};
+ const arc=(a,b,c,s,col)=>{const r=H*.05,a1=Math.atan2(a.y-b.y,a.x-b.x);let d=Math.atan2(c.y-b.y,c.x-b.x)-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
+  x.fillStyle=col+"59";x.beginPath();x.moveTo(b.x,b.y);x.arc(b.x,b.y,r,a1,a1+d,d<0);x.closePath();x.fill();x.strokeStyle=col;x.lineWidth=lw;x.stroke();
+  const m=a1+d/2;tag({x:b.x+Math.cos(m)*r*1.25,y:b.y+Math.sin(m)*r*1.25},s)};
+ for(const [i,j] of CON)if(ok(i,j))line(g(i),g(j),"#ffffffcc",lw);
+ if(vw=="side"&&ok(0,11,12,23,24)){
+  const h=mid(g(23),g(24)),s=mid(g(11),g(12)),d=Math.sign(g(0).x-h.x)||1,up={x:h.x,y:h.y-H*.2};
+  line(h,up,"#ffffff99",lw*.8,[9,9]);line(h,s,"#ffb000",lw*1.4);
+  arc(up,h,s,t("ov_trunk")+" "+(Math.atan2((s.x-h.x)*d,h.y-s.y)*57.3).toFixed(0)+"°","#ffb000");
+  for(const [a,b,c] of [[23,25,27],[24,26,28]])if(ok(a,b,c))arc(g(a),g(b),g(c),t("ov_knee")+" "+(180-ang(g(a),g(b),g(c))).toFixed(0)+"°","#0fb5a6");
+  if(ok(27,28)){const a1=g(27),a2=g(28),ld=(a1.x-a2.x)*d>0?a1:a2,ll=Math.hypot(g(23).x-a1.x,g(23).y-a1.y)||1;
+   line({x:h.x,y:ld.y},ld,"#ff6b6b",lw*1.3,[7,7]);tag({x:ld.x+fs*.3,y:ld.y+fs*1.8},t("ov_step")+" "+(((ld.x-h.x)*d)/ll*100).toFixed(0)+"%")}}
+ else if(vw!="side"&&ok(11,12,23,24)){
+  const ls=g(11),rs=g(12),lh=g(23),rh=g(24),mh=mid(lh,rh),ms=mid(ls,rs);
+  line({x:mh.x,y:mh.y-H*.28},{x:mh.x,y:mh.y+H*.42},"#ffffff77",lw*.8,[9,9]);
+  const tl=(p,r)=>(Math.abs(Math.atan2(r.y-p.y,Math.abs(r.x-p.x)))*57.3).toFixed(1)+"°";
+  line(lh,rh,"#ffb000",lw*1.5);tag({x:mh.x+fs,y:mh.y},t("ov_pelv")+" "+tl(lh,rh),"#ffb000");
+  line(ls,rs,"#7aa7ff",lw*1.5);tag({x:ms.x+fs,y:ms.y-fs},t("ov_sh")+" "+tl(ls,rs),"#7aa7ff");
+  for(const [h,k,n,c] of [[23,25,27,29],[24,26,28,30]])if(ok(h,k,n)){
+   const H0=g(h),K0=g(k),A0=g(n),s=H0.x>mh.x?1:-1,lx=H0.x+(A0.x-H0.x)*(K0.y-H0.y)/((A0.y-H0.y)||1),vl=-(K0.x-lx)*s/Math.hypot(A0.x-H0.x,A0.y-H0.y);
+   line(H0,A0,"#ffffff99",lw,[6,6]);tag({x:K0.x+(s>0?fs*.6:-fs*7),y:K0.y},t("ov_val")+" "+(Math.max(0,vl)*100).toFixed(0)+"%");
+   if(vw=="back"&&ok(c)){const C0=g(c),ev=(Math.atan2(C0.x-A0.x,C0.y-A0.y)-Math.atan2(A0.x-K0.x,A0.y-K0.y))*57.3*s;
+    line(A0,C0,"#0fb5a6",lw*2);tag({x:A0.x+(s>0?fs*.6:-fs*7),y:A0.y+fs*1.2},t("ov_heel")+" "+ev.toFixed(0)+"°")}}}
+ for(const i of [11,12,23,24,25,26,27,28,29,30])if(ok(i))dot(g(i));
+ x.textAlign="right";x.fillStyle="#ffffffb3";x.fillText("PasÒptim",W-fs,H-fs);x.restore()}
+
+/* ---------- reproductor: anàlisi en directe, repàs i exportació ---------- */
+const PV=$("#pv"),PC=$("#pcv"),px=PC.getContext("2d");
+let FR={},cur=null,busy=false,onEnd=null;
+const near=(fr,tm)=>{let lo=0,hi=fr.length-1;while(lo<hi){const m=(lo+hi)>>1;if(fr[m].t<tm)lo=m+1;else hi=m}const a=fr[lo],b=fr[lo-1];return b&&Math.abs(b.t-tm)<Math.abs(a.t-tm)?b:a};
+const nextF=cb=>PV.requestVideoFrameCallback?PV.requestVideoFrameCallback(cb):requestAnimationFrame(cb);
+function drawAt(tm){px.clearRect(0,0,PC.width,PC.height);const d=cur&&FR[cur];if(!d||!d.fr.length||!$("#ovl").checked)return;const f=near(d.fr,tm);if(Math.abs(f.t-tm)<.25)overlay(px,f.lm,d.W,d.H,cur)}
+function loop(){if(busy||PV.paused||PV.ended)return;drawAt(PV.currentTime);nextF(loop)}
+PV.onplay=()=>{if(!busy)loop()};PV.onseeked=PV.onpause=()=>{if(!busy)drawAt(PV.currentTime)};
+PV.onended=()=>{if(onEnd){const f=onEnd;onEnd=null;f()}};
+PV.onloadedmetadata=()=>{PC.width=PV.videoWidth;PC.height=PV.videoHeight;$("#pvw").style.setProperty("--ar",PV.videoWidth/PV.videoHeight)};
+function scan(k,prog){return new Promise(async res=>{
+ busy=true;cur=k;PV.controls=false;PV.muted=true;PV.src=urls[k];
+ await new Promise(r=>PV.addEventListener("loadedmetadata",r,{once:true}));
+ PV.currentTime=0;PV.playbackRate=MODE==1?.5:1;
+ const fr=[];let lastT=-1;
+ onEnd=()=>{busy=false;PV.controls=true;PV.playbackRate=1;px.clearRect(0,0,PC.width,PC.height);res({fr,W:PV.videoWidth,H:PV.videoHeight})};
+ const step=(now,md)=>{if(!onEnd)return;const tm=md?md.mediaTime:PV.currentTime;
+  if(tm!==lastT){lastT=tm;ts=Math.max(ts+1,performance.now()|0);const l=M.lmk.detectForVideo(PV,ts).landmarks[0];px.clearRect(0,0,PC.width,PC.height);if(l){fr.push({t:tm,lm:l});overlay(px,l,PV.videoWidth,PV.videoHeight,k)}}
+  prog(tm/PV.duration);nextF(step)};
+ await PV.play();nextF(step)})}
+function showView(k){cur=k;busy=false;PV.pause();PV.controls=true;PV.src=urls[k];
+ PV.addEventListener("loadedmetadata",()=>{PV.currentTime=0},{once:true});
+ $$("#ptabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==k))}
+function initPlayer(ks){$("#ptabs").innerHTML=ks.map(k=>`<button data-k="${k}" data-t="vt_${k}"></button>`).join("");tr();
+ $$("#ptabs button").forEach(b=>b.onclick=()=>showView(b.dataset.k));showView(ks[0])}
+$$("[data-s]").forEach(b=>b.onclick=()=>{PV.playbackRate=+b.dataset.s});
+$("#ovl").onchange=()=>drawAt(PV.currentTime);
+$("#exp").onclick=async()=>{
+ const d=FR[cur],mt=["video/webm;codecs=vp9","video/webm","video/mp4"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
+ if(!d||!mt){$("#exps").textContent=t("exp_no");return}
+ const oc=document.createElement("canvas");oc.width=d.W;oc.height=d.H;const ox=oc.getContext("2d"),mr=new MediaRecorder(oc.captureStream(30),{mimeType:mt}),ch=[];
+ mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
+ $("#exps").textContent=t("exp_run");busy=true;PV.pause();PV.controls=false;
+ if(PV.currentTime>0)await new Promise(r=>{PV.addEventListener("seeked",r,{once:true});PV.currentTime=0});
+ PV.playbackRate=1;const stopped=new Promise(r=>mr.onstop=r);onEnd=()=>mr.stop();
+ const draw=()=>{if(!onEnd)return;ox.drawImage(PV,0,0,d.W,d.H);const f=near(d.fr,PV.currentTime);if(f&&Math.abs(f.t-PV.currentTime)<.25)overlay(ox,f.lm,d.W,d.H,cur);nextF(draw)};
+ mr.start();await PV.play();nextF(draw);await stopped;
+ busy=false;PV.controls=true;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(ch,{type:mt}));a.download="pasoptim-"+cur+(mt.includes("mp4")?".mp4":".webm");a.click();$("#exps").textContent=t("exp_done")};
+
+/* ---------- exemples de la demo (sempre mode caminar) ---------- */
 const mk=o=>({narrow:o.wide,bwd:-o.fwd,supin:-o.pron,...o});
 const EX={
 a:mk({valgus:.04,pelvis:2.5,shoulder:3,sway:.15,wide:.7,fwd:6,head:.1,rom:52,over:.38,cad:112,pron:3}),
@@ -620,10 +760,10 @@ b:mk({valgus:.13,pelvis:8.5,shoulder:7,sway:.35,wide:.5,fwd:8,head:.15,rom:50,ov
 c:mk({valgus:.05,pelvis:3,shoulder:4,sway:.2,wide:.8,fwd:17,head:.36,rom:33,over:.68,cad:88,pron:-9})};
 const VIEWS={side:["fwd","rom","over","cad","head"],front:["valgus","pelvis","shoulder","sway","wide"],back:["pron"]};
 let dv="side",de="a";
-function renderDemo(){const V=EX[de],r=evalV(V),P0={ai:2,sex:"",h:0,wt:0,prev:0,long:0,mol:[]};
+function renderDemo(){const V=EX[de],r=evalV(V,0),P0={ai:0,sex:"",h:0,wt:0,km:0,prev:0,long:0,mol:[]};
  $$("#vtabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==dv));$$("#exs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.e==de));
  $("#fig").innerHTML=figure(dv,V);$("#fig").setAttribute("aria-label",t("ex_note"));$("#vdesc").textContent=t("vd_"+dv);
- $("#dg").innerHTML=VIEWS[dv].map(k=>gauge(k,V[k])).join("");
+ $("#dg").innerHTML=VIEWS[dv].map(k=>gauge(k,V[k],0)).join("");
  $("#dfind").innerHTML=findHTML(r.bad,P0);$("#shoe-demo").innerHTML=shoeHTML(r.bad,P0)}
 $$("#vtabs button").forEach(b=>b.onclick=()=>{dv=b.dataset.v;renderDemo()});
 $$("#exs button").forEach(b=>b.onclick=()=>{de=b.dataset.e;renderDemo()});
@@ -632,18 +772,19 @@ $$("#exs button").forEach(b=>b.onclick=()=>{de=b.dataset.e;renderDemo()});
 const HK="po_hist",hist=()=>{try{return JSON.parse(localStorage.getItem(HK))||[]}catch(e){return[]}};
 const put=h=>{try{localStorage.setItem(HK,JSON.stringify(h.slice(-20)))}catch(e){}};
 let sel=[];
+const dt=d=>new Date(d).toLocaleDateString(["ca","es","en"][LI]);
 function renderHist(){const h=hist(),el=$("#hist");
  if(!h.length){el.innerHTML=`<p class="sub">${t("pg_empty")}</p>`;return}
  const n=Math.max(1,h.length-1),pts=h.map((x,i)=>[i*300/n,100-x.sc]);
  el.innerHTML=`<svg viewBox="-12 -12 324 124" class="chart" role="img"><polyline points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="#0fb5a6" stroke-width="3"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#0e2340"/>`).join("")}</svg>
- <ul class="hl">${h.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${sel.includes(i)?"checked":""}> ${new Date(x.d).toLocaleDateString(["ca","es","en"][LI])} · ${x.sc}/100</label></li>`).join("")}</ul>
+ <ul class="hl">${h.map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${sel.includes(i)?"checked":""}> ${x.m?"🏃":"🚶"} ${dt(x.d)} · ${x.sc}/100</label></li>`).join("")}</ul>
  <p class="src">${t("pg_pick")}</p><div id="cmp"></div><button class="ghost2" id="hdel">${t("pg_del")}</button>`;
  $$("#hist input").forEach(c=>c.onchange=()=>{const i=+c.dataset.i;sel=c.checked?[...sel,i].slice(-2):sel.filter(x=>x!=i);renderHist()});
  $("#hdel").onclick=()=>{put([]);sel=[];renderHist()};
  if(sel.length==2){const [A,B]=sel.map(i=>h[i]).sort((a,b)=>a.d-b.d);
   const rows=Object.keys(K).filter(k=>k!="narrow"&&k!="bwd"&&Number.isFinite(A.V[k])&&Number.isFinite(B.V[k])).map(k=>{const d=B.V[k]-A.V[k],better=K[k].d==1?d<0:d>0,same=Math.abs(d)<1e-9;
    return `<tr><td>${K[k].t[LI]}</td><td>${FM[K[k].f](A.V[k])}</td><td>${FM[K[k].f](B.V[k])}</td><td class="${same?"":better?"s0":"s2"}">${same?"=":better?"▲":"▼"}</td></tr>`}).join("");
-  $("#cmp").innerHTML=`<table class="ct"><tr><th>${t("th_m")}</th><th>${new Date(A.d).toLocaleDateString(["ca","es","en"][LI])}</th><th>${new Date(B.d).toLocaleDateString(["ca","es","en"][LI])}</th><th>${t("th_ch")}</th></tr>${rows}</table>`}}
+  $("#cmp").innerHTML=`<table class="ct"><tr><th>${t("th_m")}</th><th>${dt(A.d)}</th><th>${dt(B.d)}</th><th>${t("th_ch")}</th></tr>${rows}</table>`}}
 
 /* ---------- informe ---------- */
 function show({bad,oks,m,V},P){
@@ -652,24 +793,23 @@ function show({bad,oks,m,V},P){
  $("#verd").textContent=t(sc>=80?"v_hi":sc>=60?"v_mid":"v_lo");
  $("#sumy").textContent=bad.length?t("sy_n").replace("{n}",bad.length):t("sy_0");
  $("#okc").innerHTML=oks.map(o=>`<span class="chip">✓ ${o.e.t[LI]}</span>`).join("");
- const fi=[[t("f_act"),t(["o_walk","o_run","o_both"][P.ai])],[t("f_age"),P.age],[t("f_sex"),P.sex?t("o_"+P.sex):"–"],[t("f_h"),P.h?P.h+" cm":"–"],[t("f_wt"),P.wt?P.wt+" kg":"–"],
-  [t("f_pain"),P.mol.length?P.mol.map(z=>t("m_"+z)).join(", "):t("none")],[t("fi_step"),P.h&&isFinite(m.step)?"≈"+Math.round(m.step*P.h)+" cm":"–"],[t("f_cad"),isFinite(m.cad)?m.cad.toFixed(0)+" "+t("spm"):"–"]];
+ const fi=[[t("f_mode"),t(P.ai?"m_run":"m_walk")],[t("f_set"),t("set_"+(P.ai?"r":"w")+P.set)],[t("f_age"),P.age],[t("f_sex"),P.sex?t("o_"+P.sex):"–"],[t("f_h"),P.h?P.h+" cm":"–"],[t("f_wt"),P.wt?P.wt+" kg":"–"],
+  ...P.ex.map(([a,b])=>[t(a),t(b)]),[t("f_pain"),P.mol.length?P.mol.map(z=>t("m_"+z)).join(", "):t("none")],[t("fi_step"),P.h&&isFinite(m.step)?"≈"+Math.round(m.step*P.h)+" cm":"–"],[t("f_cad"),isFinite(m.cad)?m.cad.toFixed(0)+" "+t("spm"):"–"]];
  $("#fich").innerHTML=fi.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join("");
- $("#gauges").innerHTML=Object.keys(K).filter(k=>k!="narrow"&&k!="bwd"&&isFinite(V[k])).map(k=>gauge(k,V[k])).join("");
+ $("#gauges").innerHTML=Object.keys(K).filter(k=>k!="narrow"&&k!="bwd"&&isFinite(V[k])).map(k=>gauge(k,V[k],P.ai)).join("");
  $("#fl").innerHTML=findHTML(bad,P);
  const refer=bad.some(b=>b.sev==2)||P.mol.length||P.long||sc<60;
- $("#ref").innerHTML=refer?`<div class="note"><b>${t("ref_t")}</b> ${P.mol.length||P.long?t("ref_p1")+(P.long?t("ref_p2"):"")+". ":""}${P.prev?t("ref_p3")+" ":""}${t("ref_p4")}</div>`:`<div class="note">${t("ref_ok")}</div>`;
+ $("#ref").innerHTML=(refer?`<div class="note"><b>${t("ref_t")}</b> ${P.mol.length||P.long?t("ref_p1")+(P.long?t("ref_p2"):"")+". ":""}${P.prev?t("ref_p3")+" ":""}${t("ref_p4")}</div>`:`<div class="note">${t("ref_ok")}</div>`)+(P.ai?`<div class="note">${t("th_run")}</div>`:"");
  $("#shoe").innerHTML=shoeHTML(bad,P);
  $("#save").textContent=t("save");$("#save").disabled=false;
- $("#save").onclick=()=>{put([...hist(),{d:Date.now(),sc,V:Object.fromEntries(Object.entries(V).map(([k,v])=>[k,isFinite(v)?+v.toFixed(4):null]))}]);$("#save").textContent=t("saved");$("#save").disabled=true;renderHist()};
+ $("#save").onclick=()=>{put([...hist(),{d:Date.now(),m:P.ai,sc,V:Object.fromEntries(Object.entries(V).map(([k,v])=>[k,isFinite(v)?+v.toFixed(4):null]))}]);$("#save").textContent=t("saved");$("#save").disabled=true;renderHist()};
  $("#res").style.display="block"}
 
 /* ---------- aplicar idioma ---------- */
 function apply(){
  document.documentElement.lang=["ca","es","en"][LI];document.title=t("title");
- $$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$$("[data-h]").forEach(e=>e.innerHTML=t(e.dataset.h));$$("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
- $$(".lang button").forEach((b,i)=>b.setAttribute("aria-pressed",i==LI));
- st(sk);renderDemo();renderHist();if(last)show(last.r,last.P)}
+ tr();$$(".lang button").forEach((b,i)=>b.setAttribute("aria-pressed",i==LI));
+ st(sk);$("#ftit").textContent=MODE>=0?t(MODE?"ft_r":"ft_w"):"";guide();renderDemo();renderHist();if(last)show(last.r,last.P);chk()}
 $$(".lang button").forEach((b,i)=>b.onclick=()=>{LI=i;try{localStorage.setItem("pl",i)}catch(e){}apply()});
 
 /* ---------- navegació i animacions ---------- */
@@ -677,30 +817,39 @@ $("#burger").onclick=()=>{const o=$("#menu").classList.toggle("open");$("#burger
 $$("#menu a").forEach(a=>a.onclick=()=>{$("#menu").classList.remove("open");$("#burger").setAttribute("aria-expanded",false)});
 if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});$$(".rv").forEach(e=>io.observe(e))}else $$(".rv").forEach(e=>e.classList.add("in"));
 
-/* ---------- formulari de contacte (cal configurar MAIL) ---------- */
+/* ---------- formulari de contacte ---------- */
 const MAIL="janalexandre.cantarero@ies.car.edu";
 $("#cf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
  if(!MAIL){$("#cfm").textContent=t("fm_nomail");return}
  location.href=`mailto:${MAIL}?subject=${encodeURIComponent("PasÒptim · "+f.get("role"))}&body=${encodeURIComponent(f.get("name")+" ("+f.get("mail")+")\n\n"+f.get("msg"))}`};
 
-/* ---------- formulari i vídeos ---------- */
-const chk=()=>{const a=+$("#age").value;$("#tut").style.display=a>0&&a<18?"flex":"none";$("#go").disabled=!(have.front&&have.side&&$("#ok1").checked&&a>=8&&(a>=18||$("#ok2").checked))};
-for(const k of ["front","side","back"]){$("#f_"+k).onchange=e=>{const f=e.target.files[0];if(!f)return;$("#v_"+k).src=URL.createObjectURL(f);$("#w_"+k).classList.add("on");have[k]=1;chk()}}
-["#age","#ok1","#ok2"].forEach(x=>$(x).oninput=chk);
+/* ---------- vídeos i botó d'analitzar ---------- */
+function chk(){
+ const a=MODE>=0?+$("#age"+MODE).value:0,vid=have.side&&have.back;
+ $("#tut").style.display=a>0&&a<18?"flex":"none";$("#need").style.display=MODE>=0&&!vid?"block":"none";
+ $("#go").disabled=!(MODE>=0&&vid&&$("#ok1").checked&&a>=8&&(a>=18||$("#ok2").checked))}
+for(const k of ["side","back","front"]){$("#f_"+k).onchange=e=>{const f=e.target.files[0];if(!f)return;if(urls[k])URL.revokeObjectURL(urls[k]);urls[k]=URL.createObjectURL(f);$("#v_"+k).src=urls[k];$("#w_"+k).classList.add("on");have[k]=1;chk()}}
+document.addEventListener("input",chk);
 
 $("#go").onclick=async()=>{
- const pg=$("#pg"),ks=["front","side"].concat(have.back?["back"]:[]),R={};
- $("#bar").style.display="block";$("#go").disabled=true;
+ const pg=$("#pg"),ks=["side","back"].concat(have.front?["front"]:[]),R={},g=id=>$("#"+id+MODE);
+ $("#bar").style.display="block";$("#go").disabled=true;$("#player").style.display="block";$("#ptabs").innerHTML="";st("pl_live");
+ $("#player").scrollIntoView({behavior:"smooth",block:"center"});
  try{
   if(!M||!M.lmk){st("st_load");await load()}
-  for(let i=0;i<ks.length;i++){st("st_"+ks[i]);R[ks[i]]=await run(ks[i],p=>pg.style.width=(i+p)/ks.length*100+"%")}
-  if(R.front.fr.length<20||R.side.fr.length<20){st("st_fail");return}
-  const B=R.back&&R.back.fr.length>=20?back(R.back):NaN;
-  const P={ai:+$("#act").value,age:+$("#age").value,sex:$("#sex").value,h:+$("#h").value||0,wt:+$("#wt").value||0,prev:$("#prev").checked,long:$("#long").checked,mol:$$(".mol:checked").map(c=>c.value)};
-  last={r:analyze(front(R.front),side(R.side),B),P};show(last.r,last.P);$("#res").scrollIntoView({behavior:"smooth"});st("st_done");
- }catch(e){console.error(e);st("st_err")}finally{chk()}};
+  for(let i=0;i<ks.length;i++){st("st_"+ks[i]);R[ks[i]]=await scan(ks[i],p=>pg.style.width=(i+p)/ks.length*100+"%")}
+  FR=R;
+  if(R.side.fr.length<20||R.back.fr.length<20){st("st_fail");initPlayer(ks);return}
+  const F1=front({...R.back}),F=R.front&&R.front.fr.length>=20?merge(F1,front({...R.front})):F1,B=back(R.back);
+  const P={ai:MODE,set:SET,age:+g("age").value,sex:g("sex").value,h:+g("h").value||0,wt:+g("wt").value||0,prev:g("prev").checked,long:g("long").checked,
+   mol:$$(".mol.m"+MODE+":checked").map(c=>c.value),km:MODE?+g("km").value:0,
+   ex:MODE?[["f_lvl","lvl"+(+g("lvl").value+1)],["f_km","km"+(+g("km").value+1)],["f_sfc","sf"+(+g("sfc").value+1)]]:[["f_hrs","hrs"+(+g("hrs").value+1)]]};
+  last={r:analyze(F,side(R.side),B),P};show(last.r,last.P);initPlayer(ks);st("st_done");
+  $("#res").scrollIntoView({behavior:"smooth"});
+ }catch(e){console.error(e);st("st_err");busy=false}finally{chk()}};
 
-$("#wipe").onclick=()=>{for(const k of ["front","side","back"]){const v=$("#v_"+k);v.pause();URL.revokeObjectURL(v.src);v.removeAttribute("src");v.load();$("#w_"+k).classList.remove("on");$("#f_"+k).value="";have[k]=0}chk();st("st_wiped")};
+$("#wipe").onclick=()=>{for(const k of ["side","back","front"]){const v=$("#v_"+k);v.pause();if(urls[k])URL.revokeObjectURL(urls[k]);delete urls[k];v.removeAttribute("src");v.load();$("#w_"+k).classList.remove("on");$("#f_"+k).value="";have[k]=0}
+ PV.pause();PV.removeAttribute("src");PV.load();FR={};cur=null;px.clearRect(0,0,PC.width,PC.height);$("#player").style.display="none";chk();st("st_wiped")};
 apply();
 
 </script>
