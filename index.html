@@ -634,11 +634,18 @@ Object.assign(D,{
 n_join:["Contacte o col·labora","Contacto o colabora","Contact or collaborate"],
 j_t:["Contacte o col·labora","Contacto o colabora","Contact or collaborate"]
 });
+Object.assign(D,{
+st_vid:["No s'ha pogut llegir el vídeo. Prova amb un MP4 (H.264): els .mov de l'iPhone sovint no funcionen.","No se ha podido leer el vídeo. Prueba con un MP4 (H.264): los .mov del iPhone a menudo no funcionan.","The video could not be read. Try an MP4 (H.264): iPhone .mov files often fail."]
+});
 async function load(){
- M={...(await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs"))};
- const fs=await M.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
- const o=d=>({baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task",delegate:d},runningMode:"VIDEO",numPoses:1});
- try{M.lmk=await M.PoseLandmarker.createFromOptions(fs,o("GPU"))}catch(e){M.lmk=await M.PoseLandmarker.createFromOptions(fs,o("CPU"))}}
+ const hosts=["https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14","https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision","https://unpkg.com/@mediapipe/tasks-vision@0.10.14"];
+ const models=["https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task","https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"];
+ let err;
+ for(const h of hosts){try{
+  const m={...(await import(h+"/vision_bundle.mjs"))},fs=await m.FilesetResolver.forVisionTasks(h+"/wasm");
+  for(const mp of models)for(const dl of ["GPU","CPU"]){try{m.lmk=await m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:mp,delegate:dl},runningMode:"VIDEO",numPoses:1});M=m;return}catch(e){err=e}}
+ }catch(e){err=e}}
+ throw err||new Error("MediaPipe")}
 /* ---------- càlculs ---------- */
 const vis=(l,ids)=>ids.every(i=>(l[i].visibility??1)>.5);
 const q=(a,p)=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);return s[Math.floor(p*(s.length-1))]};
@@ -762,16 +769,18 @@ function loop(){if(busy||PV.paused||PV.ended)return;drawAt(PV.currentTime);nextF
 PV.onplay=()=>{if(!busy)loop()};PV.onseeked=PV.onpause=()=>{if(!busy)drawAt(PV.currentTime)};
 PV.onended=()=>{if(onEnd){const f=onEnd;onEnd=null;f()}};
 PV.onloadedmetadata=()=>{PC.width=PV.videoWidth;PC.height=PV.videoHeight;$("#pvw").style.setProperty("--ar",PV.videoWidth/PV.videoHeight)};
-function scan(k,prog){return new Promise(async res=>{
- busy=true;cur=k;PV.controls=false;PV.muted=true;PV.src=urls[k];
- await new Promise(r=>PV.addEventListener("loadedmetadata",r,{once:true}));
- PV.currentTime=0;PV.playbackRate=MODE==1?.5:1;
+function scan(k,prog){return new Promise(async(res,rej)=>{try{
+ busy=true;cur=k;PV.controls=false;PV.muted=true;
+ await new Promise((ok2,bad)=>{PV.onerror=()=>bad(new Error(t("st_vid")));PV.addEventListener("loadedmetadata",()=>PV.videoWidth?ok2():bad(new Error(t("st_vid"))),{once:true});PV.src=urls[k]});
+ PV.onerror=null;PV.currentTime=0;PV.playbackRate=MODE==1?.5:1;
  const fr=[];let lastT=-1;
  onEnd=()=>{busy=false;PV.controls=true;PV.playbackRate=1;px.clearRect(0,0,PC.width,PC.height);res({fr,W:PV.videoWidth,H:PV.videoHeight})};
- const step=(now,md)=>{if(!onEnd)return;const tm=md?md.mediaTime:PV.currentTime;
+ const fail=e=>{onEnd=null;busy=false;PV.pause();PV.controls=true;rej(e)};
+ const step=(now,md)=>{if(!onEnd)return;try{const tm=md?md.mediaTime:PV.currentTime;
   if(tm!==lastT){lastT=tm;ts=Math.max(ts+1,performance.now()|0);const l=M.lmk.detectForVideo(PV,ts).landmarks[0];px.clearRect(0,0,PC.width,PC.height);if(l){fr.push({t:tm,lm:l});overlay(px,l,PV.videoWidth,PV.videoHeight,k)}}
-  prog(tm/PV.duration);nextF(step)};
- await PV.play();nextF(step)})}
+  prog(tm/PV.duration);nextF(step)}catch(e){fail(e)}};
+ await PV.play();nextF(step)
+}catch(e){busy=false;rej(e)}})}
 function showView(k){cur=k;busy=false;PV.pause();PV.controls=true;PV.src=urls[k];
  PV.addEventListener("loadedmetadata",()=>{PV.currentTime=0},{once:true});
  $$("#ptabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==k))}
@@ -1046,7 +1055,7 @@ $("#go").onclick=async()=>{
    ex:MODE?[["f_lvl","lvl"+(+g("lvl").value+1)],["f_km","km"+(+g("km").value+1)],["f_sfc","sf"+(+g("sfc").value+1)]]:[["f_hrs","hrs"+(+g("hrs").value+1)]]};
   last={r:analyze(F,side(R.side),B),P};show(last.r,last.P);initPlayer(ks);st("st_done");
   $("#res").scrollIntoView({behavior:"smooth"});
- }catch(e){console.error(e);st("st_err");busy=false}finally{chk()}};
+ }catch(e){console.error(e);st("st_err");$("#st").textContent+=" ["+(e&&e.message?e.message:e)+"]";busy=false}finally{chk()}};
 
 $("#wipe").onclick=()=>{for(const k of ["side","back","front"]){const v=$("#v_"+k);v.pause();if(urls[k])URL.revokeObjectURL(urls[k]);delete urls[k];v.removeAttribute("src");v.load();$("#w_"+k).classList.remove("on");$("#f_"+k).value="";have[k]=0}
  PV.pause();PV.removeAttribute("src");PV.load();FR={};cur=null;px.clearRect(0,0,PC.width,PC.height);$("#player").style.display="none";chk();st("st_wiped")};
