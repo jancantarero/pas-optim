@@ -271,7 +271,7 @@ html.narrow [data-sc]{opacity:1!important;transform:none!important}
   </div>
   <div class="rv r">
    <div class="cmp" id="cmp">
-    <div class="cl cb"><video id="dvid" muted loop playsinline style="display:none"></video><canvas id="dbg"></canvas></div>
+    <div class="cl cb"><video id="dvid" muted loop playsinline style="display:none"></video><canvas id="demoBg"></canvas></div>
     <div class="cl ca"><canvas id="dcv"></canvas></div>
     <span class="lb l1" data-t="cmp_a"></span><span class="lb l2" data-t="cmp_b"></span>
     <span class="cph" id="cph" data-t="ph_vid"></span>
@@ -931,11 +931,11 @@ cmp.addEventListener("pointerdown",e=>{drag=true;if(cmp.setPointerCapture)cmp.se
 cmp.addEventListener("pointermove",e=>{if(drag)setX(e)});cmp.addEventListener("pointerup",()=>{drag=false});
 
 /* vídeo real de la demo: si existeix videos/demo-*.mp4, s'analitza en directe */
-function setDemoVideo(){dlive=false;const v=$("#dvid");v.style.display="none";$("#dbg").style.display="block";$("#cph").style.display="block";
+function setDemoVideo(){dlive=false;const v=$("#dvid");v.style.display="none";$("#demoBg").style.display="block";$("#cph").style.display="block";
  v.onerror=()=>{dlive=false;v.style.display="none"};v.oncanplay=liveStart;v.muted=true;v.loop=true;v.playsInline=true;v.src="videos/demo-"+(dv=="side"?"lateral":"posterior")+".mp4"}
 async function liveStart(){const v=$("#dvid");if(dlive)return;v.oncanplay=null;
  try{if(!M||!M.lmk)await load()}catch(e){return}
- dlive=true;$("#dbg").style.display="none";$("#cph").style.display="none";v.style.display="block";v.play();
+ dlive=true;$("#demoBg").style.display="none";$("#cph").style.display="none";v.style.display="block";v.play();
  const c=$("#dcv"),x=c.getContext("2d");c.width=v.videoWidth;c.height=v.videoHeight;cmp.style.setProperty("--ar",c.width/c.height);
  const step=()=>{if(!dlive)return;if(!busy&&!v.paused&&v.readyState>=2){ts=Math.max(ts+1,performance.now()|0);const l=M.lmk.detectForVideo(v,ts).landmarks[0];x.clearRect(0,0,c.width,c.height);x.drawImage(v,0,0);if(l)overlay(x,l,c.width,c.height,dv)}
   v.requestVideoFrameCallback?v.requestVideoFrameCallback(step):requestAnimationFrame(step)};step()}
@@ -958,7 +958,7 @@ function renderScreens(){$$("[data-screen]").forEach(e=>e.innerHTML=screen(e.dat
 
 /* ---------- animació ambient: figura sintètica amb angles ---------- */
 function dloop(now){requestAnimationFrame(dloop);const d=Math.min(.05,(now-dlast)/1000);dlast=now;gt+=d;if(!dpause)dtm+=d;
- if(!dlive)for(const [id,an] of [["#dbg",0],["#dcv",1]]){const c=$(id);const rr=c.getBoundingClientRect();if(rr.bottom<0||rr.top>innerHeight)continue;if(c.width!=600){c.width=600;c.height=800}
+ if(!dlive)for(const [id,an] of [["#demoBg",0],["#dcv",1]]){const c=$(id);const rr=c.getBoundingClientRect();if(rr.bottom<0||rr.top>innerHeight)continue;if(c.width!=600){c.width=600;c.height=800}
   const x=c.getContext("2d"),l=synth(dtm,dv,DEX(),600,800);x.clearRect(0,0,600,800);bgfill(x,600,800);body(x,l,600,800);if(an)overlay(x,l,600,800,dv)}
  $$(".syn").forEach(c=>{const r=c.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const x=c.getContext("2d"),W=c.width,H=c.height,st=c.dataset.st||"ov",l=synth(gt,c.dataset.v||"side",EX.a,W,H,+(c.dataset.ox||0));
   x.clearRect(0,0,W,H);if(st=="wire")wire(x,l,W,H);else{if(c.dataset.ox==undefined||c.closest(".recv")){bgfill(x,W,H);body(x,l,W,H)}else body(x,l,W,H);overlay(x,l,W,H,c.dataset.v||"side")}})}
