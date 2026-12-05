@@ -97,8 +97,8 @@ h3{margin:0 0 6px;font-size:1.15rem;font-weight:500}
 .seg2{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .seg2 button{font:inherit;font-size:.78rem;border:1px solid var(--line);background:transparent;color:var(--mut);padding:6px 14px;border-radius:999px;cursor:pointer}
 .seg2 button[aria-pressed=true]{border-color:var(--teal);color:var(--ink);background:#0fb5a622}
-.mr{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;padding:10px 0}
-.md{position:relative;background:var(--inp2);border-radius:10px;height:96px;display:grid;place-items:center}
+.mr{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;padding:10px 12px;margin:10px 0;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.md{position:relative;background:radial-gradient(circle at 50% 35%,#0f3b45 0%,#07121f 75%);border-radius:12px;height:112px;display:grid;place-items:center}
 .md svg{width:72%;height:76%;filter:drop-shadow(0 0 6px #0fb5a688)}.md b{position:absolute;bottom:3px;left:0;right:0;text-align:center;font-size:.78rem;color:var(--teal);font-weight:500}
 .mh{font-size:.88rem;margin-bottom:2px}
 .tk{position:relative;height:50px}
@@ -198,6 +198,24 @@ footer .brand{color:#fff}
 [data-theme=light]{--bg:#f3f6f9;--bg2:#fff;--card:#fff;--card2:#eef3f7;--ink:#0e2340;--mut:#586a7c;--line:#d9e2ea;--ok:#1f9d6b;--mid:#d98a00;--bad:#d62e3a;--inp:#eef3f7;--inp2:#e3ecf3;--navbg:#ffffffdb;--navbg2:#fffffff5;--navfg:#0e2340;--hov:#0e234012;--onbg:#0e2340;--onfg:#fff;--ul:#3a4d62;--chipbg:#0e234012;--ghost:#0e234055;--mq:#41566b;color-scheme:light}
 [data-theme=light] .nav{border-color:#0e234018;box-shadow:0 8px 30px #0e234014}
 [data-theme=light] .seg2 button[aria-pressed=true]{background:#0fb5a61f}
+.hero{color:#fff}.hero h1,.hero h2{color:#fff}
+.dark{color:#eef4fa}.dark h2,.dark h3{color:#fff}.dark .sub{color:#aebfd0}.dark .acc summary,.dark .acc p{color:#9db0c4}.dark .acc details[open] summary{color:#fff}.dark .src{color:#9db0c4}.dark td{color:#e6eef6}
+.scene{position:relative;height:calc(var(--h,2)*100vh)}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+.hero.stick{padding:0;display:flex;align-items:center;min-height:0}
+[data-sc]{will-change:transform,opacity}
+.hbg{transform:scale(calc(1 + var(--p,0)*.22))}
+.fst{display:flex;align-items:center;background:var(--bg)}
+.fgrid{display:grid;grid-template-columns:.75fr 1.25fr;gap:44px;align-items:center;width:100%}
+.fcards{display:grid;grid-template-columns:1fr 1fr;gap:14px}.fcards .card{padding:22px}
+@media(max-width:800px){.fgrid,.fcards{grid-template-columns:1fr}}
+html.narrow .scene{height:auto!important}
+html.narrow .stick{position:static;height:auto;padding:90px 0;overflow:visible}
+html.narrow .hero.stick{min-height:100vh;padding:120px 0 80px}
+html.narrow [data-sc]{opacity:1!important;transform:none!important}
+.rv{opacity:0;transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
+.rv.l{transform:translateX(-70px)}.rv.r{transform:translateX(70px)}.rv.z{transform:scale(.9)}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}[data-sc]{opacity:1!important;transform:none!important}}
 </style>
 </head>
 <body id="top">
@@ -210,27 +228,27 @@ footer .brand{color:#fff}
  <button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span></button></div>
 </div></header>
 
-<section class="hero">
+<div class="scene" data-scene="2.3"><section class="hero stick">
  <div class="vs hbg" data-src="videos/hero.mp4"><canvas class="syn" data-v="side" data-st="ov" data-ox=".27" width="900" height="1000"></canvas></div>
  <div class="hshade"></div>
  <div class="w hg">
-  <div>
+  <div data-sc data-out="1" data-at=".72,1">
    <h1 data-t="h1"></h1>
    <p class="lead" data-t="lead"></p>
    <div class="cta"><a class="btn" href="#analitza" data-t="cta"></a><a class="btn out" href="#vistes" data-t="cta2"></a></div>
    <ul class="trust"><li data-t="tr1"></li><li data-t="tr2"></li><li data-t="tr3"></li><li data-t="tr4"></li></ul>
   </div>
   <div class="mock" aria-hidden="true">
-   <div class="tablet"><div class="scr" data-screen="shoe"></div></div>
-   <div class="phone"><div class="scr" data-screen="res"></div></div>
+   <div class="tablet" data-sc data-from="right" data-at=".08,.5"><div class="scr" data-screen="shoe"></div></div>
+   <div class="phone" data-sc data-from="up" data-at=".22,.62" data-rot="-4"><div class="scr" data-screen="res"></div></div>
   </div>
  </div>
-</section>
+</section></div>
 
 <section class="mqs"><p class="mqt" data-t="base_t"></p><div class="mq"><div class="mqk" id="mqk"></div></div></section>
 
 <section class="sec" id="com">
- <div class="w"><h2 data-t="how_t"></h2><p class="sub" data-t="how_s"></p><a class="btn" href="#analitza" data-t="cta"></a></div>
+ <div class="w"><h2 data-words data-t="how_t"></h2><p class="sub" data-t="how_s"></p><a class="btn" href="#analitza" data-t="cta"></a></div>
  <div class="cr" id="cr"><div class="ck" id="ck">
   <div class="sl"><div class="stx"><span class="sn">01</span><h3 data-t="st1_t"></h3><p data-t="st1_p"></p></div><div class="phone"><div class="scr" data-screen="form"></div></div></div>
   <div class="sl"><div class="stx"><span class="sn">02</span><h3 data-t="st2_t"></h3><p data-t="st2_p"></p></div><div class="phone"><div class="scr" data-screen="rec" style="padding:0"></div></div></div>
@@ -239,19 +257,19 @@ footer .brand{color:#fff}
 </section>
 
 <section class="sec alt" id="vistes"><div class="w">
- <h2 data-t="vw_t"></h2><p class="sub" data-t="vw_s"></p>
- <div class="tg">
+ <h2 data-words data-t="vw_t"></h2><p class="sub" data-t="vw_s"></p>
+ <div class="tg rv l">
   <div class="tgi"><small data-t="dv_view"></small><div class="seg" id="vtabs"><button data-v="side" data-t="vt_side"></button><button data-v="back" data-t="vt_back"></button></div></div>
   <div class="tgi"><small data-t="dv_act"></small><div class="seg" id="mtabs"><button data-m="0" data-t="m_walk"></button><button data-m="1" data-t="m_run"></button></div></div>
  </div>
  <div class="vsplit">
-  <div>
+  <div class="rv l">
    <h3 class="vt" id="vtit"></h3><p class="sub" id="vdesc" style="margin-bottom:12px"></p>
    <div class="seg2" id="exs"><button data-e="a" data-t="ex_a"></button><button data-e="b" data-t="ex_b"></button><button data-e="c" data-t="ex_c"></button></div>
    <div id="dg"></div>
    <p class="src" data-t="g_hint"></p>
   </div>
-  <div>
+  <div class="rv r">
    <div class="cmp" id="cmp">
     <div class="cl cb"><video id="dvid" muted loop playsinline style="display:none"></video><canvas id="dbg"></canvas></div>
     <div class="cl ca"><canvas id="dcv"></canvas></div>
@@ -267,7 +285,7 @@ footer .brand{color:#fff}
 </div></section>
 
 <section class="sec alt" id="analitza"><div class="w">
- <h2 data-t="tool_t"></h2><p class="sub" data-t="tool_s"></p>
+ <h2 data-words data-t="tool_t"></h2><p class="sub" data-t="tool_s"></p>
  <div class="modes" id="modes">
   <button class="mc" data-m="0" aria-pressed="false"><span class="ic">🚶</span><b data-t="m_walk"></b><span data-t="m_walk_p"></span></button>
   <button class="mc" data-m="1" aria-pressed="false"><span class="ic">🏃</span><b data-t="m_run"></b><span data-t="m_run_p"></span></button>
@@ -302,39 +320,30 @@ footer .brand{color:#fff}
  </div>
 </div></section>
 
-<section class="sec" id="funcions"><div class="w">
- <h2 data-t="ft_t"></h2><p class="sub" data-t="ft_s"></p>
- <div class="grid3">
-  <article class="card rv"><h3 data-t="f1_t"></h3><p data-t="f1_p"></p></article><article class="card rv"><h3 data-t="f2_t"></h3><p data-t="f2_p"></p></article><article class="card rv"><h3 data-t="f3_t"></h3><p data-t="f3_p"></p></article>
-  <article class="card rv"><h3 data-t="f4_t"></h3><p data-t="f4_p"></p></article><article class="card rv"><h3 data-t="f5_t"></h3><p data-t="f5_p"></p></article><article class="card rv"><h3 data-t="f6_t"></h3><p data-t="f6_p"></p></article>
- </div>
- <h2 style="margin-top:64px;font-size:1.8rem" data-t="d_t"></h2>
- <div class="grid3" style="margin-top:16px">
-  <article class="card rv"><span class="num">★</span><h3 data-t="d1_t"></h3><p data-t="d1_p"></p></article><article class="card rv"><span class="num">+</span><h3 data-t="d2_t"></h3><p data-t="d2_p"></p></article><article class="card rv"><span class="num">🔒</span><h3 data-t="d3_t"></h3><p data-t="d3_p"></p></article>
- </div>
-</div></section>
+<div class="scene" id="funcions" data-scene="3.6"><section class="stick fst"><div class="w fgrid"><div data-sc data-out="1" data-at=".86,1"><h2 data-words data-t="ft_t"></h2><p class="sub" data-t="ft_s"></p></div><div class="fcards"><article class="card" data-sc data-from="right" data-at="0.08,0.22"><h3 data-t="f1_t"></h3><p data-t="f1_p"></p></article><article class="card" data-sc data-from="up" data-at="0.20,0.34"><h3 data-t="f2_t"></h3><p data-t="f2_p"></p></article><article class="card" data-sc data-from="right" data-at="0.32,0.46"><h3 data-t="f3_t"></h3><p data-t="f3_p"></p></article><article class="card" data-sc data-from="up" data-at="0.44,0.58"><h3 data-t="f4_t"></h3><p data-t="f4_p"></p></article><article class="card" data-sc data-from="right" data-at="0.56,0.70"><h3 data-t="f5_t"></h3><p data-t="f5_p"></p></article><article class="card" data-sc data-from="up" data-at="0.68,0.82"><h3 data-t="f6_t"></h3><p data-t="f6_p"></p></article></div></div></section></div>
+<section class="sec" id="dif"><div class="w"><h2 style="font-size:1.8rem" data-words data-t="d_t"></h2><div class="grid3" style="margin-top:16px"><article class="card rv l" style="--d:0s"><span class="num">★</span><h3 data-t="d1_t"></h3><p data-t="d1_p"></p></article><article class="card rv z" style="--d:0.12s"><span class="num">+</span><h3 data-t="d2_t"></h3><p data-t="d2_p"></p></article><article class="card rv r" style="--d:0.24s"><span class="num">🔒</span><h3 data-t="d3_t"></h3><p data-t="d3_p"></p></article></div></div></section>
 
 <section class="sec alt" id="calcat"><div class="w split">
- <div><h2 data-t="sh_t"></h2><p class="sub" data-t="sh_s"></p><p class="src" data-t="sh_ex"></p></div>
+ <div><h2 data-words data-t="sh_t"></h2><p class="sub" data-t="sh_s"></p><p class="src" data-t="sh_ex"></p></div>
  <div class="shoe" id="shoe-demo"></div>
 </div></section>
 
 <section class="sec" id="progres"><div class="w">
- <h2 data-t="pg_t"></h2><p class="sub" data-t="pg_s"></p>
+ <h2 data-words data-t="pg_t"></h2><p class="sub" data-t="pg_s"></p>
  <div id="hist"></div>
 </div></section>
 
 <section class="sec dark" id="ciencia"><div class="w">
  <div class="sci">
-  <div>
-   <h2 data-t="sc_t2"></h2><p class="sub" data-t="sc_s"></p><a class="btn" href="#pilot" data-t="more"></a>
+  <div class="rv l">
+   <h2 data-words data-t="sc_t2"></h2><p class="sub" data-t="sc_s"></p><a class="btn" href="#pilot" data-t="more"></a>
    <div class="acc">
     <details open><summary data-t="sc1_t"></summary><p data-t="sc1_p"></p></details>
     <details><summary data-t="sc2_t"></summary><p data-t="sc2_p"></p></details>
     <details><summary data-t="sc3_t"></summary><p data-t="sc3_p"></p></details>
    </div>
   </div>
-  <div class="wf" aria-hidden="true"><canvas class="syn" data-v="side" data-st="wire" width="640" height="700"></canvas></div>
+  <div class="wf rv r" aria-hidden="true"><canvas class="syn" data-v="side" data-st="wire" width="640" height="700"></canvas></div>
  </div>
  <div class="split" style="margin-top:56px">
   <div><h3 data-t="why"></h3>
@@ -347,11 +356,11 @@ footer .brand{color:#fff}
 </div></section>
 
 <section class="sec" id="pilot"><div class="w split">
- <div><h2 data-t="j_t"></h2><p class="sub" data-t="j_s"></p>
+ <div class="rv l"><h2 data-words data-t="j_t"></h2><p class="sub" data-t="j_s"></p>
   <div class="card" style="margin-bottom:12px"><h3 data-t="jc1_t"></h3><p data-t="jc1_p"></p></div>
   <div class="card" style="margin-bottom:12px"><h3 data-t="jc2_t"></h3><p data-t="jc2_p"></p></div>
   <div class="card"><h3 data-t="jc3_t"></h3><p data-t="jc3_p"></p></div></div>
- <form class="fm" id="cf">
+ <form class="fm rv r" id="cf">
   <label><span data-t="fm_name"></span><input name="name" required></label>
   <label><span data-t="fm_mail"></span><input name="mail" type="email" required></label>
   <label><span data-t="fm_role"></span><select name="role"><option data-t="r5"></option><option data-t="r1"></option><option data-t="r2"></option><option data-t="r3"></option><option data-t="r4"></option></select></label>
@@ -361,7 +370,7 @@ footer .brand{color:#fff}
 </div></section>
 
 <section class="sec alt"><div class="w">
- <h2 data-t="faq_t"></h2><div style="max-width:800px;margin-top:20px">
+ <h2 data-words data-t="faq_t"></h2><div style="max-width:800px;margin-top:20px">
   <details><summary data-t="q1"></summary><p data-t="a1"></p></details><details><summary data-t="q2"></summary><p data-t="a2"></p></details><details><summary data-t="q3"></summary><p data-t="a3"></p></details><details><summary data-t="q4"></summary><p data-t="a4"></p></details><details><summary data-t="q5"></summary><p data-t="a5"></p></details>
  </div>
 </div></section>
@@ -621,6 +630,10 @@ aj_kl:["Genoll esquerre","Rodilla izquierda","Left knee"],aj_kr:["Genoll dret","
 th_min:["Mín","Mín","Min"],th_avg:["Mitjana","Media","Mean"],th_max:["Màx","Máx","Max"],
 aj_note:["Rang durant el vídeo (percentils 5 a 95). 180° vol dir articulació estesa.","Rango durante el vídeo (percentiles 5 a 95). 180° significa articulación extendida.","Range over the video (5th to 95th percentile). 180° means fully extended."]
 });
+Object.assign(D,{
+n_join:["Contacte o col·labora","Contacto o colabora","Contact or collaborate"],
+j_t:["Contacte o col·labora","Contacto o colabora","Contact or collaborate"]
+});
 async function load(){
  M={...(await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs"))};
  const fs=await M.FilesetResolver.forVisionTasks("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm");
@@ -696,7 +709,8 @@ $("#forms").innerHTML=formHTML(0)+formHTML(1);
 $("#stage").innerHTML=["side","back","front"].map(k=>`<div class="slot"><b data-t="v_${k}"></b><small data-t="s_${k}"></small><br><label class="pick"><span data-t="pick"></span><input type="file" id="f_${k}" accept="video/*"></label><div class="vw" id="w_${k}"><video id="v_${k}" muted playsinline controls></video></div></div>`).join("");
 
 function tr(){
- $$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$$("[data-h]").forEach(e=>e.innerHTML=t(e.dataset.h));$$("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph))}
+ $$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$$("[data-h]").forEach(e=>e.innerHTML=t(e.dataset.h));$$("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
+ $$("[data-words]").forEach(e=>{e.innerHTML=e.textContent.split(" ").map(w=>`<span class="w">${w}</span>`).join(" ")})}
 function renderMode(){
  $$("#modes .mc").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m==MODE));
  $("#flow").style.display=MODE>=0?"block":"none";
@@ -780,19 +794,24 @@ $("#exp").onclick=async()=>{
 
 /* ---------- mesures amb diagrama i barra amb marcador ---------- */
 const SV={deg:v=>v.toFixed(0)+"°",leg:v=>(v*100).toFixed(0)+"%",tr:v=>(v*100).toFixed(0)+"%",hw:v=>v.toFixed(2)+"×",rom:v=>v.toFixed(0)+"°",cad:v=>v.toFixed(0)};
-function mini(k,v){
- const s='stroke="#0fb5a6" stroke-width="5" stroke-linecap="round" fill="none"',d='stroke="#ffffff55" stroke-width="2" stroke-dasharray="4 4" fill="none"',R=Math.PI/180,f=n=>n.toFixed(1),
- J=p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="5" fill="#0e2340" stroke="#dff7f4" stroke-width="2"/>`,L=(a,b,x=s)=>`<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}" ${x}/>`;
- let a=[],o="";
- if(k=="rom"){const th=Math.min(120,v*.9)*R,h=[50,8],kn=[50,52],e=[50+Math.sin(th)*44,52+Math.cos(th)*44];o=L(h,kn)+L(kn,e);a=[h,kn,e]}
- else if(k=="fwd"||k=="bwd"||k=="head"){const th=(k=="head"?v*60:(k=="bwd"?-v:v))*R,h=[50,92],s2=[50+Math.sin(th)*74,92-Math.cos(th)*74];o=L(h,[50,14],d)+L(h,s2);a=[h,s2]}
- else if(k=="pelvis"||k=="shoulder"){const th=v*2.2*R;a=[[50-34*Math.cos(th),50-34*Math.sin(th)],[50+34*Math.cos(th),50+34*Math.sin(th)]];o=L([10,50],[90,50],d)+L(a[0],a[1])}
- else if(k=="over"){const h=[34,8],an=[34+v*70,92];o=L(h,[34,92],d)+L(h,an);a=[h,an]}
- else if(k=="valgus"){const h=[50,8],kn=[50+v*260,50],an=[50,92];o=L(h,an,d)+L(h,kn)+L(kn,an);a=[h,kn,an]}
- else if(k=="pron"||k=="supin"){const th=(k=="pron"?v:-v)*2*R,kn=[50,12],an=[50,66],he=[50+Math.sin(th)*26,66+Math.cos(th)*26];o=L(kn,an)+L(an,he);a=[kn,an,he]}
- else if(k=="cad"){o=L([50,92],[50+Math.sin(.6)*70,92-Math.cos(.6)*70])+L([30,92],[70,92],d);a=[[50,92]]}
- else{const w=Math.min(36,v*28);a=[[50-w,70],[50+w,70]];o=L(a[0],a[1],d)}
- return `<svg viewBox="0 0 100 100">${o}${a.map(J).join("")}</svg>`}
+let MN=0;
+function mini(k,v){const id="g"+(MN++),R=Math.PI/180,f=n=>n.toFixed(1);
+ const T=(a,b,w=10)=>{const p=`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}`;return `<path d="${p}" stroke="#0a8f85" stroke-width="${w+3}" stroke-linecap="round" fill="none"/><path d="${p}" stroke="url(#${id})" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="${p}" stroke="#bffcf4" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" fill="none"/>`};
+ const D=(a,b)=>`<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}" stroke="#ffffff66" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>`;
+ const J=p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="4.5" fill="#0e2340" stroke="#e6fbf8" stroke-width="1.8"/>`;
+ const C=(p,r)=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="${r}" fill="url(#${id})" stroke="#0a8f85" stroke-width="2"/>`;
+ const foot=(an,dir=1,len=16)=>T(an,[an[0]+dir*len,an[1]+3],7);
+ let o="",pts=[];
+ if(k=="rom"){const th=Math.min(120,v*.9)*R,h=[44,6],kn=[48,48],an=[48+Math.sin(th)*40,48+Math.cos(th)*40];o=T(h,kn,12)+T(kn,an,9)+foot(an,1);pts=[h,kn,an]}
+ else if(k=="fwd"||k=="bwd"){const th=(k=="bwd"?-v:v)*R,h=[50,90],s2=[50+Math.sin(th)*58,90-Math.cos(th)*58];o=D(h,[50,20])+T(h,s2,16)+C([s2[0]+Math.sin(th)*14,s2[1]-Math.cos(th)*14],9);pts=[h,s2]}
+ else if(k=="head"){const th=v*60*R,s2=[50,88],hd=[50+Math.sin(th)*52,88-Math.cos(th)*52];o=D(s2,[50,22])+T(s2,hd,8)+C([hd[0]+Math.sin(th)*6,hd[1]-Math.cos(th)*6],12);pts=[s2]}
+ else if(k=="pelvis"||k=="shoulder"){const th=v*2.2*R,a=[50-30*Math.cos(th),46-30*Math.sin(th)],b=[50+30*Math.cos(th),46+30*Math.sin(th)];o=D([10,46],[90,46])+T(a,b,k=="pelvis"?14:10)+T(a,[a[0],a[1]+40],10)+T(b,[b[0],b[1]+40],10);pts=[a,b]}
+ else if(k=="over"){const h=[30,8],kn=[30+v*20,48],an=[30+v*60,90];o=D(h,[30,92])+T(h,kn,11)+T(kn,an,9)+foot(an,1);pts=[h,kn,an]}
+ else if(k=="valgus"){const h=[50,8],kn=[50+v*230,48],an=[50,90];o=D(h,an)+T(h,kn,11)+T(kn,an,9)+T(an,[an[0]-12,an[1]+4],6)+T(an,[an[0]+12,an[1]+4],6);pts=[h,kn,an]}
+ else if(k=="pron"||k=="supin"){const th=(k=="pron"?v:-v)*2*R,kn=[50,10],an=[50,62],he=[50+Math.sin(th)*24,62+Math.cos(th)*24];o=T(kn,an,10)+T(an,he,12)+'<ellipse cx="50" cy="90" rx="22" ry="4" fill="#0a8f85" opacity=".7"/>';pts=[kn,an,he]}
+ else if(k=="cad"){const e=[50+Math.sin(.6)*66,92-Math.cos(.6)*66];o=T([50,92],e,7)+T([28,92],[72,92],8)+C(e,7)}
+ else{const w=Math.min(34,v*26),a=[50-w,84],b=[50+w,84];o=D(a,b)+T([a[0],40],a,10)+T([b[0],40],b,10)+T(a,[a[0]-6,90],6)+T(b,[b[0]+6,90],6);pts=[a,b]}
+ return `<svg viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d1c0"/><stop offset="1" stop-color="#3ecf8e"/></linearGradient></defs>${o}${pts.map(J).join("")}</svg>`}
 function gauge(k,v,m=MODE){const e=thr(k,m),hi=e.d==1,mx=hi?e.b*1.7:e.a*2.2,P=x=>Math.max(0,Math.min(100,x/mx*100));
  const sev=hi?(v>=e.b?2:v>=e.a?1:0):(v<=e.b?2:v<=e.a?1:0),c=["var(--ok)","var(--mid)","var(--bad)"][sev];
  const z=hi?[[e.a,"ok"],[e.b-e.a,"mid"],[mx-e.b,"bad"]]:[[e.b,"bad"],[e.a-e.b,"mid"],[mx-e.a,"ok"]];
@@ -805,39 +824,39 @@ function overlay(x,l,W,H,vw){
  x.save();x.lineCap="round";x.lineJoin="round";x.textAlign="left";x.textBaseline="middle";x.font=`800 ${fs}px Inter,system-ui,sans-serif`;
  const line=(a,b,c="#fff",w=lw,d=[])=>{x.setLineDash(d);x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();x.setLineDash([])};
  const dot=p=>{x.fillStyle="#0e2340";x.beginPath();x.arc(p.x,p.y,lw*2.1,0,7);x.fill();x.strokeStyle="#e6fbf8";x.lineWidth=lw*.9;x.stroke()};
- const tag=(p,s,fill="#0fb5a6",col="#04141c")=>{const w=x.measureText(s).width+fs*1.1,h=fs*1.7;x.fillStyle=fill;x.beginPath();(x.roundRect||x.rect).call(x,p.x,p.y-h/2,w,h,h*.28);x.fill();x.strokeStyle="#04141c";x.lineWidth=lw*.8;x.stroke();x.fillStyle=col;x.fillText(s,p.x+fs*.55,p.y+1)};
- const arc=(a,b,c,s,col,tf)=>{const r=H*.05,a1=Math.atan2(a.y-b.y,a.x-b.x);let d=Math.atan2(c.y-b.y,c.x-b.x)-a1;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
-  x.fillStyle=col+"66";x.beginPath();x.moveTo(b.x,b.y);x.arc(b.x,b.y,r,a1,a1+d,d<0);x.closePath();x.fill();x.strokeStyle=col;x.lineWidth=lw;x.stroke();
-  const m=a1+d/2;tag({x:b.x+Math.cos(m)*r*1.25,y:b.y+Math.sin(m)*r*1.25},s,tf||col)};
+ const wedge=(a,b,c,col,r=H*.04)=>{const a1=Math.atan2(a.y-b.y,a.x-b.x);let df=Math.atan2(c.y-b.y,c.x-b.x)-a1;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;x.fillStyle=col+"77";x.beginPath();x.moveTo(b.x,b.y);x.arc(b.x,b.y,r,a1,a1+df,df<0);x.closePath();x.fill()};
+ const bw=x.measureText("188°").width+fs*1.2,bh=fs*1.8;
+ /* cartell FIX (sempre al mateix lloc) amb una fletxa cap a l'articulació: es llegeix bé encara que la persona vagi ràpid */
+ const callout=(slot,left,txt,fill,jp)=>{const by=H*slot,bx=left?W*.03:W*.97-bw,ax=left?bx+bw:bx,an=Math.atan2(jp.y-by,jp.x-ax),hs=fs*.75;
+  line({x:ax,y:by},jp,fill,lw*.9);
+  x.fillStyle=fill;x.beginPath();x.moveTo(jp.x,jp.y);x.lineTo(jp.x-Math.cos(an-.42)*hs,jp.y-Math.sin(an-.42)*hs);x.lineTo(jp.x-Math.cos(an+.42)*hs,jp.y-Math.sin(an+.42)*hs);x.closePath();x.fill();
+  x.beginPath();(x.roundRect||x.rect).call(x,bx,by-bh/2,bw,bh,bh*.28);x.fill();x.strokeStyle="#04141c";x.lineWidth=lw*.8;x.stroke();
+  x.fillStyle="#04141c";x.textAlign="center";x.fillText(txt,bx+bw/2,by+1);x.textAlign="left"};
+ const dg=v=>Math.round(v)+"°",d1=v=>v.toFixed(1)+"°";
  x.shadowColor="#0fb5a6";x.shadowBlur=lw*3;
  for(const [i,j] of CON)if(ok(i,j))line(g(i),g(j),"#19d1c0",lw*1.5);
  x.shadowBlur=0;
  if(vw=="side"&&ok(0,11,12,23,24)){
   const h=mid(g(23),g(24)),s=mid(g(11),g(12)),d=Math.sign(g(0).x-h.x)||1,up={x:h.x,y:h.y-H*.2},ear=mid(g(7),g(8));
-  const wedge=(a,b,c,col,r=H*.04)=>{const a1=Math.atan2(a.y-b.y,a.x-b.x);let df=Math.atan2(c.y-b.y,c.x-b.x)-a1;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;x.fillStyle=col+"77";x.beginPath();x.moveTo(b.x,b.y);x.arc(b.x,b.y,r,a1,a1+df,df<0);x.closePath();x.fill()};
-  const tagS=(p,s2,sd,fill)=>{const w=x.measureText(s2).width+fs*1.1;tag({x:sd>0?p.x+fs*.9:p.x-fs*.9-w,y:p.y},s2,fill)};
   line(h,up,"#ffffffaa",lw*.8,[9,9]);line(h,s,"#ffb000",lw*1.6);wedge(up,h,s,"#ffb000");
-  tagS(h,(Math.atan2((s.x-h.x)*d,h.y-s.y)*57.3).toFixed(0)+"°",-d,"#ffb000");
-  if(ok(7,8)){line(s,ear,"#7aa7ff",lw*1.5);tagS({x:ear.x,y:ear.y-fs*1.8},(Math.atan2((ear.x-s.x)*d,s.y-ear.y)*57.3).toFixed(0)+"°",-d,"#7aa7ff")}
+  callout(.45,true,dg(Math.atan2((s.x-h.x)*d,h.y-s.y)*57.3),"#ffb000",h);
+  if(ok(7,8)){line(s,ear,"#7aa7ff",lw*1.5);callout(.13,true,dg(Math.atan2((ear.x-s.x)*d,s.y-ear.y)*57.3),"#7aa7ff",ear)}
   const vsum=(a,b,c)=>(l[a].visibility??1)+(l[b].visibility??1)+(l[c].visibility??1),arm=vsum(11,13,15)>=vsum(12,14,16)?[11,13,15]:[12,14,16];
-  if(ok(...arm)){const [p1,p2,p3]=arm.map(g);wedge(p1,p2,p3,"#19d1c0",H*.03);tagS(p2,ang(p1,p2,p3).toFixed(0)+"°",-d)}
-  const lead=(g(27).x-g(28).x)*d>0?0:1;
-  [[23,25,27,31],[24,26,28,32]].forEach(([hp,kn,an,ft],i)=>{const sd=i==lead?d:-d;
-   if(ok(hp,kn,an)){wedge(g(hp),g(kn),g(an),"#19d1c0");tagS(g(kn),ang(g(hp),g(kn),g(an)).toFixed(0)+"°",sd)}
-   if(ok(kn,an,ft)){wedge(g(kn),g(an),g(ft),"#19d1c0",H*.03);tagS({x:g(an).x,y:g(an).y+fs*1.2},ang(g(kn),g(an),g(ft)).toFixed(0)+"°",sd)}});
-  if(ok(27,28)){const a1=g(27),a2=g(28),ld=(a1.x-a2.x)*d>0?a1:a2,ll=Math.hypot(g(23).x-a1.x,g(23).y-a1.y)||1;
-   line({x:h.x,y:ld.y},ld,"#ff8f6b",lw*1.4,[7,7]);tagS({x:ld.x,y:ld.y+fs*2.6},t("ov_step")+" "+(((ld.x-h.x)*d)/ll*100).toFixed(0)+"%",d,"#ff8f6b")}
- } else if(vw!="side"&&ok(11,12,23,24)){
+  if(ok(...arm)){const [p1,p2,p3]=arm.map(g);wedge(p1,p2,p3,"#19d1c0",H*.03);callout(.29,true,dg(ang(p1,p2,p3)),"#19d1c0",p2)}
+  [[23,25,27,31],[24,26,28,32]].forEach(([hp,kn,an,ft],i)=>{
+   if(ok(hp,kn,an)){wedge(g(hp),g(kn),g(an),"#19d1c0");callout(.56+i*.09,false,dg(ang(g(hp),g(kn),g(an))),"#19d1c0",g(kn))}
+   if(ok(kn,an,ft)){wedge(g(kn),g(an),g(ft),"#19d1c0",H*.03);callout(.78+i*.09,false,dg(ang(g(kn),g(an),g(ft))),"#19d1c0",g(an))}})}
+ else if(vw!="side"&&ok(11,12,23,24)){
   const ls=g(11),rs=g(12),lh=g(23),rh=g(24),mh=mid(lh,rh),ms=mid(ls,rs);
   line({x:mh.x,y:mh.y-H*.28},{x:mh.x,y:mh.y+H*.42},"#ffffff88",lw*.8,[9,9]);
-  const tl=(p,r)=>(Math.abs(Math.atan2(r.y-p.y,Math.abs(r.x-p.x)))*57.3).toFixed(1)+"°";
-  line(lh,rh,"#ffb000",lw*1.7);tag({x:mh.x+fs,y:mh.y},t("ov_pelv")+" "+tl(lh,rh),"#ffb000");
-  line(ls,rs,"#7aa7ff",lw*1.7);tag({x:ms.x+fs,y:ms.y-fs},t("ov_sh")+" "+tl(ls,rs),"#7aa7ff");
-  for(const [h,k,n,c] of [[23,25,27,29],[24,26,28,30]])if(ok(h,k,n)){
-   const H0=g(h),K0=g(k),A0=g(n),s=H0.x>mh.x?1:-1,lx=H0.x+(A0.x-H0.x)*(K0.y-H0.y)/((A0.y-H0.y)||1),vl=-(K0.x-lx)*s/Math.hypot(A0.x-H0.x,A0.y-H0.y);
-   line(H0,A0,"#ffffffaa",lw,[6,6]);tag({x:K0.x+(s>0?fs*.6:-fs*7.4),y:K0.y},t("ov_val")+" "+(Math.max(0,vl)*100).toFixed(0)+"%");
+  const tl=(p,r)=>Math.abs(Math.atan2(r.y-p.y,Math.abs(r.x-p.x)))*57.3;
+  line(lh,rh,"#ffb000",lw*1.7);callout(.42,true,d1(tl(lh,rh)),"#ffb000",mh);
+  line(ls,rs,"#7aa7ff",lw*1.7);callout(.2,true,d1(tl(ls,rs)),"#7aa7ff",ms);
+  const legs=[[23,25,27,29],[24,26,28,30]].filter(([h,k,n])=>ok(h,k,n)).sort((a,b)=>g(a[0]).x-g(b[0]).x);
+  legs.forEach(([h,k,n,c],i)=>{const left=legs.length==1?g(h).x<mh.x:i==0,H0=g(h),K0=g(k),A0=g(n),s=H0.x>mh.x?1:-1;
+   line(H0,A0,"#ffffffaa",lw,[6,6]);wedge(H0,K0,A0,"#19d1c0");callout(.62,left,dg(ang(H0,K0,A0)),"#19d1c0",K0);
    if(vw=="back"&&ok(c)){const C0=g(c),ev=(Math.atan2(C0.x-A0.x,C0.y-A0.y)-Math.atan2(A0.x-K0.x,A0.y-K0.y))*57.3*s;
-    line(A0,C0,"#19d1c0",lw*2.2);tag({x:A0.x+(s>0?fs*.6:-fs*7.4),y:A0.y+fs*1.3},t("ov_heel")+" "+ev.toFixed(0)+"°")}}}
+    line(A0,C0,"#19d1c0",lw*2.2);callout(.84,left,d1(ev),"#19d1c0",A0)}})}
  for(const i of [11,12,23,24,25,26,27,28,29,30])if(ok(i))dot(g(i));
  x.textAlign="right";x.fillStyle="#ffffffb3";x.font=`700 ${fs*.8}px Inter,system-ui,sans-serif`;x.fillText("PasÒptim",W-fs,H-fs);x.restore()}
 
@@ -990,7 +1009,7 @@ function apply(){
  $("#theme").setAttribute("aria-label",t("th_t"));$("#cprev").setAttribute("aria-label",t("prev"));$("#cnext").setAttribute("aria-label",t("next"));
  document.documentElement.lang=["ca","es","en"][LI];document.title=t("title");
  tr();$("#langsel").value=["CA","ES","EN"][LI];
- st(sk);$("#ftit").textContent=MODE>=0?t(MODE?"ft_r":"ft_w"):"";guide();renderDemo();renderHist();if(last)show(last.r,last.P);chk()}
+ st(sk);$("#ftit").textContent=MODE>=0?t(MODE?"ft_r":"ft_w"):"";guide();renderDemo();renderHist();if(last)show(last.r,last.P);chk();if(typeof update=="function")update()}
 $("#langsel").onchange=e=>{LI=e.target.selectedIndex;try{localStorage.setItem("pl",LI)}catch(x){}apply()};
 
 /* ---------- navegació i animacions ---------- */
@@ -1031,6 +1050,19 @@ $("#go").onclick=async()=>{
 
 $("#wipe").onclick=()=>{for(const k of ["side","back","front"]){const v=$("#v_"+k);v.pause();if(urls[k])URL.revokeObjectURL(urls[k]);delete urls[k];v.removeAttribute("src");v.load();$("#w_"+k).classList.remove("on");$("#f_"+k).value="";have[k]=0}
  PV.pause();PV.removeAttribute("src");PV.load();FR={};cur=null;px.clearRect(0,0,PC.width,PC.height);$("#player").style.display="none";chk();st("st_wiped")};
+/* ---------- animacions per scroll (escenes fixes, entrades pels costats) ---------- */
+const RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),ease=v=>1-Math.pow(1-v,3),cl=v=>Math.max(0,Math.min(1,v));
+let tk=false;
+function update(){tk=false;const nar=innerWidth<=800||RM;document.documentElement.classList.toggle("narrow",nar);
+ $$("[data-scene]").forEach(sc=>{sc.style.setProperty("--h",sc.dataset.scene);const r=sc.getBoundingClientRect(),span=r.height-innerHeight,p=span>0?cl(-r.top/span):0;sc.style.setProperty("--p",p.toFixed(4));if(nar)return;
+  sc.querySelectorAll("[data-sc]").forEach(el=>{const [a,b]=el.dataset.at.split(",").map(Number),tt=ease(cl((p-a)/(b-a))),f=el.dataset.from||"none";
+   let X=0,Y=0,S=1,O=1;
+   if(el.dataset.out){O=1-.7*tt;S=1-.05*tt;Y=-30*tt}
+   else{O=tt;const Dm={left:[-170,0],right:[170,0],up:[0,120],down:[0,-120],zoom:[0,0],none:[0,0]}[f];X=Dm[0]*(1-tt);Y=Dm[1]*(1-tt);if(f=="zoom")S=.88+.12*tt}
+   el.style.opacity=O.toFixed(3);el.style.transform="translate3d("+X.toFixed(1)+"px,"+Y.toFixed(1)+"px,0) scale("+S.toFixed(3)+")"+(el.dataset.rot?" rotate("+el.dataset.rot+"deg)":"")})});
+ $$("[data-words]").forEach(el=>{const ws=[...el.querySelectorAll("span.w")],r=el.getBoundingClientRect(),p=nar?1:cl((innerHeight*.92-r.top)/(innerHeight*.4));
+  ws.forEach((w,i)=>{w.style.opacity=(.18+.82*cl(p*(ws.length+1)-i)).toFixed(2)})})}
+window.addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(update)}},{passive:true});window.addEventListener("resize",update);
 const setTheme=m=>{document.documentElement.dataset.theme=m;try{localStorage.setItem("po_theme",m)}catch(e){}$("#theme").textContent=m=="light"?"☾":"☀"};
 $("#theme").onclick=()=>setTheme(document.documentElement.dataset.theme=="light"?"dark":"light");
 $("#cprev").onclick=()=>{carousel((ci+2)%3);rcar()};$("#cnext").onclick=()=>{carousel((ci+1)%3);rcar()};
