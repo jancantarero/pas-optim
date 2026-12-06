@@ -7,7 +7,7 @@
 <meta name="description" content="PasÒptim: anàlisi de la marxa amb vídeo, angles sobre el vídeo, exercicis i calçat orientatiu.">
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800;9..144,900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("po_theme")||"dark"}catch(e){}</script>
 <style>
 :root{--bg:#08111f;--bg2:#0b1830;--card:#0f213b;--card2:#132a48;--ink:#eef4fa;--mut:#9db0c4;--line:#1d3350;--navy:#0e2340;--teal:#0fb5a6;--teal2:#0a8f85;--ok:#3ecf8e;--mid:#ffb000;--bad:#ff5d6c;--inp:#0a1730;--inp2:#091a30;--navbg:#0b1830cc;--navbg2:#0b1830f5;--navfg:#fff;--hov:#ffffff14;--onbg:#fff;--onfg:#0a1730;--ul:#c9d6e3;--chipbg:#ffffff12;--ghost:#ffffff55;--mq:#c8d6e4;color-scheme:dark}
@@ -226,6 +226,41 @@ html.narrow [data-sc]{opacity:1!important;transform:none!important}
 .rbar{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}.rbar b{margin-right:auto}.rbar #rst{font-size:.8rem;color:var(--mut)}
 .rbody{flex:1;display:flex;flex-direction:column;min-height:0}.rbody iframe{flex:1;width:100%;border:0;background:#fff}
 .rlinks{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rlinks h4{margin:0 8px 0 0;font-size:.85rem}
+body{font-family:"Source Serif 4",Georgia,serif}
+h1,h2,h3,h4,.vt,.mh,.rt0,#res h3.rt,summary,.stx h3,.shoe h3,.mc b{font-family:"Fraunces",Georgia,serif;text-transform:uppercase;font-weight:800;letter-spacing:.012em}
+h1{font-size:clamp(2.2rem,4.8vw,4.1rem);line-height:1.06}h2{font-size:clamp(1.55rem,3.1vw,2.4rem);line-height:1.12}h3{font-size:1.02rem;line-height:1.25}
+.stx h3{font-size:clamp(1.5rem,2.5vw,2.2rem);line-height:1.08}#res h3.rt{font-size:1.25rem}.rt0{font-size:1.05rem}.vt{font-size:1.25rem}.mh{font-size:.78rem;letter-spacing:.05em}.shoe h3{font-size:1.35rem}.mc b{font-size:1.1rem}
+.brand,.btn,.seg button,.tabs button,.seg2 button,.pick,.ghost2,#menu a,#langsel,.tbtn,.chip{font-family:"Fraunces",Georgia,serif}.btn,.pick{font-weight:700}
+.lrd{display:flex;gap:10px}
+.lrc{flex:1;background:radial-gradient(circle at 50% 35%,#0f3b45 0%,#07121f 75%);border-radius:12px;height:132px;position:relative;display:grid;place-items:center}
+.lrc svg{width:66%;height:64%;filter:drop-shadow(0 0 6px #0fb5a688)}.lrc b{position:absolute;bottom:5px;left:0;right:0;text-align:center;font-size:.88rem}
+.lrs{position:absolute;top:6px;left:9px;font-size:.72rem;font-weight:800;color:#bdeae6;font-family:"Fraunces",Georgia,serif}
+.mr.lrrow{grid-column:1/-1;grid-template-columns:minmax(230px,300px) 1fr}@media(max-width:700px){.mr.lrrow{grid-template-columns:1fr}}
+.tm.lr{border:0;width:22px;height:20px;margin-left:-11px;transform:none;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%);color:#04141c;font-size:.62rem;font-weight:800;display:grid;place-items:start center;padding-top:2px;box-sizing:border-box}
+.tkl i{height:0!important;border-top:3px dashed var(--c);background:none!important}
+.tt{width:9px;height:9px;border-radius:50%;background:#0a1730;border:2px solid #cfe9e4;top:16px}
+.chat{position:fixed;left:18px;bottom:18px;z-index:90}
+.cbtn{display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:13px 20px 13px 16px;background:var(--teal);color:#04141c;font:700 .95rem "Fraunces",Georgia,serif;cursor:pointer;box-shadow:0 10px 30px #0007;transition:transform .2s}
+.cbtn:hover{transform:translateY(-2px) scale(1.03)}.cbtn svg{width:22px;height:22px}
+.cpan{position:fixed;left:18px;bottom:84px;width:min(390px,calc(100vw - 36px));height:min(560px,calc(100vh - 120px));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 70px #000a;display:flex;flex-direction:column;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(14px) scale(.96);transform-origin:bottom left;transition:opacity .22s,transform .22s,visibility .22s}
+.cpan.open{opacity:1;visibility:visible;transform:none}
+.chd{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,#102a4a,#0b1830);color:#fff}
+.chd b{display:block;font:800 .9rem "Fraunces",Georgia,serif;text-transform:uppercase;letter-spacing:.03em}.chd small{color:#aebfd0}
+.chd button{margin-left:auto;border:0;background:#ffffff1f;color:#fff;border-radius:50%;width:32px;height:32px;font-size:1.2rem;cursor:pointer}
+.cmsg{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.cm{max-width:88%;padding:10px 13px;border-radius:16px;font-size:.92rem;line-height:1.45;animation:cin .25s}
+.cm.b{background:var(--hov);color:var(--ink);border-bottom-left-radius:4px;align-self:flex-start}.cm.u{background:var(--teal);color:#04141c;border-bottom-right-radius:4px;align-self:flex-end}
+@keyframes cin{from{opacity:0;transform:translateY(8px)}}
+.cb2{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cb2 button{font:600 .78rem "Fraunces",Georgia,serif;border:1px solid var(--teal);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}.cb2 button:hover{background:var(--teal);color:#04141c}
+.dots3 i{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:var(--mut);animation:d3 1s infinite}.dots3 i:nth-child(2){animation-delay:.15s}.dots3 i:nth-child(3){animation-delay:.3s}
+@keyframes d3{50%{transform:translateY(-4px);opacity:.4}}
+.cchips{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;border-top:1px solid var(--line)}
+.cchips button{flex:none;font:600 .74rem "Fraunces",Georgia,serif;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;white-space:nowrap}.cchips button:hover{border-color:var(--teal)}
+.cf2{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.cf2 input{flex:1;font:inherit;font-size:.92rem;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--inp);color:var(--ink);min-width:0}
+.cnote{margin:0;padding:0 14px 10px;font-size:.68rem;color:var(--mut)}
+@media(max-width:560px){.cbtn .cl{display:none}.cbtn{padding:14px}.cpan{left:10px;bottom:76px;width:calc(100vw - 20px)}}
+@media(prefers-reduced-motion:reduce){.cpan,.cm{transition:none;animation:none}}
 </style>
 </head>
 <body id="top">
@@ -393,6 +428,10 @@ html.narrow [data-sc]{opacity:1!important;transform:none!important}
 
 <footer><div class="w"><div class="brand"><img src="logo.png" alt="" style="background:#fff;border-radius:10px;padding:3px"><span>Pas<b>Òptim</b></span></div><p data-t="foot"></p></div></footer>
 
+<div class="chat" id="chat"><button class="cbtn" id="cbtn" type="button" aria-expanded="false" aria-controls="cpan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg><span class="cl" data-t="c_open"></span></button>
+<section class="cpan" id="cpan" role="dialog" aria-label="Chat"><header class="chd"><div><b data-t="c_title"></b><small data-t="c_sub"></small></div><button id="ccl" type="button">×</button></header>
+<div class="cmsg" id="cmsg" aria-live="polite"></div><div class="cchips" id="cchips"></div>
+<form class="cf2" id="cform"><input id="cin" autocomplete="off" data-ph="c_ph"><button class="btn sm" data-t="c_send"></button></form><p class="cnote" data-t="c_note"></p></section></div>
 <div class="rm" id="rm" hidden><div class="rbox"><div class="rbar"><b data-t="rp_t"></b><span id="rst"></span><button class="btn sm" id="rdl" disabled data-t="rp_dl"></button><button class="ghost2" id="rcl" style="margin:0" data-t="rp_close"></button></div>
 <div class="rbody"><iframe id="rfr" title="PDF"></iframe><div class="rlinks"><h4 data-t="rp_vids"></h4><div id="rlk" style="display:flex;gap:8px;flex-wrap:wrap"></div></div></div></div></div>
 <script type="module">
@@ -468,7 +507,7 @@ foot:["PasÒptim · Projecte de Jan Cantarero Fernández i Iván García Román,
 };
 /* ---------- coneixement: [ca, es, en] ---------- */
 const K={
-valgus:{t:["Genoll cap endins (valg dinàmic)","Rodilla hacia dentro (valgo dinámico)","Knee collapsing inward (dynamic valgus)"],f:"leg",a:.07,b:.11,d:1,tag:"S",
+valgus:{t:["Genoll cap endins (valg dinàmic)","Rodilla hacia dentro (valgo dinámico)","Knee collapsing inward (dynamic valgus)"],f:"deg",a:6,b:10,d:1,tag:"S",
  now:[["Dolor davanter de genoll","Sobrecàrrega de la cintilla iliotibial"],["Dolor anterior de rodilla","Sobrecarga de la cintilla iliotibial"],["Front-of-knee pain","Iliotibial band overload"]],
  fut:[["Tendinopatia de la pota d'ansa","Més càrrega sobre els lligaments del genoll"],["Tendinopatía de la pata de ganso","Más carga sobre los ligamentos de la rodilla"],["Pes anserine tendinopathy","More load on the knee ligaments"]],
  ex:[["Clamshell amb goma 3×15 per costat","Passos laterals amb goma 3×12","Esquat a una cama davant d'un mirall 3×8"],["Clamshell con goma 3×15 por lado","Pasos laterales con goma 3×12","Sentadilla a una pierna frente a un espejo 3×8"],["Banded clamshell 3×15 each side","Banded side steps 3×12","Single-leg squat in front of a mirror 3×8"]]},
@@ -716,14 +755,18 @@ const q=(a,p)=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y);return s
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
 const ang=(a,b,c)=>{const u={x:a.x-b.x,y:a.y-b.y},w={x:c.x-b.x,y:c.y-b.y};return Math.acos(Math.max(-1,Math.min(1,(u.x*w.x+u.y*w.y)/((Math.hypot(u.x,u.y)*Math.hypot(w.x,w.y))||1))))*57.3};
 
-function front({fr,W,H}){const a={pel:[],sh:[],sw:[],wd:[],vl:[]};
+function front({fr,W,H}){const a={pel:[],sh:[],sw:[],wd:[],vl:[],dl:[],dr:[],al:[],ar:[],pl:[],pr:[]};
  for(const f of fr){const l=f.lm;if(!vis(l,[11,12,23,24,25,26,27,28]))continue;
   const [ls,rs,lh,rh,lk,rk,la,ra]=[11,12,23,24,25,26,27,28].map(i=>({x:l[i].x*W,y:l[i].y*H}));
   const hw=Math.abs(lh.x-rh.x);if(hw<W*.02)continue;const mh=(lh.x+rh.x)/2;
   const tt=(p,r)=>Math.abs(Math.atan2(r.y-p.y,Math.abs(r.x-p.x)))*57.3;
   a.pel.push(tt(lh,rh));a.sh.push(tt(ls,rs));a.sw.push(((ls.x+rs.x)/2-mh)/hw);a.wd.push(Math.abs(la.x-ra.x)/hw);
   for(const [h,k,n,s] of [[lh,lk,la,lh.x>rh.x?1:-1],[rh,rk,ra,rh.x>lh.x?1:-1]]){
-   const lx=h.x+(n.x-h.x)*(k.y-h.y)/((n.y-h.y)||1);a.vl.push(-(k.x-lx)*s/Math.hypot(n.x-h.x,n.y-h.y))}}
+   const lx=h.x+(n.x-h.x)*(k.y-h.y)/((n.y-h.y)||1);a.vl.push(-(k.x-lx)*s/Math.hypot(n.x-h.x,n.y-h.y))}
+  {const tilt=Math.atan2(rh.y-lh.y,Math.abs(rh.x-lh.x))*57.3;a.dl.push(Math.max(0,-tilt));a.dr.push(Math.max(0,tilt));
+   [[29,lh,lk,la,"l"],[30,rh,rk,ra,"r"]].forEach(([ic,h,k,n,sd])=>{const s=h.x>mh?1:-1,phT=Math.atan2(k.x-h.x,k.y-h.y),phS=Math.atan2(n.x-k.x,n.y-k.y);
+    a["a"+sd].push(-(phS-phT)*57.3*s);
+    if((l[ic].visibility??1)>.5){const C={x:l[ic].x*W,y:l[ic].y*H};a["p"+sd].push(-(Math.atan2(C.x-n.x,C.y-n.y)-phS)*57.3*s)}})}}
  return a}
 
 function side({fr,W,H}){const a={ln:[],hd:[],k:[[],[]],S:[],bp:[],aj:{head:[],elb:[],kl:[],kr:[],al:[],ar:[]}};let d=0;
@@ -762,7 +805,7 @@ const li=a=>"<ul>"+a.map(s=>"<li>"+s+"</li>").join("")+"</ul>";
 const mid=(a,b)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2});
 
 /* llindars: el mode córrer en té de propis (provisionals) */
-const TH={1:{cad:{a:160,b:150},fwd:{a:15,b:20},rom:{a:80,b:65},over:{a:.6,b:.8},valgus:{a:.08,b:.12}}};
+const TH={1:{cad:{a:160,b:150},fwd:{a:15,b:20},rom:{a:80,b:65},over:{a:.6,b:.8},valgus:{a:7,b:11}}};
 const thr=(k,m=MODE)=>({...K[k],...((TH[m]||{})[k]||{})});
 
 /* ---------- formularis separats ---------- */
@@ -799,9 +842,10 @@ function evalV(V,m=MODE){const bad=[],oks=[];
  return {bad:bad.sort((x,y)=>y.sev-x.sev),oks}}
 function analyze(F,S,B){
  const m=q(F.wd,.5);
- const V={valgus:q(F.vl,.85),pelvis:q(F.pel,.9),shoulder:q(F.sh,.9),sway:q(F.sw,.95)-q(F.sw,.05),wide:m,narrow:m,
-  fwd:avg(S.ln),bwd:-avg(S.ln),head:q(S.hd,.5),rom:(q(S.k[0],.95)-q(S.k[0],.05)+q(S.k[1],.95)-q(S.k[1],.05))/2,over:S.ov,cad:S.cad,pron:B,supin:-B};
- return {...evalV(V),V,m:{step:S.stp,cad:S.cad,aj:{...Object.fromEntries(Object.entries(S.aj).map(([k,a])=>[k,[q(a,.05),avg(a),q(a,.95)]])),trunk:[q(S.ln,.05),avg(S.ln),q(S.ln,.95)]}}}}
+ const lr={pronL:q(F.pl,.5),pronR:q(F.pr,.5),pelL:q(F.dl,.9),pelR:q(F.dr,.9),addL:q(F.al,.25),addR:q(F.ar,.25)},pp=[lr.pronL,lr.pronR].filter(isFinite),pv=pp.length?-avg(pp):B;
+ const V={valgus:Math.max(0,-lr.addL,-lr.addR),pelvis:Math.max(lr.pelL,lr.pelR),shoulder:q(F.sh,.9),sway:q(F.sw,.95)-q(F.sw,.05),wide:m,narrow:m,
+  fwd:avg(S.ln),bwd:-avg(S.ln),head:q(S.hd,.5),rom:(q(S.k[0],.95)-q(S.k[0],.05)+q(S.k[1],.95)-q(S.k[1],.05))/2,over:S.ov,cad:S.cad,pron:pv,supin:-pv};
+ return {...evalV(V),V,lr,m:{step:S.stp,cad:S.cad,aj:{...Object.fromEntries(Object.entries(S.aj).map(([k,a])=>[k,[q(a,.05),avg(a),q(a,.95)]])),trunk:[q(S.ln,.05),avg(S.ln),q(S.ln,.95)]}}}}
 const merge=(a,b)=>Object.fromEntries(Object.keys(a).map(k=>[k,a[k].concat(b[k])]));
 
 /* ---------- peces visuals ---------- */
@@ -884,7 +928,7 @@ $("#exp").onclick=()=>exportVid(cur).catch(e=>{$("#exps").textContent=e.message}
 /* ---------- mesures amb diagrama i barra amb marcador ---------- */
 const SV={deg:v=>v.toFixed(0)+"°",leg:v=>(v*100).toFixed(0)+"%",tr:v=>(v*100).toFixed(0)+"%",hw:v=>v.toFixed(2)+"×",rom:v=>v.toFixed(0)+"°",cad:v=>v.toFixed(0)};
 let MN=0;
-function mini(k,v){const id="g"+(MN++),R=Math.PI/180,f=n=>n.toFixed(1);
+function mini(k,v,mir){const id="g"+(MN++),R=Math.PI/180,f=n=>n.toFixed(1);
  const T=(a,b,w=10)=>{const p=`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}`;return `<path d="${p}" stroke="#0a8f85" stroke-width="${w+3}" stroke-linecap="round" fill="none"/><path d="${p}" stroke="url(#${id})" stroke-width="${w}" stroke-linecap="round" fill="none"/><path d="${p}" stroke="#bffcf4" stroke-opacity=".5" stroke-width="2" stroke-linecap="round" fill="none"/>`};
  const D=(a,b)=>`<path d="M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}" stroke="#ffffff66" stroke-width="1.6" stroke-dasharray="4 4" fill="none"/>`;
  const J=p=>`<circle cx="${f(p[0])}" cy="${f(p[1])}" r="4.5" fill="#0e2340" stroke="#e6fbf8" stroke-width="1.8"/>`;
@@ -896,21 +940,21 @@ function mini(k,v){const id="g"+(MN++),R=Math.PI/180,f=n=>n.toFixed(1);
  else if(k=="head"){const th=v*60*R,s2=[50,88],hd=[50+Math.sin(th)*52,88-Math.cos(th)*52];o=D(s2,[50,22])+T(s2,hd,8)+C([hd[0]+Math.sin(th)*6,hd[1]-Math.cos(th)*6],12);pts=[s2]}
  else if(k=="pelvis"||k=="shoulder"){const th=v*2.2*R,a=[50-30*Math.cos(th),46-30*Math.sin(th)],b=[50+30*Math.cos(th),46+30*Math.sin(th)];o=D([10,46],[90,46])+T(a,b,k=="pelvis"?14:10)+T(a,[a[0],a[1]+40],10)+T(b,[b[0],b[1]+40],10);pts=[a,b]}
  else if(k=="over"){const h=[30,8],kn=[30+v*20,48],an=[30+v*60,90];o=D(h,[30,92])+T(h,kn,11)+T(kn,an,9)+foot(an,1);pts=[h,kn,an]}
- else if(k=="valgus"){const h=[50,8],kn=[50+v*230,48],an=[50,90];o=D(h,an)+T(h,kn,11)+T(kn,an,9)+T(an,[an[0]-12,an[1]+4],6)+T(an,[an[0]+12,an[1]+4],6);pts=[h,kn,an]}
+ else if(k=="valgus"){const h=[50,8],kn=[50+v*2.6,48],an=[50,90];o=D(h,an)+T(h,kn,11)+T(kn,an,9)+T(an,[an[0]-12,an[1]+4],6)+T(an,[an[0]+12,an[1]+4],6);pts=[h,kn,an]}
  else if(k=="pron"||k=="supin"){const th=(k=="pron"?v:-v)*2*R,kn=[50,10],an=[50,62],he=[50+Math.sin(th)*24,62+Math.cos(th)*24];o=T(kn,an,10)+T(an,he,12)+'<ellipse cx="50" cy="90" rx="22" ry="4" fill="#0a8f85" opacity=".7"/>';pts=[kn,an,he]}
  else if(k=="cad"){const e=[50+Math.sin(.6)*66,92-Math.cos(.6)*66];o=T([50,92],e,7)+T([28,92],[72,92],8)+C(e,7)}
  else{const w=Math.min(34,v*26),a=[50-w,84],b=[50+w,84];o=D(a,b)+T([a[0],40],a,10)+T([b[0],40],b,10)+T(a,[a[0]-6,90],6)+T(b,[b[0]+6,90],6);pts=[a,b]}
- return `<svg viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d1c0"/><stop offset="1" stop-color="#3ecf8e"/></linearGradient></defs>${o}${pts.map(J).join("")}</svg>`}
+ return `<svg viewBox="0 0 100 100"${mir?' style="transform:scaleX(-1)"':""}><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d1c0"/><stop offset="1" stop-color="#3ecf8e"/></linearGradient></defs>${o}${pts.map(J).join("")}</svg>`}
 function gauge(k,v,m=MODE,src=""){const e=thr(k,m),hi=e.d==1,mx=hi?e.b*1.7:e.a*2.2,P=x=>Math.max(0,Math.min(100,x/mx*100));
  const sev=hi?(v>=e.b?2:v>=e.a?1:0):(v<=e.b?2:v<=e.a?1:0),c=["var(--ok)","var(--mid)","var(--bad)"][sev];
  const z=hi?[[e.a,"ok"],[e.b-e.a,"mid"],[mx-e.b,"bad"]]:[[e.b,"bad"],[e.a-e.b,"mid"],[mx-e.a,"ok"]];
- return `<div class="mr"><div class="md">${mini(k,v)}<b>${SV[e.f](v)}</b></div><div class="mg"><div class="mh">${e.t[LI]}${src?`<span class="sb">${t(src)}</span>`:""}</div><div class="tk"><div class="tkl">${z.map(([w,n])=>`<i style="width:${w/mx*100}%;background:var(--${n})"></i>`).join("")}</div>${[e.a,e.b].map(x=>`<span class="tt" style="left:${P(x)}%"></span><span class="tv" style="left:${P(x)}%">${SV[e.f](x)}</span>`).join("")}<span class="tm" style="left:${P(v)}%;--c:${c}"></span></div><div class="cp"><span>${t(hi?"cap_ok":"cap_lo")}</span><span>${t(hi?"cap_hi":"cap_ok")}</span></div></div></div>`}
+ return `<div class="mr"><div class="md">${mini(k,v)}<b>${SV[e.f](v)}</b></div><div class="mg"><div class="mh">${e.t[LI]}${src?`<span class="sb">${t(src)}</span>`:""}</div><div class="tk"><div class="tkl">${z.map(([w,n])=>`<i style="width:${w/mx*100}%;--c:var(--${n})"></i>`).join("")}</div>${[e.a,e.b].map(x=>`<span class="tt" style="left:${P(x)}%"></span><span class="tv" style="left:${P(x)}%">${SV[e.f](x)}</span>`).join("")}<span class="tm" style="left:${P(v)}%;--c:${c}"></span></div><div class="cp"><span>${t(hi?"cap_ok":"cap_lo")}</span><span>${t(hi?"cap_hi":"cap_ok")}</span></div></div></div>`}
 
 /* ---------- angles dibuixats sobre el vídeo ---------- */
 const CON=[[11,12],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[27,31],[29,31],[28,30],[28,32],[30,32],[11,13],[13,15],[12,14],[14,16]];
 function overlay(x,l,W,H,vw){
  const fs=Math.max(13,H*.026),lw=Math.max(2,H*.0042),g=i=>({x:l[i].x*W,y:l[i].y*H}),ok=(...ids)=>ids.every(i=>(l[i].visibility??1)>.4);
- x.save();x.lineCap="round";x.lineJoin="round";x.textAlign="left";x.textBaseline="middle";x.font=`800 ${fs}px Inter,system-ui,sans-serif`;
+ x.save();x.lineCap="round";x.lineJoin="round";x.textAlign="left";x.textBaseline="middle";x.font=`800 ${fs}px Fraunces,Georgia,serif`;
  const line=(a,b,c="#fff",w=lw,d=[])=>{x.setLineDash(d);x.strokeStyle=c;x.lineWidth=w;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();x.setLineDash([])};
  const dot=p=>{x.fillStyle="#0e2340";x.beginPath();x.arc(p.x,p.y,lw*2.1,0,7);x.fill();x.strokeStyle="#e6fbf8";x.lineWidth=lw*.9;x.stroke()};
  const wedge=(a,b,c,col,r=H*.04)=>{const a1=Math.atan2(a.y-b.y,a.x-b.x);let df=Math.atan2(c.y-b.y,c.x-b.x)-a1;while(df>Math.PI)df-=2*Math.PI;while(df<-Math.PI)df+=2*Math.PI;x.fillStyle=col+"77";x.beginPath();x.moveTo(b.x,b.y);x.arc(b.x,b.y,r,a1,a1+df,df<0);x.closePath();x.fill()};
@@ -942,12 +986,15 @@ function overlay(x,l,W,H,vw){
   line(lh,rh,"#ffb000",lw*1.7);callout(.42,true,d1(tl(lh,rh)),"#ffb000",mh);
   line(ls,rs,"#7aa7ff",lw*1.7);callout(.2,true,d1(tl(ls,rs)),"#7aa7ff",ms);
   const legs=[[23,25,27,29],[24,26,28,30]].filter(([h,k,n])=>ok(h,k,n)).sort((a,b)=>g(a[0]).x-g(b[0]).x);
+  const yl=ok(27,28)?[g(27).y,g(28).y]:null;
   legs.forEach(([h,k,n,c],i)=>{const left=legs.length==1?g(h).x<mh.x:i==0,H0=g(h),K0=g(k),A0=g(n),s=H0.x>mh.x?1:-1;
-   line(H0,A0,"#ffffffaa",lw,[6,6]);wedge(H0,K0,A0,"#19d1c0");callout(.62,left,dg(ang(H0,K0,A0)),"#19d1c0",K0);
-   if(vw=="back"&&ok(c)){const C0=g(c),ev=(Math.atan2(C0.x-A0.x,C0.y-A0.y)-Math.atan2(A0.x-K0.x,A0.y-K0.y))*57.3*s;
-    line(A0,C0,"#19d1c0",lw*2.2);callout(.84,left,d1(ev),"#19d1c0",A0)}})}
+   line(H0,A0,"#ffffffaa",lw,[6,6]);wedge(H0,K0,A0,"#19d1c0");
+   /* només surten els números de la cama que fa el pas (la més baixa); quan canvia de cama, canvien els cartells */
+   const act=!yl||Math.abs(yl[0]-yl[1])<H*.008||(n==27?yl[0]>yl[1]:yl[1]>yl[0]),phS=Math.atan2(A0.x-K0.x,A0.y-K0.y),add=-(phS-Math.atan2(K0.x-H0.x,K0.y-H0.y))*57.3*s;
+   if(act)callout(.62,left,dg(add),"#19d1c0",K0);
+   if(vw=="back"&&ok(c)){const C0=g(c),ev=(Math.atan2(C0.x-A0.x,C0.y-A0.y)-phS)*57.3*s;line(A0,C0,"#19d1c0",lw*2.2);if(act)callout(.84,left,d1(-ev),"#19d1c0",A0)}})}
  for(const i of [11,12,23,24,25,26,27,28,29,30])if(ok(i))dot(g(i));
- x.textAlign="right";x.fillStyle="#ffffffb3";x.font=`700 ${fs*.8}px Inter,system-ui,sans-serif`;x.fillText("PasÒptim",W-fs,H-fs);x.restore()}
+ x.textAlign="right";x.fillStyle="#ffffffb3";x.font=`700 ${fs*.8}px Fraunces,Georgia,serif`;x.fillText("PasÒptim",W-fs,H-fs);x.restore()}
 
 /* ---------- postura sintètica (exemple animat quan encara no hi ha vídeo) ---------- */
 function synth(tm,vw,V,W,H,ox=0){
@@ -965,8 +1012,8 @@ function synth(tm,vw,V,W,H,ox=0){
   const hw=.055,pt=V.pelvis*R*Math.sin(p),hy=.5+.004*Math.sin(2*p),sh=V.shoulder*R*Math.sin(p+1),sw=V.sway*.05*Math.sin(p),dw=.028*V.wide;
   [[23,25,27,29,31,-1,0],[24,26,28,30,32,1,Math.PI]].forEach(([ih,ik,ia,ic,io,s,ph])=>{
    const lift=.05*Math.max(0,Math.sin(p+ph)),hyy=hy+s*hw*Math.sin(pt),hx=s*hw+sw;
-   P(ih,hx,hyy);P(ik,hx-s*V.valgus*.38*(1-lift*8),hyy+.18-lift*.5);P(ia,s*(hw+dw)+sw,hyy+.36-lift);
-   const hh=s*Math.sin(V.pron*R)*.03;P(ic,s*(hw+dw)+sw+hh,hyy+.39-lift);P(io,s*(hw+dw)+sw+hh,hyy+.39-lift)});
+   const ax=s*hw*V.wide+sw,kx=(hx+ax)/2-s*V.valgus*.00157*(1-lift*8),ky=hyy+.18-lift*.5,ay=hyy+.36-lift,phS=Math.atan2(ax-kx,ay-ky),hxh=ax+.03*Math.tan(phS+s*V.pron*R);
+   P(ih,hx,hyy);P(ik,kx,ky);P(ia,ax,ay);P(ic,hxh,ay+.03);P(io,hxh,ay+.03)});
   P(11,-.09+sw,.3-.09*Math.sin(sh));P(12,.09+sw,.3+.09*Math.sin(sh));P(7,-.025+sw,.2);P(8,.025+sw,.2);P(0,sw,.2);
   P(13,-.115+sw,.4);P(15,-.12+sw,.5);P(14,.115+sw,.4);P(16,.12+sw,.5)}
  return l}
@@ -983,20 +1030,20 @@ function wire(x,l,W,H){const g=i=>({x:l[i].x*W,y:l[i].y*H});x.save();x.lineCap="
 /* ---------- demo: exemples, vistes i activitat ---------- */
 const mk=o=>({narrow:o.wide,bwd:-o.fwd,supin:-o.pron,...o});
 const EX={
-a:mk({valgus:.04,pelvis:2.5,shoulder:3,sway:.15,wide:.7,fwd:6,head:.1,rom:52,over:.38,cad:112,pron:3}),
-b:mk({valgus:.13,pelvis:8.5,shoulder:7,sway:.35,wide:.5,fwd:8,head:.15,rom:50,over:.42,cad:108,pron:9}),
-c:mk({valgus:.05,pelvis:3,shoulder:4,sway:.2,wide:.8,fwd:17,head:.36,rom:33,over:.68,cad:88,pron:-9})};
+a:mk({valgus:3,pelvis:2.5,shoulder:3,sway:.15,wide:.7,fwd:6,head:.1,rom:52,over:.38,cad:112,pron:3}),
+b:mk({valgus:11,pelvis:8.5,shoulder:7,sway:.35,wide:.5,fwd:8,head:.15,rom:50,over:.42,cad:108,pron:9}),
+c:mk({valgus:4,pelvis:3,shoulder:4,sway:.2,wide:.8,fwd:17,head:.36,rom:33,over:.68,cad:88,pron:-9})};
 const EXR={
-a:mk({valgus:.05,pelvis:3,shoulder:3,sway:.15,wide:.7,fwd:9,head:.1,rom:92,over:.5,cad:168,pron:4}),
-b:mk({valgus:.14,pelvis:9,shoulder:7,sway:.38,wide:.5,fwd:10,head:.15,rom:90,over:.55,cad:165,pron:10}),
-c:mk({valgus:.06,pelvis:3,shoulder:4,sway:.2,wide:.8,fwd:21,head:.36,rom:60,over:.85,cad:148,pron:-10})};
-const VIEWS={side:["fwd","rom","over","cad","head"],back:["valgus","pelvis","pron","sway","wide"]};
+a:mk({valgus:3.5,pelvis:3,shoulder:3,sway:.15,wide:.7,fwd:9,head:.1,rom:92,over:.5,cad:168,pron:4}),
+b:mk({valgus:12,pelvis:9,shoulder:7,sway:.38,wide:.5,fwd:10,head:.15,rom:90,over:.55,cad:165,pron:10}),
+c:mk({valgus:4,pelvis:3,shoulder:4,sway:.2,wide:.8,fwd:21,head:.36,rom:60,over:.85,cad:148,pron:-10})};
+const VIEWS={side:["fwd","rom","over","cad","head"],back:["shoulder","sway","wide"]};
 let dv="side",de="a",dm=0,dpause=false,dlive=false,dtm=0,gt=0,dlast=0;
 const DEX=()=>(dm?EXR:EX)[de];
 function renderDemo(){const V=DEX(),r=evalV(V,dm),P0={ai:dm,sex:"",h:0,wt:0,km:0,prev:0,long:0,mol:[]};
  $$("#vtabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==dv));$$("#mtabs button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m==dm));$$("#exs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.e==de));
  $("#vtit").textContent=t("vt_"+dv)+" · "+t(dm?"m_run":"m_walk");$("#vdesc").textContent=t("vd_"+dv);
- $("#dg").innerHTML=VIEWS[dv].map(k=>gauge(k,V[k],dm,srcOf(k,{}))).join("");
+ $("#dg").innerHTML=(dv=="back"?lrPanel(lrDemo(V),dm):"")+VIEWS[dv].map(k=>gauge(k,V[k],dm,srcOf(k,{}))).join("");
  $("#dfind").innerHTML=findHTML(r.bad,P0);$("#shoe-demo").innerHTML=shoeHTML(r.bad,P0);
  $("#dpause").textContent=t(dpause?"play_v":"pause_v");renderScreens()}
 $$("#vtabs button").forEach(b=>b.onclick=()=>{dv=b.dataset.v;renderDemo();setDemoVideo()});
@@ -1074,7 +1121,7 @@ function renderHist(){const h=hist(),el=$("#hist");
 /* ---------- informe ---------- */
 function ajHTML(a){if(!a)return"";const R=[["aj_head","head"],["aj_trunk","trunk"],["aj_elb","elb"],["aj_kl","kl"],["aj_kr","kr"],["aj_al","al"],["aj_ar","ar"]];
  return `<table class="ct"><tr><th>${t("th_m")}</th><th>${t("th_min")}</th><th>${t("th_avg")}</th><th>${t("th_max")}</th></tr>${R.filter(([,k])=>a[k]&&a[k].every(isFinite)).map(([n,k])=>`<tr><td>${t(n)}</td>${a[k].map(v=>`<td>${v.toFixed(0)}°</td>`).join("")}</tr>`).join("")}</table><p class="src">${t("aj_note")}</p>`}
-function show({bad,oks,m,V},P){
+function show({bad,oks,m,V,lr},P){
  const sc=Math.max(0,100-bad.reduce((n,b)=>n+b.sev*7,0)),col=sc>=80?"var(--ok)":sc>=60?"var(--mid)":"var(--bad)";
  $("#ring").style.background=`conic-gradient(${col} ${sc*3.6}deg,var(--line) 0)`;$("#sc").textContent=sc;
  $("#verd").textContent=t(sc>=80?"v_hi":sc>=60?"v_mid":"v_lo");
@@ -1084,7 +1131,7 @@ function show({bad,oks,m,V},P){
   ...P.ex.map(([a,b])=>[t(a),t(b)]),[t("f_pain"),P.mol.length?P.mol.map(z=>t("m_"+z)).join(", "):t("none")],[t("fi_step"),P.h&&isFinite(m.step)?"≈"+Math.round(m.step*P.h)+" cm":"–"],[t("f_cad"),isFinite(m.cad)?m.cad.toFixed(0)+" "+t("spm"):"–"]];
  $("#fich").innerHTML=fi.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join("");
  $("#ajt").innerHTML=ajHTML(m.aj);
- $("#gauges").innerHTML=Object.keys(K).filter(k=>k!="narrow"&&k!="bwd"&&isFinite(V[k])).map(k=>gauge(k,V[k],P.ai,srcOf(k,P))).join("");
+ {const G=k=>isFinite(V[k])?gauge(k,V[k],P.ai,srcOf(k,P)):"";$("#gauges").innerHTML=["fwd","head","rom","over","cad"].map(G).join("")+(lr?lrPanel(lr,P.ai):"")+["shoulder","sway","wide"].map(G).join("")}
  $("#fl").innerHTML=findHTML(bad,P);
  const refer=bad.some(b=>b.sev==2)||P.mol.length||P.long||sc<60;
  $("#ref").innerHTML=(refer?`<div class="note"><b>${t("ref_t")}</b> ${P.mol.length||P.long?t("ref_p1")+(P.long?t("ref_p2"):"")+". ":""}${P.prev?t("ref_p3")+" ":""}${t("ref_p4")}</div>`:`<div class="note">${t("ref_ok")}</div>`)+(P.ai?`<div class="note">${t("th_run")}</div>`:"");
@@ -1098,7 +1145,7 @@ function apply(){
  $("#theme").setAttribute("aria-label",t("th_t"));$("#cprev").setAttribute("aria-label",t("prev"));$("#cnext").setAttribute("aria-label",t("next"));
  document.documentElement.lang=["ca","es","en"][LI];document.title=t("title");
  tr();$("#langsel").value=["CA","ES","EN"][LI];
- st(sk);$("#ftit").textContent=MODE>=0?t(MODE?"ft_r":"ft_w"):"";guide();renderDemo();renderHist();if(last)show(last.r,last.P);chk();if(typeof update=="function")update()}
+ st(sk);$("#ftit").textContent=MODE>=0?t(MODE?"ft_r":"ft_w"):"";guide();renderDemo();renderHist();if(last)show(last.r,last.P);chk();if(typeof renderChat=="function")renderChat();if(typeof update=="function")update()}
 $("#langsel").onchange=e=>{LI=e.target.selectedIndex;try{localStorage.setItem("pl",LI)}catch(x){}apply()};
 
 /* ---------- navegació i animacions ---------- */
@@ -1239,6 +1286,7 @@ async function buildPDF(){
  H1(t("rp_s4"));
  TBL([t("rp_meas"),t("rp_val"),t("rp_ideal"),t("rp_state"),t("rp_srcv")],Object.keys(K).filter(k=>k!="narrow"&&k!="bwd"&&isFinite(V[k])).map(k=>{const e=thr(k,P.ai),v=V[k],hi=e.d==1,sev=hi?(v>=e.b?2:v>=e.a?1:0):(v<=e.b?2:v<=e.a?1:0);
   return [e.t[LI],SV[e.f](v),(hi?"<= ":">= ")+SV[e.f](e.a),{s:t(["rp_ok","sev1","sev2"][sev]),c:[[31,157,107],[217,138,0],[214,46,58]][sev],b:true},t(srcOf(k,P))]}),[62,28,32,26,32]);
+ if(r.lr){const LR=lrRows(r.lr,P.ai);if(LR.length){H2(t("rp_lr"));TBL([t("rp_meas"),t("lr_l"),t("lr_r"),t("rp_state")],LR.map(x=>[x.title,x.v[0].toFixed(1)+" deg",x.v[1].toFixed(1)+" deg",{s:t(["rp_ok","sev1","sev2"][Math.max(...x.s)]),c:[[31,157,107],[217,138,0],[214,46,58]][Math.max(...x.s)],b:true}]),[70,32,32,46])}}
  /* 5 angles articulars */
  H1(t("rp_s5"));
  const A=r.m.aj,AR=[["aj_head","head"],["aj_trunk","trunk"],["aj_elb","elb"],["aj_kl","kl"],["aj_kr","kr"],["aj_al","al"],["aj_ar","ar"]].filter(([,k])=>A&&A[k]&&A[k].every(isFinite));
@@ -1293,6 +1341,103 @@ async function openReport(){
  catch(e){console.error(e);$("#rst").textContent=t("rp_err")+" ["+(e&&e.message?e.message:e)+"]"}}
 $("#rep").onclick=openReport;$("#rcl").onclick=()=>{$("#rm").hidden=true};
 $("#rdl").onclick=()=>{if(!RURL)return;const a=document.createElement("a");a.href=RURL;a.download="PasOptim-"+rid()+".pdf";a.click()};
+
+/* ---------- vista posterior: costat esquerre (I) i dret (D) ---------- */
+const c01=v=>Math.max(0,Math.min(1,v)),LCOL=["var(--ok)","var(--mid)","var(--bad)"];
+function lrRows(lr,m){
+ const sv=(e,v)=>{const x=Math.abs(v);return x>=e.b?2:x>=e.a?1:0};
+ return [
+  {k:"pron",title:t("lr_pron"),e:thr("pron",m),sym:true,v:[lr.pronL,lr.pronR],cap:["c_overpron","c_oversup"],mini:"pron"},
+  {k:"pel",title:t("lr_pel"),e:thr("pelvis",m),sym:false,v:[lr.pelL,lr.pelR],cap:["c_aligned","c_pelvdrop"],mini:"pelvis"},
+  {k:"add",title:t("lr_add"),e:thr("valgus",m),sym:true,v:[lr.addL,lr.addR],cap:["c_addex","c_abdex"],mini:"valgus"}
+ ].filter(r=>r.v.every(isFinite)).map(r=>({...r,s:r.v.map(v=>sv(r.e,v))}))}
+function lrPanel(lr,m=MODE){if(!lr)return"";
+ return lrRows(lr,m).map(r=>{const {a,b}=r.e,mx=b*1.8,tot=r.sym?2*mx:mx,P=x=>(r.sym?c01((x+mx)/(2*mx)):c01(x/mx))*100;
+  const zones=r.sym?[[mx-b,"bad"],[b-a,"mid"],[2*a,"ok"],[b-a,"mid"],[mx-b,"bad"]]:[[a,"ok"],[b-a,"mid"],[mx-b,"bad"]],ticks=r.sym?[-b,-a,a,b]:[0,a,b];
+  const cards=[0,1].map(i=>{const v=r.v[i],vi=r.mini=="pelvis"?(i?v:-v):-v,mir=r.mini=="pron"?i==0:r.mini=="valgus"?i==1:false;
+   return `<div class="lrc"><div class="lrs">${t(i?"lr_r":"lr_l")}</div>${mini(r.mini,vi,mir)}<b style="color:${LCOL[r.s[i]]}">${v.toFixed(1)}°</b></div>`}).join("");
+  const mk=r.v.map((v,i)=>`<span class="tm lr" style="left:${P(v)}%;top:${i?0:9}px;--c:${LCOL[r.s[i]]}">${t(i?"lr_r":"lr_l")}</span>`).join("");
+  return `<div class="mr lrrow"><div class="lrd">${cards}</div><div class="mg"><div class="mh">${r.title}</div><div class="tk"><div class="tkl">${zones.map(([w,n])=>`<i style="width:${w/tot*100}%;--c:var(--${n})"></i>`).join("")}</div>${ticks.map(x=>`<span class="tt" style="left:${P(x)}%"></span><span class="tv" style="left:${P(x)}%">${(r.sym&&x>0?"+":"")+x.toFixed(0)}</span>`).join("")}${mk}</div><div class="cp"><span>${t(r.cap[0])}</span><span>${t(r.cap[1])}</span></div></div></div>`}).join("")}
+/* valors d'exemple per als dos costats (demo) */
+const lrDemo=V=>({pronL:-V.pron*.7,pronR:-V.pron*1.3,pelL:V.pelvis*.8,pelR:V.pelvis,addL:-V.valgus,addR:-V.valgus*.8});
+
+/* ---------- assistent (xat) ---------- */
+Object.assign(D,{
+c_open:["Xat","Chat","Chat"],c_title:["Assistent PasÒptim","Asistente PasÒptim","PasÒptim assistant"],c_sub:["Dubtes sobre la web i l'anàlisi","Dudas sobre la web y el análisis","Questions about the site and the analysis"],
+c_hi:["Hola! Sóc l'assistent de PasÒptim. Pregunta'm el que vulguis sobre la web, els vídeos o els resultats, o tria una pregunta freqüent.","¡Hola! Soy el asistente de PasÒptim. Pregúntame lo que quieras sobre la web, los vídeos o los resultados, o elige una pregunta frecuente.","Hi! I'm the PasÒptim assistant. Ask me anything about the site, the videos or the results, or pick a common question."],
+c_ph:["Escriu la teva pregunta…","Escribe tu pregunta…","Type your question…"],c_send:["Envia","Enviar","Send"],c_close:["Tanca el xat","Cerrar el chat","Close chat"],c_common:["Preguntes freqüents","Preguntas frecuentes","Common questions"],
+c_unk:["No ho sé del cert i no vull inventar-me una resposta. Pots escriure'ns i et contestarem.","No lo sé con certeza y no quiero inventarme una respuesta. Puedes escribirnos y te contestaremos.","I'm not sure and I don't want to make up an answer. You can write to us and we will reply."],
+c_ct:["Contacta amb nosaltres","Contacta con nosotros","Contact us"],c_go:["Veure-ho a la web","Verlo en la web","See it on the site"],
+c_thx:["De res! Si necessites alguna cosa més, aquí sóc.","¡De nada! Si necesitas algo más, aquí estoy.","You're welcome! If you need anything else, I'm here."],c_bye:["Fins aviat!","¡Hasta pronto!","See you soon!"],
+c_pre:["Pregunta del xat: ","Pregunta del chat: ","Chat question: "],c_note:["Assistent automàtic. No és un metge ni substitueix un professional de la salut.","Asistente automático. No es un médico ni sustituye a un profesional de la salud.","Automated assistant. Not a doctor and no substitute for a health professional."],
+lr_l:["I","I","L"],lr_r:["D","D","R"],lr_pron:["Pronació","Pronación","Pronation"],lr_pel:["Caiguda de la pelvis","Caída de la pelvis","Pelvic drop"],lr_add:["Adducció del genoll","Aducción de la rodilla","Knee adduction"],
+c_overpron:["Sobrepronació","Sobrepronación","Overpronation"],c_oversup:["Sobresupinació","Sobresupinación","Oversupination"],c_aligned:["Pelvis alineada","Pelvis alineada","Aligned pelvis"],c_pelvdrop:["Caiguda excessiva de la pelvis","Caída excesiva de la pelvis","Excessive pelvic drop"],
+c_addex:["Adducció excessiva","Aducción excesiva","Excessive adduction"],c_abdex:["Abducció excessiva","Abducción excesiva","Excessive abduction"],
+rp_lr:["Vista posterior: costat esquerre (I) i dret (D)","Vista posterior: lado izquierdo (I) y derecho (D)","Rear view: left (L) and right (R) side"]
+});
+const KB=[
+{id:"what",c:1,kw:"que es pasoptim pasoptim servei servicio service projecte proyecto project what is",q:["Què és PasÒptim?","¿Qué es PasÒptim?","What is PasÒptim?"],a:["PasÒptim analitza la teva marxa o cursa amb dos vídeos (lateral i posterior): mesura angles, detecta què pots millorar, proposa exercicis i orienta sobre el calçat. És una eina de prevenció i benestar, no de diagnòstic.","PasÒptim analiza tu marcha o carrera con dos vídeos (lateral y posterior): mide ángulos, detecta qué puedes mejorar, propone ejercicios y orienta sobre el calzado. Es una herramienta de prevención y bienestar, no de diagnóstico.","PasÒptim analyses your walking or running from two videos (side and rear): it measures angles, spots what you can improve, suggests exercises and guides you on footwear. It is a prevention and wellbeing tool, not a diagnostic one."]},
+{id:"how",c:1,go:"#com",kw:"com funciona como funciona how work how does funcionament passos pasos steps comencar empezar start",q:["Com funciona?","¿Cómo funciona?","How does it work?"],a:["1) Tria Caminar o Córrer i omple la fitxa. 2) Puja un vídeo lateral i un de posterior (el frontal és opcional). 3) L'analitza el teu navegador i veus els angles sobre el vídeo, les mesures, els errors, els exercicis, el calçat i l'informe PDF.","1) Elige Caminar o Correr y rellena la ficha. 2) Sube un vídeo lateral y uno posterior (el frontal es opcional). 3) Tu navegador lo analiza y ves los ángulos sobre el vídeo, las medidas, los errores, los ejercicios, el calzado y el informe PDF.","1) Choose Walking or Running and fill in your profile. 2) Upload a side and a rear video (front is optional). 3) Your browser analyses it and you see the angles over the video, measurements, issues, exercises, footwear and the PDF report."]},
+{id:"videos",c:1,go:"#analitza",kw:"video videos gravar grabar record filmar camara camera lateral posterior frontal colocar posar quins cuales which obligatori",q:["Quins vídeos he de gravar?","¿Qué vídeos tengo que grabar?","Which videos do I need to record?"],a:["Cal un vídeo lateral i un de posterior; el frontal és opcional. Cos sencer visible, càmera fixa a l'alçada del maluc, 5 a 20 s, bona llum i roba ajustada. Lateral: de costat a la càmera. Posterior: allunyant-te d'ella.","Hace falta un vídeo lateral y uno posterior; el frontal es opcional. Cuerpo entero visible, cámara fija a la altura de la cadera, 5 a 20 s, buena luz y ropa ajustada. Lateral: de lado a la cámara. Posterior: alejándote de ella.","You need a side video and a rear video; the front one is optional. Whole body visible, camera fixed at hip height, 5 to 20 s, good light and fitted clothing. Side: across the frame. Rear: walking away from the camera."]},
+{id:"formats",kw:"format formato mida tamano size resolucio resolucion resolution mp4 mov hevc iphone fps convertir convert limit pes pesa",q:["Quins formats i mides accepteu?","¿Qué formatos y tamaños aceptáis?","Which formats and sizes do you accept?"],a:["MP4 amb H.264 és el més compatible; també MOV, WebM, M4V, 3GP, MKV o AVI si el navegador els reprodueix. Sense límit estricte (recomanat menys de 500 MB), mínim 480p (ideal 720p a 1080p) i 30 fps o més (60 per a córrer). Si no es pot llegir, converteix-lo a MP4 H.264 amb HandBrake.","MP4 con H.264 es lo más compatible; también MOV, WebM, M4V, 3GP, MKV o AVI si el navegador los reproduce. Sin límite estricto (recomendado menos de 500 MB), mínimo 480p (ideal 720p a 1080p) y 30 fps o más (60 para correr). Si no se puede leer, conviértelo a MP4 H.264 con HandBrake.","MP4 with H.264 is the most compatible; MOV, WebM, M4V, 3GP, MKV or AVI also work if your browser can play them. No hard limit (under 500 MB recommended), 480p minimum (720p to 1080p ideal) and 30 fps or more (60 for running). If it cannot be read, convert it to MP4 H.264 with HandBrake."]},
+{id:"diag",c:1,kw:"diagnostic diagnostico diagnosis metge medico doctor curar cure substitueix sustituye malaltia enfermedad",q:["És un diagnòstic mèdic?","¿Es un diagnóstico médico?","Is it a medical diagnosis?"],a:["No. És una eina orientativa de prevenció i benestar i no substitueix un professional de la salut. Si tens dolor persistent, consulta un fisioterapeuta, un podòleg o un metge.","No. Es una herramienta orientativa de prevención y bienestar y no sustituye a un profesional de la salud. Si tienes dolor persistente, consulta a un fisioterapeuta, un podólogo o un médico.","No. It is a guidance tool for prevention and wellbeing and does not replace a health professional. If you have persistent pain, see a physiotherapist, podiatrist or doctor."]},
+{id:"privacy",c:1,kw:"privacitat privacidad privacy dades datos data segur segura seguro safe guarda guardan guardar store upload puja pujar rgpd gdpr servidor server",q:["Les meves dades i vídeos, són segurs?","¿Mis datos y vídeos están seguros?","Are my data and videos safe?"],a:["Els vídeos es processen només al teu dispositiu: no es pugen ni es guarden en cap servidor, i els pots esborrar amb el botó de l'informe. L'historial es desa només al teu navegador i el pots esborrar quan vulguis.","Los vídeos se procesan solo en tu dispositivo: no se suben ni se guardan en ningún servidor, y puedes borrarlos con el botón del informe. El historial se guarda solo en tu navegador y puedes borrarlo cuando quieras.","Videos are processed only on your device: they are never uploaded or stored on any server, and you can delete them with the button in the report. History is saved only in your browser and you can delete it anytime."]},
+{id:"accuracy",c:1,kw:"precis precisio exacte fiable fiabilidad reliable accurate accuracy marge validat validado bona dolent quant",q:["Són fiables els resultats?","¿Son fiables los resultados?","Are the results reliable?"],a:["Fem servir un model de postura en 2D amb una sola càmera, així que hi ha marge d'error, sobretot en turmells, peus i pronació. Els llindars són orientatius i encara no estan validats; per això volem fer una prova pilot amb un fisioterapeuta. Per a més precisió, activa «Precisió alta» i grava a 60 fps.","Usamos un modelo de postura en 2D con una sola cámara, así que hay margen de error, sobre todo en tobillos, pies y pronación. Los umbrales son orientativos y aún no están validados; por eso queremos hacer una prueba piloto con un fisioterapeuta. Para más precisión, activa «Precisión alta» y graba a 60 fps.","We use a 2D pose model with a single camera, so there is a margin of error, especially at ankles, feet and pronation. Thresholds are indicative and not yet validated; that is why we want to run a pilot with a physiotherapist. For more accuracy, enable “High precision” and record at 60 fps."]},
+{id:"mode",kw:"caminar correr cursa carrera run running walk walking diferencia difference mode modo",go:"#analitza",q:["Quina diferència hi ha entre caminar i córrer?","¿Qué diferencia hay entre caminar y correr?","What is the difference between walking and running?"],a:["Són dues proves separades, cadascuna amb el seu formulari, guia de gravació i llindars (els de córrer són provisionals). Tria-la a la secció Analitza.","Son dos pruebas separadas, cada una con su formulario, guía de grabación y umbrales (los de correr son provisionales). Elígela en la sección Analiza.","They are two separate tests, each with its own form, recording guide and thresholds (running ones are provisional). Choose it in the Analyse section."]},
+{id:"surface",kw:"cinta treadmill pista terra suelo ground carrer calle street",q:["Cinta o terra: què és millor?","¿Cinta o suelo: qué es mejor?","Treadmill or ground: which is better?"],a:["La cinta és més precisa: la càmera és fixa i surten molts passos seguits. A terra (carrer, passadís o pista) també funciona, però surten menys passos. Tria el lloc abans de pujar els vídeos i segueix la guia de gravació corresponent.","La cinta es más precisa: la cámara es fija y salen muchos pasos seguidos. En el suelo (calle, pasillo o pista) también funciona, pero salen menos pasos. Elige el lugar antes de subir los vídeos y sigue la guía de grabación correspondiente.","The treadmill is more accurate: the camera is fixed and you get many consecutive steps. On the ground (street, corridor or track) also works, but with fewer steps. Choose the setting before uploading and follow the matching recording guide."]},
+{id:"measures",kw:"mesures medidas measurements measures parametres parametros angles angulos que mesura que mide what measure",go:"#vistes",q:["Què mesureu?","¿Qué medís?","What do you measure?"],a:["Lateral: tronc, flexió dels genolls, sobrepas, cadència, cap, colze i turmells. Posterior: adducció dels genolls, caiguda de la pelvis, pronació o supinació, espatlles, balanceig i amplada de base. A la vista posterior es mostra el costat esquerre (I) i el dret (D).","Lateral: tronco, flexión de las rodillas, sobrepaso, cadencia, cabeza, codo y tobillos. Posterior: aducción de las rodillas, caída de la pelvis, pronación o supinación, hombros, balanceo y anchura de base. En la vista posterior se muestra el lado izquierdo (I) y el derecho (D).","Side: trunk, knee flexion, overstride, cadence, head, elbow and ankles. Rear: knee adduction, pelvic drop, pronation or supination, shoulders, sway and base width. The rear view shows the left (L) and right (R) side."]},
+{id:"valgus",kw:"valg valgo valgus adduccio aduccion adduction genoll cap endins rodilla dentro knee collapse",q:["Què és l'adducció o valg del genoll?","¿Qué es la aducción o valgo de la rodilla?","What is knee adduction (valgus)?"],a:["És quan el genoll es desplaça cap a dins durant el suport. Pot associar-se a molèsties davanteres del genoll o de la cintilla iliotibial. Mesurem l'angle entre cuixa i cama al pla frontal: el negatiu vol dir adducció.","Es cuando la rodilla se desplaza hacia dentro durante el apoyo. Puede asociarse a molestias delanteras de la rodilla o de la cintilla iliotibial. Medimos el ángulo entre muslo y pierna en el plano frontal: negativo significa aducción.","It is when the knee moves inward during stance. It may be linked to front-of-knee or iliotibial band discomfort. We measure the thigh-shank angle in the frontal plane: negative means adduction."]},
+{id:"pelvis",kw:"pelvis cadera pelvic drop caiguda caida trendelenburg",q:["Què és la caiguda de la pelvis?","¿Qué es la caída de la pelvis?","What is pelvic drop?"],a:["És quan un costat del maluc baixa respecte a l'altre durant el suport. Pot indicar feblesa del glute mitjà. Mostrem els graus per a cada costat (I i D).","Es cuando un lado de la cadera baja respecto al otro durante el apoyo. Puede indicar debilidad del glúteo medio. Mostramos los grados para cada lado (I y D).","It is when one side of the hip drops relative to the other during stance. It may point to gluteus medius weakness. We show the degrees for each side (L and R)."]},
+{id:"pron",kw:"pronacio pronacion pronation supinacio supinacion supination talo talon heel arc",q:["Què és la pronació i la supinació?","¿Qué es la pronación y la supinación?","What are pronation and supination?"],a:["La pronació és la inclinació del taló cap a dins respecte de la cama; la supinació, cap a fora. Es mesura al vídeo posterior, per a cada peu (I i D), i amb una sola càmera 2D és només orientativa.","La pronación es la inclinación del talón hacia dentro respecto a la pierna; la supinación, hacia fuera. Se mide en el vídeo posterior, para cada pie (I y D), y con una sola cámara 2D es solo orientativa.","Pronation is the heel tilting inward relative to the leg; supination is outward. It is measured in the rear video for each foot (L and R) and, with a single 2D camera, it is only indicative."]},
+{id:"cadence",kw:"cadencia cadence passos pasos steps ppm spm minut minuto",q:["Què és la cadència?","¿Qué es la cadencia?","What is cadence?"],a:["Són els passos per minut. Caminant, uns 100 a 120 és habitual; corrent, 160 a 180. Una cadència baixa es pot associar a passos llargs i més impacte.","Son los pasos por minuto. Caminando, unos 100 a 120 es habitual; corriendo, 160 a 180. Una cadencia baja puede asociarse a pasos largos y más impacto.","It is steps per minute. Walking, about 100 to 120 is typical; running, 160 to 180. Low cadence can be linked to long steps and more impact."]},
+{id:"overstride",kw:"sobrepas sobrepaso overstride overstriding pas llarg paso largo",q:["Què és el sobrepas?","¿Qué es el sobrepaso?","What is overstriding?"],a:["És quan el peu aterra massa endavant del maluc. Pot augmentar l'impacte (canyella, talons, genolls). Sovint ajuda augmentar una mica la cadència i fer passos més curts.","Es cuando el pie aterriza demasiado por delante de la cadera. Puede aumentar el impacto (espinilla, talones, rodillas). A menudo ayuda aumentar un poco la cadencia y dar pasos más cortos.","It is when the foot lands too far ahead of the hip. It can increase impact (shin, heels, knees). Slightly raising cadence and taking shorter steps often helps."]},
+{id:"exercises",kw:"exercici ejercicio exercise exercises correctiu correctivo corrective entrenar train gluti fortalir plan",q:["Quins exercicis m'ensenyeu?","¿Qué ejercicios me enseñáis?","What exercises do you show me?"],a:["Cada error porta exercicis correctius bàsics (força, mobilitat i control) adaptats a la teva fitxa: edat, sexe, alçada i molèsties. Els veuràs a l'informe i al PDF. No substitueixen el pla d'un professional.","Cada error trae ejercicios correctivos básicos (fuerza, movilidad y control) adaptados a tu ficha: edad, sexo, altura y molestias. Los verás en el informe y en el PDF. No sustituyen el plan de un profesional.","Each issue comes with basic corrective exercises (strength, mobility and control) tailored to your profile: age, sex, height and discomfort. You will see them in the report and the PDF. They do not replace a professional's plan."]},
+{id:"shoes",c:1,go:"#calcat",kw:"calcat calzado shoe shoes sabatilla zapatilla footwear sabata triar elegir choose amortiment drop",q:["Com triau el calçat?","¿Cómo elegís el calzado?","How do you choose footwear?"],a:["Et donem un perfil de sabatilla amb 8 paràmetres (amortiment, estabilitat, drop, balancí, flexibilitat, punta, pes i taló). És una orientació de comoditat i càrrega, no una garantia: la recerca (Cochrane, 2022) indica que triar calçat segons la petjada probablement fa poca diferència en les lesions.","Te damos un perfil de zapatilla con 8 parámetros (amortiguación, estabilidad, drop, balancín, flexibilidad, puntera, peso y talón). Es una orientación de comodidad y carga, no una garantía: la investigación (Cochrane, 2022) indica que elegir calzado según la pisada probablemente supone poca diferencia en las lesiones.","We give you a shoe profile with 8 parameters (cushioning, stability, drop, rocker, flexibility, toe box, weight and heel). It is guidance on comfort and load, not a guarantee: research (Cochrane, 2022) suggests that choosing shoes by foot shape probably makes little difference to injuries."]},
+{id:"injuries",kw:"lesions lesiones injuries dolor pain molestia lesio fascitis periostitis tendinitis",q:["Podeu dir-me quina lesió tinc?","¿Podéis decirme qué lesión tengo?","Can you tell me which injury I have?"],a:["No diagnostiquem lesions. Relacionem cada error amb molèsties que s'hi associen sovint i, si has indicat una molèstia al formulari, l'informe la destaca i et recomana consultar un fisioterapeuta, un podòleg o un metge.","No diagnosticamos lesiones. Relacionamos cada error con molestias que suelen asociarse y, si has indicado una molestia en el formulario, el informe la destaca y te recomienda consultar a un fisioterapeuta, un podólogo o un médico.","We do not diagnose injuries. We link each issue to discomfort often associated with it and, if you reported pain in the form, the report highlights it and recommends seeing a physiotherapist, podiatrist or doctor."]},
+{id:"pdf",kw:"pdf informe report document descarregar descargar download imprimir print",go:"#analitza",q:["Puc descarregar un informe en PDF?","¿Puedo descargar un informe en PDF?","Can I download a PDF report?"],a:["Sí. Després d'analitzar, prem «Informe PDF»: es genera un document tècnic amb les teves dades, les dades dels vídeos, mesures, angles, imatges clau amb graus, errors, exercicis i calçat. Des del visualitzador també pots descarregar els vídeos.","Sí. Después de analizar, pulsa «Informe PDF»: se genera un documento técnico con tus datos, los datos de los vídeos, medidas, ángulos, imágenes clave con grados, errores, ejercicios y calzado. Desde el visualizador también puedes descargar los vídeos.","Yes. After analysing, press “PDF report”: it generates a technical document with your data, video data, measurements, angles, key images with degrees, issues, exercises and footwear. From the viewer you can also download the videos."]},
+{id:"history",kw:"historial progres progreso progress comparar compare seguiment seguimiento",go:"#progres",q:["Puc veure el meu progrés?","¿Puedo ver mi progreso?","Can I see my progress?"],a:["Sí. Pots desar cada anàlisi a l'historial d'aquest dispositiu i comparar-ne dues per veure què ha millorat. Es guarda només al teu navegador.","Sí. Puedes guardar cada análisis en el historial de este dispositivo y comparar dos para ver qué ha mejorado. Se guarda solo en tu navegador.","Yes. You can save each analysis to this device's history and compare two to see what improved. It is stored only in your browser."]},
+{id:"lang",kw:"idioma language lengua catala castella castellano english angles tema fosc clar dark light",q:["Hi ha més idiomes o tema clar?","¿Hay más idiomas o tema claro?","Are there more languages or a light theme?"],a:["La web està en català, castellà i anglès (selector a dalt a la dreta) i té tema clar i fosc (botó ☀/☾).","La web está en catalán, castellano e inglés (selector arriba a la derecha) y tiene tema claro y oscuro (botón ☀/☾).","The site is in Catalan, Spanish and English (selector at the top right) and has a light and dark theme (☀/☾ button)."]},
+{id:"minors",kw:"menor edat edad age anys años jove joven minor pares tutor",q:["Puc fer-ho si sóc menor?","¿Puedo hacerlo si soy menor?","Can I use it if I am a minor?"],a:["Sí, però cal l'autorització d'un pare, mare o tutor: has de marcar-ho abans d'analitzar. L'edat mínima del formulari és 8 anys.","Sí, pero hace falta la autorización de un padre, madre o tutor: hay que marcarlo antes de analizar. La edad mínima del formulario es 8 años.","Yes, but permission from a parent or guardian is required: tick it before analysing. The form's minimum age is 8."]},
+{id:"price",kw:"preu precio price cost coste gratis gratuit free pagar pay quant cuesta",ct:1,q:["Quant costa?","¿Cuánto cuesta?","How much does it cost?"],a:["Ara mateix PasÒptim és un projecte en fase pilot i no hi ha un pla de pagament definit. Per a informació o acords, escriu-nos.","Ahora mismo PasÒptim es un proyecto en fase piloto y no hay un plan de pago definido. Para información o acuerdos, escríbenos.","PasÒptim is currently a pilot project and there is no defined payment plan. For information or agreements, write to us."]},
+{id:"who",kw:"qui sou quienes sois who made creat creado autor jan ivan equip equipo team estudiants",q:["Qui sou?","¿Quiénes sois?","Who are you?"],a:["PasÒptim és un projecte de Jan Cantarero Fernández i Iván García Román, estudiants de segon del cicle superior de condicionament físic, a Sant Cugat del Vallès.","PasÒptim es un proyecto de Jan Cantarero Fernández e Iván García Román, estudiantes de segundo del ciclo superior de acondicionamiento físico, en Sant Cugat del Vallès.","PasÒptim is a project by Jan Cantarero Fernández and Iván García Román, second-year students of the higher vocational fitness conditioning course, in Sant Cugat del Vallès."]},
+{id:"pilot",c:1,ct:1,kw:"pilot colaborar col laborar collaborate botiga tienda shop fisio fisioterapeuta podoleg club gimnas gym contacte contacto contact voluntari voluntario",q:["Puc col·laborar o contactar?","¿Puedo colaborar o contactar?","Can I collaborate or get in touch?"],a:["Sí! Preparem una prova pilot amb voluntaris i professionals. Si ets botiga, fisioterapeuta, podòleg, club o gimnàs, o vols ser voluntari, escriu-nos des de «Contacte o col·labora».","¡Sí! Preparamos una prueba piloto con voluntarios y profesionales. Si eres tienda, fisioterapeuta, podólogo, club o gimnasio, o quieres ser voluntario, escríbenos desde «Contacto o colabora».","Yes! We are preparing a pilot with volunteers and professionals. If you are a shop, physiotherapist, podiatrist, club or gym, or want to volunteer, write to us from “Contact or collaborate”."]},
+{id:"tech",kw:"error falla no funciona no carrega no carga fails working lent lenta slow penja bloqueja model carregar carga problema problem",ct:1,q:["Hi ha un error o no funciona","Hay un error o no funciona","There is an error or it does not work"],a:["Prova: refrescar (Ctrl+Maj+R), un Chrome o Safari actualitzat, desactivar l'adblock i revisar la connexió (el model es descarrega d'internet). Si el vídeo no es llegeix, converteix-lo a MP4 H.264. Si continua igual, escriu-nos amb el missatge entre claudàtors.","Prueba: refrescar (Ctrl+Mayús+R), un Chrome o Safari actualizado, desactivar el adblock y revisar la conexión (el modelo se descarga de internet). Si el vídeo no se lee, conviértelo a MP4 H.264. Si sigue igual, escríbenos con el mensaje entre corchetes.","Try: refreshing (Ctrl+Shift+R), an up-to-date Chrome or Safari, turning off adblock and checking your connection (the model downloads from the internet). If the video cannot be read, convert it to MP4 H.264. If it persists, write to us with the message in brackets."]},
+{id:"time",kw:"temps tarda tiempo cuanto tarda how long minut lent",q:["Quant triga l'anàlisi?","¿Cuánto tarda el análisis?","How long does the analysis take?"],a:["Va a velocitat reduïda per ser precisa: de uns 20 s fins a un parell de minuts per a un vídeo de 20 s, i més amb «Precisió alta».","Va a velocidad reducida para ser precisa: de unos 20 s hasta un par de minutos para un vídeo de 20 s, y más con «Precisión alta».","It runs at reduced speed to be accurate: from about 20 s to a couple of minutes for a 20 s video, and longer with “High precision”."]},
+{id:"mobile",kw:"mobil movil mobile telefon telefono phone tablet ordinador ordenador computer navegador browser",q:["Funciona al mòbil?","¿Funciona en el móvil?","Does it work on mobile?"],a:["Sí, al mòbil, tauleta o ordinador amb un navegador modern (Chrome, Safari, Edge o Firefox). Per a un millor resultat, grava el vídeo amb el mòbil fix en un trípode o recolzat.","Sí, en móvil, tableta u ordenador con un navegador moderno (Chrome, Safari, Edge o Firefox). Para un mejor resultado, graba el vídeo con el móvil fijo en un trípode o apoyado.","Yes, on phone, tablet or computer with a modern browser (Chrome, Safari, Edge or Firefox). For best results, record with the phone fixed on a tripod or propped up."]},
+{id:"compet",kw:"ochy competencia competition competidor alternativa",q:["Hi ha altres eines semblants?","¿Hay otras herramientas parecidas?","Are there similar tools?"],a:["Sí, existeixen altres eines d'anàlisi de la cursa, com Ochy. PasÒptim se centra en caminar i córrer en català, castellà i anglès, i afegeix exercicis correctius, calçat orientatiu i derivació a un professional.","Sí, existen otras herramientas de análisis de la carrera, como Ochy. PasÒptim se centra en caminar y correr en catalán, castellano e inglés, y añade ejercicios correctivos, calzado orientativo y derivación a un profesional.","Yes, there are other running-analysis tools, such as Ochy. PasÒptim focuses on walking and running in Catalan, Spanish and English, and adds corrective exercises, footwear guidance and referral to a professional."]}
+];
+const normT=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
+function matchKB(txt){const n=" "+normT(txt)+" ";let best=null,bs=0;
+ for(const e of KB){let s=0;for(const w of e.kw.split(" ")){if(w.length<3)continue;if(n.includes(" "+w))s+=w.length>=6?2:1}
+  for(const q of e.q)if(normT(q)===n.trim())s+=10;
+  if(s>bs){bs=s;best=e}}
+ return bs>=2?best:null}
+const chatEl=()=>$("#cmsg");
+function chatAdd(role,html,btns=[]){const m=document.createElement("div");m.className="cm "+role;m.innerHTML=html;
+ if(btns.length){const b=document.createElement("div");b.className="cb2";btns.forEach(([lab,fn])=>{const x=document.createElement("button");x.type="button";x.textContent=lab;x.onclick=fn;b.appendChild(x)});m.appendChild(b)}
+ chatEl().appendChild(m);chatEl().scrollTop=chatEl().scrollHeight;return m}
+function chatContact(q){$("#cpan").classList.remove("open");$("#cbtn").setAttribute("aria-expanded","false");
+ const ta=document.querySelector("#cf [name=msg]");if(ta&&q)ta.value=t("c_pre")+q;const p=$("#pilot");if(p&&p.scrollIntoView)p.scrollIntoView({behavior:"smooth"})}
+function chatAnswer(e,q){const btns=[];if(e&&e.go)btns.push([t("c_go"),()=>{const s=$(e.go);if(s&&s.scrollIntoView)s.scrollIntoView({behavior:"smooth"})}]);
+ if(!e||e.ct)btns.push([t("c_ct"),()=>chatContact(q)]);
+ chatAdd("b",esc(e?e.a[LI]:t("c_unk")),btns)}
+function chatAsk(text,id){text=String(text||"").trim();if(!text)return;chatAdd("u",esc(text));
+ const typ=chatAdd("b",'<span class="dots3"><i></i><i></i><i></i></span>');
+ setTimeout(()=>{typ.remove();const n=normT(text);
+  if(/^(hola|hello|hi|hey|bon dia|bona tarda|buenas|buenos dias)\b/.test(n)){chatAdd("b",esc(t("c_hi")));return}
+  if(/\b(gracies|gracias|thanks|thank you|merci)\b/.test(n)){chatAdd("b",esc(t("c_thx")));return}
+  if(/\b(adeu|adios|bye|hasta luego|fins aviat)\b/.test(n)){chatAdd("b",esc(t("c_bye")));return}
+  chatAnswer(id?KB.find(e=>e.id==id):matchKB(text),text)},id?380:560)}
+function renderChat(){
+ $("#cchips").innerHTML=KB.filter(e=>e.c).map(e=>`<button type="button" data-id="${e.id}">${esc(e.q[LI])}</button>`).join("");
+ $$("#cchips button").forEach(b=>b.onclick=()=>chatAsk(KB.find(e=>e.id==b.dataset.id).q[LI],b.dataset.id));
+ $("#cbtn").setAttribute("aria-label",t("c_open"));$("#ccl").setAttribute("aria-label",t("c_close"))}
+let chatInit=false;
+function chatToggle(open){const p=$("#cpan"),o=open??!p.classList.contains("open");p.classList.toggle("open",o);$("#cbtn").setAttribute("aria-expanded",o);
+ if(o){if(!chatInit){chatInit=true;chatAdd("b",esc(t("c_hi")))}const i=$("#cin");if(i&&i.focus)setTimeout(()=>i.focus(),250)}}
+$("#cbtn").onclick=()=>chatToggle();$("#ccl").onclick=()=>chatToggle(false);
+$("#cform").onsubmit=e=>{e.preventDefault();const i=$("#cin");chatAsk(i.value);i.value=""};
+document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("#cpan").classList.contains("open"))chatToggle(false)});
 
 /* ---------- animacions per scroll (escenes fixes, entrades pels costats) ---------- */
 const RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),ease=v=>1-Math.pow(1-v,3),cl=v=>Math.max(0,Math.min(1,v));
