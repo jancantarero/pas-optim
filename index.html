@@ -216,6 +216,16 @@ html.narrow [data-sc]{opacity:1!important;transform:none!important}
 .rv{opacity:0;transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1);transition-delay:var(--d,0s)}
 .rv.l{transform:translateX(-70px)}.rv.r{transform:translateX(70px)}.rv.z{transform:scale(.9)}.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important}[data-sc]{opacity:1!important;transform:none!important}}
+.reqs{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 14px;font-size:.88rem}.reqs h4{margin:0 0 8px;font-size:.95rem}.reqs ul{margin:0;padding-left:18px;color:var(--mut)}.reqs li{margin:3px 0}
+.opts{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px}.opts label{display:flex;flex-direction:column;font-size:.8rem;color:var(--mut);gap:4px}.opts select,.opts input{font:inherit;padding:9px 12px;border-radius:9px;border:1px solid var(--line);background:var(--inp);color:var(--ink)}
+.vi{margin-top:8px;font-size:.78rem}.vm{color:var(--mut);word-break:break-all}.wn{margin-top:4px;padding:4px 8px;border-radius:6px;font-size:.74rem}.wn.mid{background:#ffb00022;color:var(--mid)}.wn.bad{background:#ff5d6c22;color:var(--bad)}
+.slot.dz{border-color:var(--teal);background:#0fb5a614}
+.sb{display:inline-block;margin-left:8px;font-size:.66rem;padding:1px 8px;border-radius:999px;background:var(--hov);color:var(--mut);vertical-align:middle}
+.rm{position:fixed;inset:0;background:#000c;z-index:100;display:grid;place-items:center}.rm[hidden]{display:none}
+.rbox{width:min(1100px,96vw);height:92vh;background:var(--card);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--line)}
+.rbar{display:flex;gap:10px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}.rbar b{margin-right:auto}.rbar #rst{font-size:.8rem;color:var(--mut)}
+.rbody{flex:1;display:flex;flex-direction:column;min-height:0}.rbody iframe{flex:1;width:100%;border:0;background:#fff}
+.rlinks{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center;flex-wrap:wrap}.rlinks h4{margin:0 8px 0 0;font-size:.85rem}
 </style>
 </head>
 <body id="top">
@@ -295,6 +305,12 @@ html.narrow [data-sc]{opacity:1!important;transform:none!important}
   <div id="forms"></div>
   <h3 class="rt0" data-t="f_set"></h3><div class="setc" id="setc"></div>
   <p class="guide" id="guide"></p>
+  <div class="reqs"><h4 data-t="up_t"></h4><ul><li data-t="up_fmt"></li><li data-t="up_conv"></li><li data-t="up_size"></li><li data-t="up_dur"></li><li data-t="up_res"></li><li data-t="up_fps"></li><li data-t="up_ori"></li><li data-t="up_sub"></li></ul></div>
+  <div class="opts">
+   <label><span data-t="opt_dur"></span><select id="optDur"><option value="10">10 s</option><option value="20" selected>20 s</option><option value="30">30 s</option><option value="60">60 s</option></select></label>
+   <label><span data-t="opt_start"></span><input type="number" id="optStart" min="0" value="0" style="width:90px"></label>
+   <label><span data-t="opt_prec"></span><select id="optPrec"><option value="0" data-t="prec_n"></option><option value="1" data-t="prec_h"></option></select></label>
+  </div>
   <div class="stage" id="stage"></div>
   <div class="consent"><label><input type="checkbox" id="ok1"><span data-t="ok1"></span></label><label id="tut" style="display:none"><input type="checkbox" id="ok2"><span data-t="ok2"></span></label></div>
   <button class="btn" id="go" disabled data-t="go"></button> <span id="need" class="src" data-t="need_t" style="display:none"></span>
@@ -316,7 +332,7 @@ html.narrow [data-sc]{opacity:1!important;transform:none!important}
   <h3 class="rt" data-t="r_err"></h3><div id="fl"></div><div id="ref"></div>
   <h3 class="rt" data-t="r_shoe"></h3><div class="shoe" id="shoe"></div>
   <div class="note" data-h="note"></div>
-  <button class="btn" id="save" data-t="save"></button> <button class="ghost2" id="wipe" data-t="wipe"></button>
+  <button class="btn" id="save" data-t="save"></button> <button class="btn" id="rep" data-t="rp_btn"></button> <button class="ghost2" id="wipe" data-t="wipe"></button>
  </div>
 </div></section>
 
@@ -377,6 +393,8 @@ html.narrow [data-sc]{opacity:1!important;transform:none!important}
 
 <footer><div class="w"><div class="brand"><img src="logo.png" alt="" style="background:#fff;border-radius:10px;padding:3px"><span>Pas<b>Òptim</b></span></div><p data-t="foot"></p></div></footer>
 
+<div class="rm" id="rm" hidden><div class="rbox"><div class="rbar"><b data-t="rp_t"></b><span id="rst"></span><button class="btn sm" id="rdl" disabled data-t="rp_dl"></button><button class="ghost2" id="rcl" style="margin:0" data-t="rp_close"></button></div>
+<div class="rbody"><iframe id="rfr" title="PDF"></iframe><div class="rlinks"><h4 data-t="rp_vids"></h4><div id="rlk" style="display:flex;gap:8px;flex-wrap:wrap"></div></div></div></div></div>
 <script type="module">
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 let LI=0,sk="",last=null,M=null,ts=0;
@@ -637,13 +655,59 @@ j_t:["Contacte o col·labora","Contacto o colabora","Contact or collaborate"]
 Object.assign(D,{
 st_vid:["No s'ha pogut llegir el vídeo. Prova amb un MP4 (H.264): els .mov de l'iPhone sovint no funcionen.","No se ha podido leer el vídeo. Prueba con un MP4 (H.264): los .mov del iPhone a menudo no funcionan.","The video could not be read. Try an MP4 (H.264): iPhone .mov files often fail."]
 });
-async function load(){
+Object.assign(D,{
+r_gauges:["Les teves mesures (vídeos lateral i posterior)","Tus medidas (vídeos lateral y posterior)","Your measurements (side and rear videos)"],
+src_side:["Vídeo lateral","Vídeo lateral","Side video"],src_back:["Vídeo posterior","Vídeo posterior","Rear video"],src_bf:["Posterior + frontal","Posterior + frontal","Rear + front"],
+yes:["Sí","Sí","Yes"],no:["No","No","No"],
+up_t:["Requisits dels vídeos","Requisitos de los vídeos","Video requirements"],
+up_fmt:["Format: MP4 amb còdec H.264 (el més compatible). També accepta MOV, M4V, WebM, 3GP, MKV i AVI si el teu navegador els pot reproduir.","Formato: MP4 con códec H.264 (el más compatible). También acepta MOV, M4V, WebM, 3GP, MKV y AVI si tu navegador puede reproducirlos.","Format: MP4 with H.264 codec (most compatible). MOV, M4V, WebM, 3GP, MKV and AVI are also accepted if your browser can play them."],
+up_conv:["Si un vídeo no es pot llegir (per exemple, HEVC/H.265 o MOV de l'iPhone), converteix-lo a MP4 H.264 amb HandBrake, o a l'iPhone tria Ajustos > Càmera > Formats > Més compatible.","Si un vídeo no se puede leer (por ejemplo, HEVC/H.265 o MOV del iPhone), conviértelo a MP4 H.264 con HandBrake, o en el iPhone elige Ajustes > Cámara > Formatos > Más compatible.","If a video cannot be read (for example HEVC/H.265 or iPhone MOV), convert it to MP4 H.264 with HandBrake, or on iPhone choose Settings > Camera > Formats > Most Compatible."],
+up_size:["Mida: sense límit estricte; recomanat menys de 500 MB per vídeo. Els arxius grans només s'analitzen en la finestra de temps que triïs.","Tamaño: sin límite estricto; recomendado menos de 500 MB por vídeo. Los archivos grandes solo se analizan en la ventana de tiempo que elijas.","Size: no hard limit; under 500 MB per video recommended. Large files are only analysed within the time window you choose."],
+up_dur:["Durada: 5 a 60 s (ideal 10 a 20 s). Per defecte s'analitzen els primers 20 s.","Duración: 5 a 60 s (ideal 10 a 20 s). Por defecto se analizan los primeros 20 s.","Duration: 5 to 60 s (ideal 10 to 20 s). By default the first 20 s are analysed."],
+up_res:["Resolució: mínim 480p; recomanat 720p a 1080p. El 4K s'accepta però és més lent.","Resolución: mínimo 480p; recomendado 720p a 1080p. El 4K se acepta pero es más lento.","Resolution: 480p minimum; 720p to 1080p recommended. 4K is accepted but slower."],
+up_fps:["Fotogrames: 30 fps com a mínim; 60 fps o més per a córrer (càmera lenta).","Fotogramas: 30 fps como mínimo; 60 fps o más para correr (cámara lenta).","Frame rate: 30 fps minimum; 60 fps or more for running (slow motion)."],
+up_ori:["Orientació: vertical o horitzontal. Càmera fixa, sense zoom.","Orientación: vertical u horizontal. Cámara fija, sin zoom.","Orientation: portrait or landscape. Fixed camera, no zoom."],
+up_sub:["Una sola persona, cos sencer visible (del cap als peus), bona llum i roba ajustada.","Una sola persona, cuerpo entero visible (de la cabeza a los pies), buena luz y ropa ajustada.","One person only, whole body visible (head to feet), good light and fitted clothing."],
+opt_dur:["Durada màxima analitzada","Duración máxima analizada","Maximum analysed duration"],opt_start:["Començar al segon","Empezar en el segundo","Start at second"],opt_prec:["Precisió","Precisión","Precision"],
+prec_n:["Normal","Normal","Normal"],prec_h:["Alta (més lenta)","Alta (más lenta)","High (slower)"],
+wn_fmt:["El navegador no pot llegir aquest vídeo. Converteix-lo a MP4 (H.264) o prova amb un altre navegador.","El navegador no puede leer este vídeo. Conviértelo a MP4 (H.264) o prueba con otro navegador.","The browser cannot read this video. Convert it to MP4 (H.264) or try another browser."],
+wn_short:["Vídeo molt curt: pot no haver-hi prou passos.","Vídeo muy corto: puede no haber suficientes pasos.","Very short video: there may not be enough steps."],
+wn_long:["Vídeo llarg: només s'analitzaran {n} s.","Vídeo largo: solo se analizarán {n} s.","Long video: only {n} s will be analysed."],
+wn_res:["Resolució baixa: la precisió pot ser menor.","Resolución baja: la precisión puede ser menor.","Low resolution: accuracy may be lower."],
+wn_size:["Arxiu molt gran: pot tardar a carregar.","Archivo muy grande: puede tardar en cargar.","Very large file: it may take a while to load."],
+rp_btn:["Informe PDF","Informe PDF","PDF report"],rp_t:["Informe tècnic","Informe técnico","Technical report"],rp_gen:["Generant l'informe…","Generando el informe…","Generating the report…"],
+rp_dl:["Descarrega el PDF","Descargar el PDF","Download PDF"],rp_close:["Tanca","Cerrar","Close"],rp_vids:["Descàrrega dels vídeos","Descarga de los vídeos","Video downloads"],
+rp_orig:["Vídeo original","Vídeo original","Original video"],rp_ann:["Vídeo amb angles","Vídeo con ángulos","Video with angles"],
+rp_err:["No s'ha pogut generar el PDF. Comprova la connexió i prova de nou.","No se ha podido generar el PDF. Comprueba la conexión e inténtalo de nuevo.","The PDF could not be generated. Check your connection and try again."],
+rp_title_w:["Informe tècnic d'anàlisi de la marxa","Informe técnico de análisis de la marcha","Technical gait analysis report"],rp_title_r:["Informe tècnic d'anàlisi de la cursa","Informe técnico de análisis de la carrera","Technical running analysis report"],
+rp_sub:["Anàlisi 2D amb visió artificial · Document generat al dispositiu de l'usuari","Análisis 2D con visión artificial · Documento generado en el dispositivo del usuario","2D computer-vision analysis · Document generated on the user's device"],
+rp_ref:["Referència","Referencia","Reference"],rp_date:["Data","Fecha","Date"],rp_model:["Model de detecció","Modelo de detección","Detection model"],rp_prec:["Precisió","Precisión","Precision"],
+rp_s1:["1. Dades del client","1. Datos del cliente","1. Client data"],rp_s2:["2. Dades dels vídeos","2. Datos de los vídeos","2. Video data"],rp_s2a:["Arxius originals","Archivos originales","Original files"],rp_s2b:["Paràmetres de l'anàlisi","Parámetros del análisis","Analysis parameters"],
+rp_s3:["3. Resum","3. Resumen","3. Summary"],rp_s4:["4. Mesures","4. Medidas","4. Measurements"],rp_s5:["5. Angles articulars (vídeo lateral)","5. Ángulos articulares (vídeo lateral)","5. Joint angles (side video)"],
+rp_s6:["6. Imatges clau amb angles","6. Imágenes clave con ángulos","6. Key images with angles"],rp_s7:["7. Errors detectats i recomanacions","7. Errores detectados y recomendaciones","7. Detected issues and recommendations"],
+rp_s8:["8. Calçat orientatiu","8. Calzado orientativo","8. Footwear guidance"],rp_s9:["9. Metodologia i limitacions","9. Metodología y limitaciones","9. Methodology and limitations"],rp_s10:["10. Fonts","10. Fuentes","10. Sources"],
+rp_view:["Vista","Vista","View"],rp_file:["Arxiu","Archivo","File"],rp_type:["Tipus","Tipo","Type"],rp_size:["Mida","Tamaño","Size"],rp_dur:["Durada","Duración","Duration"],rp_res:["Resolució","Resolución","Resolution"],
+rp_win:["Finestra analitzada","Ventana analizada","Analysed window"],rp_frames:["Fotogrames","Fotogramas","Frames"],rp_det:["Detecció","Detección","Detection"],rp_fps:["Fps aprox.","Fps aprox.","Approx. fps"],rp_rate:["Velocitat","Velocidad","Speed"],
+rp_note_vid:["Els vídeos no es pugen enlloc. Els enllaços de descàrrega dels vídeos originals i dels vídeos amb angles són a la vista de l'informe a la web i només funcionen en aquest dispositiu i durant aquesta sessió.","Los vídeos no se suben a ningún sitio. Los enlaces de descarga de los vídeos originales y de los vídeos con ángulos están en la vista del informe en la web y solo funcionan en este dispositivo y durante esta sesión.","Videos are never uploaded. Download links for the original videos and the videos with angles are in the report view on the website and only work on this device during this session."],
+rp_score:["Puntuació","Puntuación","Score"],rp_findings:["Punts a treballar","Puntos a trabajar","Points to work on"],rp_meas:["Mesura","Medida","Measure"],rp_val:["Valor","Valor","Value"],rp_ideal:["Rang ideal","Rango ideal","Ideal range"],rp_state:["Estat","Estado","Status"],rp_srcv:["Vídeo font","Vídeo fuente","Source video"],rp_ok:["Dins del rang","Dentro del rango","In range"],
+rp_noimg:["No hi ha imatges clau disponibles (els vídeos s'han esborrat o no s'han pogut llegir).","No hay imágenes clave disponibles (los vídeos se han borrado o no se han podido leer).","No key images available (the videos were deleted or could not be read)."],
+rp_meth1:["Cada vídeo es processa fotograma a fotograma al dispositiu de l'usuari amb el model MediaPipe Pose Landmarker, que localitza 33 punts del cos. Les coordenades es filtren amb un filtre de suavitzat (One Euro) per reduir el soroll.","Cada vídeo se procesa fotograma a fotograma en el dispositivo del usuario con el modelo MediaPipe Pose Landmarker, que localiza 33 puntos del cuerpo. Las coordenadas se filtran con un filtro de suavizado (One Euro) para reducir el ruido.","Each video is processed frame by frame on the user's device with the MediaPipe Pose Landmarker model, which locates 33 body landmarks. Coordinates are smoothed with a One Euro filter to reduce noise."],
+rp_meth2:["Els angles es calculen en 2D entre punts articulars. Les mesures de rang s'expressen com a percentils 5 a 95 per evitar valors extrems. La cadència s'estima a partir dels pics de separació dels turmells.","Los ángulos se calculan en 2D entre puntos articulares. Las medidas de rango se expresan como percentiles 5 a 95 para evitar valores extremos. La cadencia se estima a partir de los picos de separación de los tobillos.","Angles are computed in 2D between joint landmarks. Range measures are expressed as 5th to 95th percentiles to avoid extreme values. Cadence is estimated from ankle-separation peaks."],
+rp_meth3:["Els llindars d'avaluació són orientatius, provenen de valors habituals de la literatura i encara no estan validats; en mode córrer són provisionals. Una càmera única en 2D implica un marge d'error, sobretot en turmells, peus i en la pronació.","Los umbrales de evaluación son orientativos, proceden de valores habituales de la literatura y aún no están validados; en modo correr son provisionales. Una cámara única en 2D implica un margen de error, sobre todo en tobillos, pies y en la pronación.","Evaluation thresholds are indicative, taken from typical values in the literature, and are not yet validated; in running mode they are provisional. A single 2D camera implies a margin of error, especially at ankles, feet and in pronation."],
+rp_meth4:["La qualitat depèn de la gravació: càmera fixa a l'alçada del maluc, cos sencer visible, bona llum i roba ajustada. Aquest informe no és un diagnòstic mèdic.","La calidad depende de la grabación: cámara fija a la altura de la cadera, cuerpo entero visible, buena luz y ropa ajustada. Este informe no es un diagnóstico médico.","Quality depends on the recording: camera fixed at hip height, whole body visible, good light and fitted clothing. This report is not a medical diagnosis."],
+rp_page:["Pàgina","Página","Page"],rp_of:["de","de","of"],
+kf_contact:["Màxima separació dels turmells (contacte)","Máxima separación de los tobillos (contacto)","Maximum ankle separation (contact)"],kf_mid:["Suport mitjà","Apoyo medio","Mid-stance"],kf_flex:["Màxima flexió de genoll","Máxima flexión de rodilla","Maximum knee flexion"],kf_lean:["Màxima inclinació del tronc","Máxima inclinación del tronco","Maximum trunk lean"],
+kf_pelv:["Màxima inclinació de la pelvis","Máxima inclinación de la pelvis","Maximum pelvic tilt"],kf_val:["Màxim genoll cap endins","Máxima rodilla hacia dentro","Maximum knee collapse"],kf_heel:["Màxima inclinació del taló","Máxima inclinación del talón","Maximum heel tilt"]
+});
+
+async function load(prec=0){
  const hosts=["https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14","https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision","https://unpkg.com/@mediapipe/tasks-vision@0.10.14"];
- const models=["https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task","https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"];
+ const base="https://storage.googleapis.com/mediapipe-models/pose_landmarker/",models=(prec?["heavy","full","lite"]:["full","lite"]).map(n=>base+"pose_landmarker_"+n+"/float16/1/pose_landmarker_"+n+".task");
  let err;
  for(const h of hosts){try{
   const m={...(await import(h+"/vision_bundle.mjs"))},fs=await m.FilesetResolver.forVisionTasks(h+"/wasm");
-  for(const mp of models)for(const dl of ["GPU","CPU"]){try{m.lmk=await m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:mp,delegate:dl},runningMode:"VIDEO",numPoses:1});M=m;return}catch(e){err=e}}
+  for(const mp of models)for(const dl of ["GPU","CPU"]){try{m.lmk=await m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:mp,delegate:dl},runningMode:"VIDEO",numPoses:1});
+   m.q=prec;m.model=/pose_landmarker_(\w+)\.task/.exec(mp)[1];m.delegate=dl;if(M&&M.lmk&&M.lmk.close){try{M.lmk.close()}catch(e){}}M=m;return}catch(e){err=e}}
  }catch(e){err=e}}
  throw err||new Error("MediaPipe")}
 /* ---------- càlculs ---------- */
@@ -713,7 +777,7 @@ function formHTML(m){
  <div class="full"><span class="fl" data-t="f_pain"></span><div class="checks">${Object.keys(Z).map(z=>`<label><input type="checkbox" class="mol m${m}" value="${z}"><span data-t="m_${z}"></span></label>`).join("")}</div></div>
  <div class="full checks"><label><input type="checkbox" id="prev${m}"><span data-t="c_prev"></span></label><label><input type="checkbox" id="long${m}"><span data-t="c_long"></span></label></div></div>`}
 $("#forms").innerHTML=formHTML(0)+formHTML(1);
-$("#stage").innerHTML=["side","back","front"].map(k=>`<div class="slot"><b data-t="v_${k}"></b><small data-t="s_${k}"></small><br><label class="pick"><span data-t="pick"></span><input type="file" id="f_${k}" accept="video/*"></label><div class="vw" id="w_${k}"><video id="v_${k}" muted playsinline controls></video></div></div>`).join("");
+$("#stage").innerHTML=["side","back","front"].map(k=>`<div class="slot"><b data-t="v_${k}"></b><small data-t="s_${k}"></small><br><label class="pick"><span data-t="pick"></span><input type="file" id="f_${k}" accept="video/*,.mov,.mp4,.m4v,.webm,.mkv,.avi,.3gp,.mts,.mpg,.mpeg"></label><div class="vw" id="w_${k}"><video id="v_${k}" muted playsinline controls></video></div><div class="vi" id="vi_${k}"></div></div>`).join("");
 
 function tr(){
  $$("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$$("[data-h]").forEach(e=>e.innerHTML=t(e.dataset.h));$$("[data-ph]").forEach(e=>e.placeholder=t(e.dataset.ph));
@@ -762,23 +826,36 @@ function shoeHTML(bad,P){
 /* ---------- reproductor: anàlisi en directe, repàs i exportació ---------- */
 const PV=$("#pv"),PC=$("#pcv"),px=PC.getContext("2d");
 let FR={},cur=null,busy=false,onEnd=null;
-const near=(fr,tm)=>{let lo=0,hi=fr.length-1;while(lo<hi){const m=(lo+hi)>>1;if(fr[m].t<tm)lo=m+1;else hi=m}const a=fr[lo],b=fr[lo-1];return b&&Math.abs(b.t-tm)<Math.abs(a.t-tm)?b:a};
+const lmAt=(fr,tm)=>{if(!fr.length)return null;let lo=0,hi=fr.length-1;while(lo<hi){const m=(lo+hi)>>1;if(fr[m].t<tm)lo=m+1;else hi=m}
+ const b=fr[lo],a=fr[lo-1];if(!a)return Math.abs(b.t-tm)<.25?b.lm:null;
+ if(b.t-a.t>.25){const n=Math.abs(b.t-tm)<Math.abs(a.t-tm)?b:a;return Math.abs(n.t-tm)<.25?n.lm:null}
+ const u=Math.max(0,Math.min(1,(tm-a.t)/(b.t-a.t||1)));return b.lm.map((p,i)=>({x:a.lm[i].x+(p.x-a.lm[i].x)*u,y:a.lm[i].y+(p.y-a.lm[i].y)*u,visibility:Math.min(a.lm[i].visibility??1,p.visibility??1)}))};
 const nextF=cb=>PV.requestVideoFrameCallback?PV.requestVideoFrameCallback(cb):requestAnimationFrame(cb);
-function drawAt(tm){px.clearRect(0,0,PC.width,PC.height);const d=cur&&FR[cur];if(!d||!d.fr.length||!$("#ovl").checked)return;const f=near(d.fr,tm);if(Math.abs(f.t-tm)<.25)overlay(px,f.lm,d.W,d.H,cur)}
-function loop(){if(busy||PV.paused||PV.ended)return;drawAt(PV.currentTime);nextF(loop)}
+function drawAt(tm){px.clearRect(0,0,PC.width,PC.height);const d=cur&&FR[cur];if(!d||!d.fr.length||!$("#ovl").checked)return;const l=lmAt(d.fr,tm);if(l)overlay(px,l,PC.width,PC.height,cur)}
+function loop(now,md){if(busy||PV.paused||PV.ended)return;drawAt(md?md.mediaTime:PV.currentTime);nextF(loop)}
 PV.onplay=()=>{if(!busy)loop()};PV.onseeked=PV.onpause=()=>{if(!busy)drawAt(PV.currentTime)};
 PV.onended=()=>{if(onEnd){const f=onEnd;onEnd=null;f()}};
-PV.onloadedmetadata=()=>{PC.width=PV.videoWidth;PC.height=PV.videoHeight;$("#pvw").style.setProperty("--ar",PV.videoWidth/PV.videoHeight)};
-function scan(k,prog){return new Promise(async(res,rej)=>{try{
+PV.onloadedmetadata=()=>{const sc=Math.min(1,1280/PV.videoWidth);PC.width=Math.round(PV.videoWidth*sc);PC.height=Math.round(PV.videoHeight*sc);$("#pvw").style.setProperty("--ar",PV.videoWidth/PV.videoHeight)};
+/* filtre One Euro: suavitza el tremolor sense endarrerir el moviment ràpid */
+const OE=()=>{const S=[],al=(fc,dt)=>{const r=6.2832*fc*dt;return r/(r+1)};
+ return (lm,tm)=>lm.map((p,i)=>{const s=S[i];if(!s||tm<=s.t){S[i]={x:p.x,y:p.y,dx:0,dy:0,t:tm};return {x:p.x,y:p.y,z:p.z,visibility:p.visibility}}
+  const dt=Math.max(1/240,tm-s.t),ad=al(1.2,dt),f=(v,pv,dv)=>{const dh=dv+ad*((v-pv)/dt-dv),a=al(1.6+18*Math.abs(dh),dt);return [pv+a*(v-pv),dh]};
+  const [x,dx]=f(p.x,s.x,s.dx),[y,dy]=f(p.y,s.y,s.dy);S[i]={x,y,dx,dy,t:tm};return {x,y,z:p.z,visibility:p.visibility}})};
+function scan(k,prog,o){return new Promise(async(res,rej)=>{try{
  busy=true;cur=k;PV.controls=false;PV.muted=true;
  await new Promise((ok2,bad)=>{PV.onerror=()=>bad(new Error(t("st_vid")));PV.addEventListener("loadedmetadata",()=>PV.videoWidth?ok2():bad(new Error(t("st_vid"))),{once:true});PV.src=urls[k]});
- PV.onerror=null;PV.currentTime=0;PV.playbackRate=MODE==1?.5:1;
- const fr=[];let lastT=-1;
- onEnd=()=>{busy=false;PV.controls=true;PV.playbackRate=1;px.clearRect(0,0,PC.width,PC.height);res({fr,W:PV.videoWidth,H:PV.videoHeight})};
+ PV.onerror=null;
+ const dur=PV.duration,t0=Math.max(0,Math.min(o.start,Math.max(0,dur-1))),t1=Math.min(dur,t0+o.dur);
+ if(t0>.01)await new Promise(r=>{PV.addEventListener("seeked",r,{once:true});PV.currentTime=t0});
+ PV.playbackRate=o.rate;
+ const fr=[],flt=OE();let lastT=-1,calls=0;
+ const finish=()=>{busy=false;PV.pause();PV.controls=true;PV.playbackRate=1;px.clearRect(0,0,PC.width,PC.height);res({fr,W:PV.videoWidth,H:PV.videoHeight,calls,t0,t1})};
+ onEnd=finish;
  const fail=e=>{onEnd=null;busy=false;PV.pause();PV.controls=true;rej(e)};
  const step=(now,md)=>{if(!onEnd)return;try{const tm=md?md.mediaTime:PV.currentTime;
-  if(tm!==lastT){lastT=tm;ts=Math.max(ts+1,performance.now()|0);const l=M.lmk.detectForVideo(PV,ts).landmarks[0];px.clearRect(0,0,PC.width,PC.height);if(l){fr.push({t:tm,lm:l});overlay(px,l,PV.videoWidth,PV.videoHeight,k)}}
-  prog(tm/PV.duration);nextF(step)}catch(e){fail(e)}};
+  if(tm>=t1-.001){const f=onEnd;onEnd=null;f();return}
+  if(tm!==lastT){lastT=tm;calls++;ts=Math.max(ts+1,performance.now()|0);const l=M.lmk.detectForVideo(PV,ts).landmarks[0];px.clearRect(0,0,PC.width,PC.height);if(l){const sm=flt(l,tm);fr.push({t:tm,lm:sm});overlay(px,sm,PC.width,PC.height,k)}}
+  prog(Math.max(0,Math.min(1,(tm-t0)/(t1-t0))));nextF(step)}catch(e){fail(e)}};
  await PV.play();nextF(step)
 }catch(e){busy=false;rej(e)}})}
 function showView(k){cur=k;busy=false;PV.pause();PV.controls=true;PV.src=urls[k];
@@ -788,18 +865,21 @@ function initPlayer(ks){$("#ptabs").innerHTML=ks.map(k=>`<button data-k="${k}" d
  $$("#ptabs button").forEach(b=>b.onclick=()=>showView(b.dataset.k));showView(ks[0])}
 $$("[data-s]").forEach(b=>b.onclick=()=>{PV.playbackRate=+b.dataset.s});
 $("#ovl").onchange=()=>drawAt(PV.currentTime);
-$("#exp").onclick=async()=>{
- const d=FR[cur],mt=["video/webm;codecs=vp9","video/webm","video/mp4"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m));
- if(!d||!mt){$("#exps").textContent=t("exp_no");return}
- const oc=document.createElement("canvas");oc.width=d.W;oc.height=d.H;const ox=oc.getContext("2d"),mr=new MediaRecorder(oc.captureStream(30),{mimeType:mt}),ch=[];
- mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
- $("#exps").textContent=t("exp_run");busy=true;PV.pause();PV.controls=false;
- if(PV.currentTime>0)await new Promise(r=>{PV.addEventListener("seeked",r,{once:true});PV.currentTime=0});
- PV.playbackRate=1;const stopped=new Promise(r=>mr.onstop=r);onEnd=()=>mr.stop();
- const draw=()=>{if(!onEnd)return;ox.drawImage(PV,0,0,d.W,d.H);const f=near(d.fr,PV.currentTime);if(f&&Math.abs(f.t-PV.currentTime)<.25)overlay(ox,f.lm,d.W,d.H,cur);nextF(draw)};
- mr.start();await PV.play();nextF(draw);await stopped;
- busy=false;PV.controls=true;
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(ch,{type:mt}));a.download="pasoptim-"+cur+(mt.includes("mp4")?".mp4":".webm");a.click();$("#exps").textContent=t("exp_done")};
+async function exportVid(k){
+ const d=FR[k],mt=["video/webm;codecs=vp9","video/webm","video/mp4"].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported(m)),say=s=>{$("#exps").textContent=s;if(!$("#rm").hidden)$("#rst").textContent=s};
+ if(!d||!mt||!urls[k]){say(t("exp_no"));return}
+ say(t("exp_run"));
+ const v=document.createElement("video");v.muted=true;v.playsInline=true;
+ await new Promise((ok2,bad)=>{v.onerror=()=>bad(new Error(t("st_vid")));v.onloadedmetadata=ok2;v.src=urls[k]});
+ const sc=Math.min(1,1280/v.videoWidth),W=Math.round(v.videoWidth*sc),H=Math.round(v.videoHeight*sc),oc=document.createElement("canvas");oc.width=W;oc.height=H;
+ const ox=oc.getContext("2d"),mr=new MediaRecorder(oc.captureStream(30),{mimeType:mt,videoBitsPerSecond:6e6}),ch=[];
+ mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};const stopped=new Promise(r=>mr.onstop=r);
+ let live=true;const nf=cb=>v.requestVideoFrameCallback?v.requestVideoFrameCallback(cb):requestAnimationFrame(cb);
+ const draw=(now,md)=>{if(!live)return;ox.drawImage(v,0,0,W,H);const l=lmAt(d.fr,md?md.mediaTime:v.currentTime);if(l)overlay(ox,l,W,H,k);nf(draw)};
+ v.onended=()=>{live=false;mr.stop()};
+ mr.start();await v.play();nf(draw);await stopped;
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(ch,{type:mt}));a.download="pasoptim-"+k+(mt.includes("mp4")?".mp4":".webm");a.click();say(t("exp_done"))}
+$("#exp").onclick=()=>exportVid(cur).catch(e=>{$("#exps").textContent=e.message});
 
 /* ---------- mesures amb diagrama i barra amb marcador ---------- */
 const SV={deg:v=>v.toFixed(0)+"°",leg:v=>(v*100).toFixed(0)+"%",tr:v=>(v*100).toFixed(0)+"%",hw:v=>v.toFixed(2)+"×",rom:v=>v.toFixed(0)+"°",cad:v=>v.toFixed(0)};
@@ -821,10 +901,10 @@ function mini(k,v){const id="g"+(MN++),R=Math.PI/180,f=n=>n.toFixed(1);
  else if(k=="cad"){const e=[50+Math.sin(.6)*66,92-Math.cos(.6)*66];o=T([50,92],e,7)+T([28,92],[72,92],8)+C(e,7)}
  else{const w=Math.min(34,v*26),a=[50-w,84],b=[50+w,84];o=D(a,b)+T([a[0],40],a,10)+T([b[0],40],b,10)+T(a,[a[0]-6,90],6)+T(b,[b[0]+6,90],6);pts=[a,b]}
  return `<svg viewBox="0 0 100 100"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19d1c0"/><stop offset="1" stop-color="#3ecf8e"/></linearGradient></defs>${o}${pts.map(J).join("")}</svg>`}
-function gauge(k,v,m=MODE){const e=thr(k,m),hi=e.d==1,mx=hi?e.b*1.7:e.a*2.2,P=x=>Math.max(0,Math.min(100,x/mx*100));
+function gauge(k,v,m=MODE,src=""){const e=thr(k,m),hi=e.d==1,mx=hi?e.b*1.7:e.a*2.2,P=x=>Math.max(0,Math.min(100,x/mx*100));
  const sev=hi?(v>=e.b?2:v>=e.a?1:0):(v<=e.b?2:v<=e.a?1:0),c=["var(--ok)","var(--mid)","var(--bad)"][sev];
  const z=hi?[[e.a,"ok"],[e.b-e.a,"mid"],[mx-e.b,"bad"]]:[[e.b,"bad"],[e.a-e.b,"mid"],[mx-e.a,"ok"]];
- return `<div class="mr"><div class="md">${mini(k,v)}<b>${SV[e.f](v)}</b></div><div class="mg"><div class="mh">${e.t[LI]}</div><div class="tk"><div class="tkl">${z.map(([w,n])=>`<i style="width:${w/mx*100}%;background:var(--${n})"></i>`).join("")}</div>${[e.a,e.b].map(x=>`<span class="tt" style="left:${P(x)}%"></span><span class="tv" style="left:${P(x)}%">${SV[e.f](x)}</span>`).join("")}<span class="tm" style="left:${P(v)}%;--c:${c}"></span></div><div class="cp"><span>${t(hi?"cap_ok":"cap_lo")}</span><span>${t(hi?"cap_hi":"cap_ok")}</span></div></div></div>`}
+ return `<div class="mr"><div class="md">${mini(k,v)}<b>${SV[e.f](v)}</b></div><div class="mg"><div class="mh">${e.t[LI]}${src?`<span class="sb">${t(src)}</span>`:""}</div><div class="tk"><div class="tkl">${z.map(([w,n])=>`<i style="width:${w/mx*100}%;background:var(--${n})"></i>`).join("")}</div>${[e.a,e.b].map(x=>`<span class="tt" style="left:${P(x)}%"></span><span class="tv" style="left:${P(x)}%">${SV[e.f](x)}</span>`).join("")}<span class="tm" style="left:${P(v)}%;--c:${c}"></span></div><div class="cp"><span>${t(hi?"cap_ok":"cap_lo")}</span><span>${t(hi?"cap_hi":"cap_ok")}</span></div></div></div>`}
 
 /* ---------- angles dibuixats sobre el vídeo ---------- */
 const CON=[[11,12],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[27,29],[27,31],[29,31],[28,30],[28,32],[30,32],[11,13],[13,15],[12,14],[14,16]];
@@ -916,7 +996,7 @@ const DEX=()=>(dm?EXR:EX)[de];
 function renderDemo(){const V=DEX(),r=evalV(V,dm),P0={ai:dm,sex:"",h:0,wt:0,km:0,prev:0,long:0,mol:[]};
  $$("#vtabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==dv));$$("#mtabs button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.m==dm));$$("#exs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.e==de));
  $("#vtit").textContent=t("vt_"+dv)+" · "+t(dm?"m_run":"m_walk");$("#vdesc").textContent=t("vd_"+dv);
- $("#dg").innerHTML=VIEWS[dv].map(k=>gauge(k,V[k],dm)).join("");
+ $("#dg").innerHTML=VIEWS[dv].map(k=>gauge(k,V[k],dm,srcOf(k,{}))).join("");
  $("#dfind").innerHTML=findHTML(r.bad,P0);$("#shoe-demo").innerHTML=shoeHTML(r.bad,P0);
  $("#dpause").textContent=t(dpause?"play_v":"pause_v");renderScreens()}
 $$("#vtabs button").forEach(b=>b.onclick=()=>{dv=b.dataset.v;renderDemo();setDemoVideo()});
@@ -1004,7 +1084,7 @@ function show({bad,oks,m,V},P){
   ...P.ex.map(([a,b])=>[t(a),t(b)]),[t("f_pain"),P.mol.length?P.mol.map(z=>t("m_"+z)).join(", "):t("none")],[t("fi_step"),P.h&&isFinite(m.step)?"≈"+Math.round(m.step*P.h)+" cm":"–"],[t("f_cad"),isFinite(m.cad)?m.cad.toFixed(0)+" "+t("spm"):"–"]];
  $("#fich").innerHTML=fi.map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join("");
  $("#ajt").innerHTML=ajHTML(m.aj);
- $("#gauges").innerHTML=Object.keys(K).filter(k=>k!="narrow"&&k!="bwd"&&isFinite(V[k])).map(k=>gauge(k,V[k],P.ai)).join("");
+ $("#gauges").innerHTML=Object.keys(K).filter(k=>k!="narrow"&&k!="bwd"&&isFinite(V[k])).map(k=>gauge(k,V[k],P.ai,srcOf(k,P))).join("");
  $("#fl").innerHTML=findHTML(bad,P);
  const refer=bad.some(b=>b.sev==2)||P.mol.length||P.long||sc<60;
  $("#ref").innerHTML=(refer?`<div class="note"><b>${t("ref_t")}</b> ${P.mol.length||P.long?t("ref_p1")+(P.long?t("ref_p2"):"")+". ":""}${P.prev?t("ref_p3")+" ":""}${t("ref_p4")}</div>`:`<div class="note">${t("ref_ok")}</div>`)+(P.ai?`<div class="note">${t("th_run")}</div>`:"");
@@ -1037,28 +1117,183 @@ function chk(){
  const a=MODE>=0?+$("#age"+MODE).value:0,vid=have.side&&have.back;
  $("#tut").style.display=a>0&&a<18?"flex":"none";$("#need").style.display=MODE>=0&&!vid?"block":"none";
  $("#go").disabled=!(MODE>=0&&vid&&$("#ok1").checked&&a>=8&&(a>=18||$("#ok2").checked))}
-for(const k of ["side","back","front"]){$("#f_"+k).onchange=e=>{const f=e.target.files[0];if(!f)return;if(urls[k])URL.revokeObjectURL(urls[k]);urls[k]=URL.createObjectURL(f);$("#v_"+k).src=urls[k];$("#w_"+k).classList.add("on");have[k]=1;chk()}}
+const VM={},esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function renderVinfo(k){const el=$("#vi_"+k),m=VM[k];if(!el)return;if(!m){el.innerHTML="";return}
+ const w=[];if(m.err)w.push(["bad",t("wn_fmt")]);else{if(m.dur&&m.dur<3)w.push(["mid",t("wn_short")]);if(m.dur>+$("#optDur").value)w.push(["mid",t("wn_long").replace("{n}",$("#optDur").value)]);if(m.W&&Math.min(m.W,m.H)<480)w.push(["mid",t("wn_res")]);if(m.size>5e8)w.push(["mid",t("wn_size")])}
+ el.innerHTML=`<div class="vm">${esc(m.name)}<br>${(m.size/1048576).toFixed(1)} MB · ${m.dur?m.dur.toFixed(1)+" s":"…"} · ${m.W?m.W+"×"+m.H:"…"}</div>`+w.map(([c,s])=>`<div class="wn ${c}">${s}</div>`).join("")}
+function setFile(k,f){if(!f)return;if(urls[k])URL.revokeObjectURL(urls[k]);urls[k]=URL.createObjectURL(f);
+ VM[k]={name:f.name,type:f.type||"",size:f.size,dur:0,W:0,H:0};have[k]=1;
+ const v=$("#v_"+k);v.onloadedmetadata=()=>{VM[k].dur=v.duration;VM[k].W=v.videoWidth;VM[k].H=v.videoHeight;renderVinfo(k)};
+ v.onerror=()=>{VM[k].err=1;have[k]=0;renderVinfo(k);chk()};
+ v.src=urls[k];$("#w_"+k).classList.add("on");renderVinfo(k);chk()}
+for(const k of ["side","back","front"]){const inp=$("#f_"+k);inp.onchange=e=>setFile(k,e.target.files[0]);
+ const sl=inp.closest&&inp.closest(".slot");if(sl&&sl.addEventListener){sl.addEventListener("dragover",e=>{e.preventDefault();sl.classList.add("dz")});sl.addEventListener("dragleave",()=>sl.classList.remove("dz"));sl.addEventListener("drop",e=>{e.preventDefault();sl.classList.remove("dz");if(e.dataTransfer)setFile(k,e.dataTransfer.files[0])})}}
+$("#optDur").onchange=()=>["side","back","front"].forEach(renderVinfo);
 document.addEventListener("input",chk);
 
 $("#go").onclick=async()=>{
- const pg=$("#pg"),ks=["side","back"].concat(have.front?["front"]:[]),R={},g=id=>$("#"+id+MODE);
+ const pg=$("#pg"),ks=["side","back"].concat(have.front?["front"]:[]),R={},g=id=>$("#"+id+MODE),pr=+$("#optPrec").value,o={start:Math.max(0,+$("#optStart").value||0),dur:+$("#optDur").value,rate:MODE==1?(pr?.25:.5):(pr?.5:1)};
  $("#bar").style.display="block";$("#go").disabled=true;$("#player").style.display="block";$("#ptabs").innerHTML="";st("pl_live");
  $("#player").scrollIntoView({behavior:"smooth",block:"center"});
  try{
-  if(!M||!M.lmk){st("st_load");await load()}
-  for(let i=0;i<ks.length;i++){st("st_"+ks[i]);R[ks[i]]=await scan(ks[i],p=>pg.style.width=(i+p)/ks.length*100+"%")}
-  FR=R;
+  if(!M||!M.lmk||M.q!==pr){st("st_load");await load(pr)}
+  for(let i=0;i<ks.length;i++){st("st_"+ks[i]);R[ks[i]]=await scan(ks[i],p=>pg.style.width=(i+p)/ks.length*100+"%",o)}
+  FR=R;SCAN=Object.fromEntries(ks.map(k=>{const f=R[k].fr,n=f.length;return [k,{frames:n,calls:R[k].calls,t0:R[k].t0,t1:R[k].t1,fps:n>1?(n-1)/(f[n-1].t-f[0].t):0,W:R[k].W,H:R[k].H,rate:o.rate,model:M.model,delegate:M.delegate,prec:pr}]}));
   if(R.side.fr.length<20||R.back.fr.length<20){st("st_fail");initPlayer(ks);return}
   const F1=front({...R.back}),F=R.front&&R.front.fr.length>=20?merge(F1,front({...R.front})):F1,B=back(R.back);
-  const P={ai:MODE,set:SET,age:+g("age").value,sex:g("sex").value,h:+g("h").value||0,wt:+g("wt").value||0,prev:g("prev").checked,long:g("long").checked,
+  const P={fv:!!(R.front&&R.front.fr.length>=20),ai:MODE,set:SET,age:+g("age").value,sex:g("sex").value,h:+g("h").value||0,wt:+g("wt").value||0,prev:g("prev").checked,long:g("long").checked,
    mol:$$(".mol.m"+MODE+":checked").map(c=>c.value),km:MODE?+g("km").value:0,
    ex:MODE?[["f_lvl","lvl"+(+g("lvl").value+1)],["f_km","km"+(+g("km").value+1)],["f_sfc","sf"+(+g("sfc").value+1)]]:[["f_hrs","hrs"+(+g("hrs").value+1)]]};
-  last={r:analyze(F,side(R.side),B),P};show(last.r,last.P);initPlayer(ks);st("st_done");
+  last={r:analyze(F,side(R.side),B),P,ts:Date.now(),id:Math.random().toString(36).slice(2,6).toUpperCase(),vm:Object.fromEntries(Object.entries(VM).map(([k,v])=>[k,{...v}]))};show(last.r,last.P);initPlayer(ks);st("st_done");
   $("#res").scrollIntoView({behavior:"smooth"});
  }catch(e){console.error(e);st("st_err");$("#st").textContent+=" ["+(e&&e.message?e.message:e)+"]";busy=false}finally{chk()}};
 
-$("#wipe").onclick=()=>{for(const k of ["side","back","front"]){const v=$("#v_"+k);v.pause();if(urls[k])URL.revokeObjectURL(urls[k]);delete urls[k];v.removeAttribute("src");v.load();$("#w_"+k).classList.remove("on");$("#f_"+k).value="";have[k]=0}
+$("#wipe").onclick=()=>{Object.keys(VM).forEach(k=>delete VM[k]);for(const k of ["side","back","front"]){renderVinfo(k);const v=$("#v_"+k);v.pause();if(urls[k])URL.revokeObjectURL(urls[k]);delete urls[k];v.removeAttribute("src");v.load();$("#w_"+k).classList.remove("on");$("#f_"+k).value="";have[k]=0}
  PV.pause();PV.removeAttribute("src");PV.load();FR={};cur=null;px.clearRect(0,0,PC.width,PC.height);$("#player").style.display="none";chk();st("st_wiped")};
+/* ---------- informe tècnic: imatges clau, PDF i visualitzador ---------- */
+let SCAN={};
+const srcOf=(k,P)=>["fwd","bwd","head","rom","over","cad"].includes(k)?"src_side":(P&&P.fv?"src_bf":"src_back");
+const san=s=>String(s).replace(/[≈]/g,"~").replace(/[–—]/g,"-").replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/≥/g,">=").replace(/≤/g,"<=").replace(/▲/g,"+").replace(/▼/g,"-").replace(/✓/g,"OK").replace(/…/g,"...").replace(/[^\u0000-\u00ff]/g,"");
+const rid=()=>last?"PO-"+new Date(last.ts).toISOString().slice(0,10).replace(/-/g,"")+"-"+last.id:"PO";
+const loadJsPDF=()=>window.jspdf?Promise.resolve(window.jspdf):new Promise((res,rej)=>{const s=document.createElement("script");s.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";s.onload=()=>window.jspdf?res(window.jspdf):rej(new Error("jsPDF"));s.onerror=()=>rej(new Error("jsPDF (xarxa)"));document.head.appendChild(s)});
+
+/* fotogrames clau: moments importants de cada vídeo */
+function pickFrames(k){const d=FR[k];if(!d||!d.fr.length)return[];const {fr,W,H}=d,g=(l,i)=>({x:l[i].x*W,y:l[i].y*H}),out=[];
+ const use=(lab,i)=>{if(i>=0&&!out.some(o=>Math.abs(o.t-fr[i].t)<.15))out.push({k,lab,t:fr[i].t,lm:fr[i].lm})};
+ const arg=fn=>{let bi=-1,bv=-Infinity;fr.forEach((f,i)=>{if(!vis(f.lm,[23,24,25,26,27,28]))return;const v=fn(f.lm);if(isFinite(v)&&v>bv){bv=v;bi=i}});return bi};
+ if(k=="side"){
+  const dir=Math.sign(fr.reduce((s,f)=>s+Math.sign(f.lm[0].x-(f.lm[23].x+f.lm[24].x)/2),0))||1,sep=l=>Math.abs((l[27].x-l[28].x)*W);
+  use("kf_contact",arg(sep));use("kf_mid",arg(l=>-sep(l)));
+  use("kf_flex",arg(l=>Math.max(180-ang(g(l,23),g(l,25),g(l,27)),180-ang(g(l,24),g(l,26),g(l,28)))));
+  use("kf_lean",arg(l=>{const h={x:(l[23].x+l[24].x)/2*W,y:(l[23].y+l[24].y)/2*H},s={x:(l[11].x+l[12].x)/2*W,y:(l[11].y+l[12].y)/2*H};return Math.abs(Math.atan2((s.x-h.x)*dir,h.y-s.y)*57.3)}));
+ }else{
+  use("kf_pelv",arg(l=>Math.abs(Math.atan2((l[24].y-l[23].y)*H,Math.abs((l[24].x-l[23].x)*W))*57.3)));
+  use("kf_val",arg(l=>{let m=0;const mh=(l[23].x+l[24].x)/2*W;for(const [h,kn,an] of [[23,25,27],[24,26,28]]){const H0=g(l,h),K0=g(l,kn),A0=g(l,an),s=H0.x>mh?1:-1,lx=H0.x+(A0.x-H0.x)*(K0.y-H0.y)/((A0.y-H0.y)||1);m=Math.max(m,-(K0.x-lx)*s/Math.hypot(A0.x-H0.x,A0.y-H0.y))}return m}));
+  if(k=="back")use("kf_heel",arg(l=>{let m=0;const mh=(l[23].x+l[24].x)/2*W;for(const [h,kn,an,c] of [[23,25,27,29],[24,26,28,30]]){const K0=g(l,kn),A0=g(l,an),C0=g(l,c),s=g(l,h).x>mh?1:-1;m=Math.max(m,Math.abs((Math.atan2(C0.x-A0.x,C0.y-A0.y)-Math.atan2(A0.x-K0.x,A0.y-K0.y))*57.3*s))}return m}));
+ }
+ return out.sort((a,b)=>a.t-b.t)}
+function frameAngles(k,l,W,H){const g=i=>({x:l[i].x*W,y:l[i].y*H}),dg=v=>Math.round(v)+"°",d1=v=>v.toFixed(1)+"°",o=[];
+ if(k=="side"){const h=mid(g(23),g(24)),s=mid(g(11),g(12)),d=Math.sign(g(0).x-h.x)||1;
+  o.push(t("aj_trunk")+": "+dg(Math.atan2((s.x-h.x)*d,h.y-s.y)*57.3));
+  o.push(t("aj_kl")+": "+dg(ang(g(23),g(25),g(27)))+" · "+t("aj_kr")+": "+dg(ang(g(24),g(26),g(28))));
+  o.push(t("aj_al")+": "+dg(ang(g(25),g(27),g(31)))+" · "+t("aj_ar")+": "+dg(ang(g(26),g(28),g(32))))}
+ else{const tl=(p,r)=>Math.abs(Math.atan2(r.y-p.y,Math.abs(r.x-p.x)))*57.3;
+  o.push(t("ov_pelv")+": "+d1(tl(g(23),g(24)))+" · "+t("ov_sh")+": "+d1(tl(g(11),g(12))));
+  o.push(t("aj_kl")+": "+dg(ang(g(23),g(25),g(27)))+" · "+t("aj_kr")+": "+dg(ang(g(24),g(26),g(28))))}
+ return o}
+async function grabFrames(k,list,maxW=560){const out=[];if(!list.length||!urls[k])return out;
+ const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";
+ await new Promise((ok2,bad)=>{v.onerror=()=>bad(new Error("video"));v.onloadedmetadata=ok2;v.src=urls[k]});
+ const sc=Math.min(1,maxW/v.videoWidth),w=Math.round(v.videoWidth*sc),h=Math.round(v.videoHeight*sc),c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d");
+ for(const it of list){await new Promise(r=>{v.onseeked=r;v.currentTime=it.t});await new Promise(r=>setTimeout(r,90));
+  x.drawImage(v,0,0,w,h);overlay(x,it.lm,w,h,k);out.push({...it,img:c.toDataURL("image/jpeg",.82),w,h,ang:frameAngles(k,it.lm,FR[k].W,FR[k].H)})}
+ return out}
+const logoData=()=>new Promise(r=>{try{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=im.width;c.height=im.height;c.getContext("2d").drawImage(im,0,0);r({d:c.toDataURL("image/png"),w:im.width,h:im.height})};im.onerror=()=>r(null);im.src="logo.png"}catch(e){r(null)}});
+
+/* ---------- PDF ---------- */
+async function buildPDF(){
+ const {jsPDF}=await loadJsPDF(),{r,P}=last,V=r.V||{},bad=r.bad,vmeta=last.vm||{};
+ const doc=new jsPDF({unit:"mm",format:"a4",compress:true}),PW=210,PH=297,M0=15,CW=180,navy=[14,35,64],teal=[15,181,166],grey=[90,107,124],ink=[40,52,66];
+ let y=0;const T=s=>san(s),sf=x=>x.replace("{s}",P.h?" (~"+Math.round(P.h*.25)+" cm)":"");
+ const newPage=()=>{doc.addPage();y=24},need=h=>{if(y+h>PH-18)newPage()};
+ const H1=s=>{need(18);y+=5;doc.setFillColor(...teal);doc.rect(M0,y-5,2.4,7,"F");doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...navy);doc.text(T(s),M0+5,y);y+=3;doc.setDrawColor(220,228,234);doc.line(M0,y,M0+CW,y);y+=5};
+ const H2=s=>{need(10);doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(...navy);doc.text(T(s),M0,y);y+=5.5};
+ const PAR=(s,sz=9.5,col=ink,ind=0)=>{doc.setFont("helvetica","normal");doc.setFontSize(sz);doc.setTextColor(...col);for(const l of doc.splitTextToSize(T(s),CW-ind)){need(5);doc.text(l,M0+ind,y);y+=sz*.47}y+=1.5};
+ const TBL=(head,rows,w)=>{
+  const rh=cells=>{let m=1;cells.forEach((c,i)=>{const s=typeof c=="object"?c.s:c;m=Math.max(m,doc.splitTextToSize(T(s),w[i]-3).length)});return m*4.3+3};
+  const dr=(cells,h,fill,hd)=>{if(fill){doc.setFillColor(...fill);doc.rect(M0,y,CW,h,"F")}let x=M0;cells.forEach((c,i)=>{const o=typeof c=="object"?c:{s:c};doc.setFont("helvetica",hd||o.b?"bold":"normal");doc.setFontSize(8.5);doc.setTextColor(...(hd?[255,255,255]:(o.c||ink)));doc.splitTextToSize(T(o.s),w[i]-3).forEach((l,j)=>doc.text(l,x+1.5,y+4.2+j*4.3));x+=w[i]});y+=h};
+  need((head?rh(head):0)+rh(rows[0]||["x"]));if(head)dr(head,rh(head),navy,true);
+  rows.forEach((row,idx)=>{const h=rh(row);if(y+h>PH-18){newPage();if(head)dr(head,rh(head),navy,true)}dr(row,h,idx%2?[244,247,250]:[255,255,255])});y+=4};
+ const KV=rows=>TBL(null,rows.map(([a,b])=>[{s:a,b:true,c:grey},b]),[55,125]);
+ const BUL=a=>a.forEach(s=>PAR("- "+s,9,ink,3));
+
+ /* portada */
+ doc.setFillColor(...navy);doc.rect(0,0,PW,84,"F");
+ const lg=await logoData();if(lg){doc.setFillColor(255,255,255);doc.roundedRect(M0,13,36,30,3,3,"F");doc.addImage(lg.d,"PNG",M0+2,15,32,32*lg.h/lg.w)}
+ doc.setFont("helvetica","bold");doc.setFontSize(21);doc.setTextColor(255,255,255);doc.text(doc.splitTextToSize(T(t(P.ai?"rp_title_r":"rp_title_w")),CW),M0,60);
+ doc.setFont("helvetica","normal");doc.setFontSize(10);doc.setTextColor(190,205,220);doc.text(doc.splitTextToSize(T(t("rp_sub")),CW),M0,74);
+ y=96;
+ KV([[t("rp_ref"),rid()],[t("rp_date"),new Date(last.ts).toLocaleString(["ca","es","en"][LI])],[t("f_mode"),t(P.ai?"m_run":"m_walk")+" · "+t("set_"+(P.ai?"r":"w")+P.set)],[t("rp_model"),"MediaPipe Pose Landmarker ("+(SCAN.side?SCAN.side.model:"-")+", "+(SCAN.side?SCAN.side.delegate:"-")+") · "+t("rp_prec")+": "+t(SCAN.side&&SCAN.side.prec?"prec_h":"prec_n")]]);
+
+ /* 1 client */
+ H1(t("rp_s1"));
+ KV([[t("f_age"),P.age],[t("f_sex"),P.sex?t("o_"+P.sex):"-"],[t("f_h"),P.h?P.h+" cm":"-"],[t("f_wt"),P.wt?P.wt+" kg":"-"],...P.ex.map(([a,b])=>[t(a),t(b)]),
+  [t("f_pain"),P.mol.length?P.mol.map(z=>t("m_"+z)).join(", "):t("none")],[t("c_prev"),t(P.prev?"yes":"no")],[t("c_long"),t(P.long?"yes":"no")]]);
+ /* 2 vídeos */
+ H1(t("rp_s2"));
+ const vk=["side","back","front"].filter(k=>SCAN[k]);
+ H2(t("rp_s2a"));
+ TBL([t("rp_view"),t("rp_file"),t("rp_type"),t("rp_size"),t("rp_dur"),t("rp_res")],vk.map(k=>{const m=vmeta[k]||{};return [t("vt_"+k),m.name||"-",m.type||"-",m.size?(m.size/1048576).toFixed(1)+" MB":"-",m.dur?m.dur.toFixed(1)+" s":"-",m.W?m.W+"x"+m.H:"-"]}),[24,58,26,24,22,26]);
+ H2(t("rp_s2b"));
+ TBL([t("rp_view"),t("rp_win"),t("rp_frames"),t("rp_det"),t("rp_fps"),t("rp_rate")],vk.map(k=>{const s=SCAN[k];return [t("vt_"+k),s.t0.toFixed(1)+" - "+s.t1.toFixed(1)+" s",String(s.frames),(s.calls?Math.round(s.frames/s.calls*100):0)+" %",s.fps.toFixed(1),s.rate+"x"]}),[24,38,30,28,30,30]);
+ PAR(t("rp_note_vid"),8.5,grey);
+ /* 3 resum */
+ const sc=Math.max(0,100-bad.reduce((n,b)=>n+b.sev*7,0));
+ H1(t("rp_s3"));
+ KV([[t("rp_score"),sc+" / 100 - "+t(sc>=80?"v_hi":sc>=60?"v_mid":"v_lo")],[t("rp_findings"),String(bad.length)],[t("aj_t"),t("rp_s5")]]);
+ PAR(bad.length?t("sy_n").replace("{n}",bad.length):t("sy_0"));
+ const refer=bad.some(b=>b.sev==2)||P.mol.length||P.long||sc<60;
+ PAR(refer?t("ref_t")+" "+t("ref_p4"):t("ref_ok"),9.5,refer?[160,60,40]:ink);
+ if(P.ai)PAR(t("th_run"),8.5,grey);
+ /* 4 mesures */
+ H1(t("rp_s4"));
+ TBL([t("rp_meas"),t("rp_val"),t("rp_ideal"),t("rp_state"),t("rp_srcv")],Object.keys(K).filter(k=>k!="narrow"&&k!="bwd"&&isFinite(V[k])).map(k=>{const e=thr(k,P.ai),v=V[k],hi=e.d==1,sev=hi?(v>=e.b?2:v>=e.a?1:0):(v<=e.b?2:v<=e.a?1:0);
+  return [e.t[LI],SV[e.f](v),(hi?"<= ":">= ")+SV[e.f](e.a),{s:t(["rp_ok","sev1","sev2"][sev]),c:[[31,157,107],[217,138,0],[214,46,58]][sev],b:true},t(srcOf(k,P))]}),[62,28,32,26,32]);
+ /* 5 angles articulars */
+ H1(t("rp_s5"));
+ const A=r.m.aj,AR=[["aj_head","head"],["aj_trunk","trunk"],["aj_elb","elb"],["aj_kl","kl"],["aj_kr","kr"],["aj_al","al"],["aj_ar","ar"]].filter(([,k])=>A&&A[k]&&A[k].every(isFinite));
+ TBL([t("th_m"),t("th_min"),t("th_avg"),t("th_max")],AR.map(([n,k])=>[t(n)].concat(A[k].map(v=>v.toFixed(0)+" deg"))),[78,34,34,34]);
+ PAR(t("aj_note"),8.5,grey);
+ /* 6 imatges clau */
+ H1(t("rp_s6"));
+ let kf=[];
+ for(const k of ["side","back","front"])if(FR[k]&&FR[k].fr.length&&urls[k]){try{kf=kf.concat(await grabFrames(k,pickFrames(k)))}catch(e){console.warn(e)}}
+ if(!kf.length)PAR(t("rp_noimg"),9,grey);
+ for(let i=0;i<kf.length;i+=2){const pair=kf.slice(i,i+2),ws=pair.map(it=>Math.min(84,115*it.w/it.h)),hs=pair.map((it,j)=>ws[j]*it.h/it.w),rowH=Math.max(...hs)+8+Math.max(...pair.map(it=>it.ang.length))*3.9;
+  need(rowH+2);pair.forEach((it,j)=>{const x=M0+j*96;doc.addImage(it.img,"JPEG",x,y,ws[j],hs[j]);let yy=y+hs[j]+4;doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(...navy);doc.text(T(t(it.lab)+" - "+t("vt_"+it.k)),x,yy);yy+=4;
+   doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(...grey);doc.text(T("t = "+it.t.toFixed(2)+" s"),x,yy);yy+=3.9;it.ang.forEach(a=>{doc.text(T(a),x,yy);yy+=3.9})});y+=rowH+2}
+ /* 7 errors i recomanacions */
+ H1(t("rp_s7"));
+ if(!bad.length)PAR(t("r_none"));
+ bad.forEach(({k,e,v,sev})=>{need(30);H2(e.t[LI]+"  ["+t("sev"+sev)+" · "+FM[e.f](v)+"]");
+  const ex=[...e.ex[LI]];if(P.sex=="f"&&(k=="valgus"||k=="pelvis"))ex.push(t("ex_f"));
+  PAR(t("col_now")+":",9,navy);BUL(e.now[LI]);PAR(t("col_fut")+":",9,navy);BUL(e.fut[LI]);PAR(t("col_ex")+":",9,navy);BUL(ex.map(sf));y+=2});
+ /* 8 calçat */
+ H1(t("rp_s8"));
+ const nS=bad.filter(b=>b.e.tag=="S").length,nC=bad.filter(b=>b.e.tag=="C").length,s=nS&&nC?"SC":nS?"S":nC?"C":"N",p={cush:50,stab:45,drop:50,rock:40,flex:55,toe:50,wei:55,heel:50},up=(k,v)=>p[k]=Math.min(95,v);
+ if(nS){up("stab",85);up("heel",85);up("flex",40);up("toe",70)}if(nC){up("cush",80);up("rock",80);up("drop",70);up("flex",45)}
+ if(P.ai>0)up("cush",p.cush+10);if(P.wt>=85){up("cush",p.cush+10);p.wei=40}if(P.ai==0){up("flex",p.flex+15);up("wei",p.wei+15)}
+ H2(t("sh_"+s+"_t"));PAR(t("sh_"+s+"_p"));
+ PL.forEach(k=>{need(6);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...ink);doc.text(T(t("p_"+k)),M0,y);doc.setFillColor(228,234,240);doc.rect(M0+48,y-3.2,80,3.6,"F");doc.setFillColor(...teal);doc.rect(M0+48,y-3.2,80*p[k]/100,3.6,"F");doc.text(T(t(p[k]<40?"lv1":p[k]<70?"lv2":"lv3")),M0+132,y);y+=6});
+ y+=2;const X=[];if(P.ai>0)X.push(t("sh_run"));if(P.ai==0)X.push(t("sh_walk"));if(P.wt>=85)X.push(t("sh_wt"));if(P.km>=2)X.push(t("sh_km"));
+ BUL([...X,t("sh_g1"),t("sh_g2"),t("sh_g3"),t(nS>1?"sh_g4a":"sh_g4b")]);
+ /* 9 metodologia */
+ H1(t("rp_s9"));
+ ["rp_meth1","rp_meth2","rp_meth3","rp_meth4"].forEach(k=>PAR(t(k)));
+ PAR(t("note").replace(/<[^>]+>/g,""),9,[160,60,40]);
+ /* 10 fonts */
+ H1(t("rp_s10"));
+ SRC.forEach(([n,u])=>{need(6);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(...teal);doc.textWithLink(T(n+"  -  "+u),M0,y,{url:u});y+=5});
+ /* capçalera i peu de pàgina */
+ const N=doc.getNumberOfPages();
+ for(let i=1;i<=N;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(...grey);doc.setFont("helvetica","normal");
+  if(i>1){doc.setDrawColor(...teal);doc.setLineWidth(.6);doc.line(M0,12,M0+CW,12);doc.text(T("PasOptim - "+t("rp_t")),M0,9.5);doc.text(T(rid()),M0+CW,9.5,{align:"right"})}
+  doc.setDrawColor(220,228,234);doc.setLineWidth(.2);doc.line(M0,PH-12,M0+CW,PH-12);doc.text(T(t("rp_page")+" "+i+" "+t("rp_of")+" "+N),M0+CW,PH-7.5,{align:"right"});doc.text(T("pasoptim"),M0,PH-7.5)}
+ return doc.output("blob")}
+
+/* visualitzador */
+let RURL="",RBLOB=null;
+function renderLinks(){
+ $("#rlk").innerHTML=["side","back","front"].filter(k=>urls[k]).map(k=>`<a class="btn sm" href="${urls[k]}" download="${esc((last.vm&&last.vm[k]&&last.vm[k].name)||("video-"+k))}">${t("rp_orig")} · ${t("vt_"+k)}</a>`).join(" ")+" "+
+  ["side","back","front"].filter(k=>FR[k]&&FR[k].fr&&FR[k].fr.length&&urls[k]).map(k=>`<button class="ghost2" data-x="${k}">${t("rp_ann")} · ${t("vt_"+k)}</button>`).join(" ");
+ $$("#rlk [data-x]").forEach(b=>b.onclick=()=>exportVid(b.dataset.x))}
+async function openReport(){
+ if(!last)return;$("#rm").hidden=false;$("#rst").textContent=t("rp_gen");$("#rfr").removeAttribute("src");$("#rdl").disabled=true;renderLinks();
+ try{RBLOB=await buildPDF();if(RURL)URL.revokeObjectURL(RURL);RURL=URL.createObjectURL(RBLOB);$("#rfr").src=RURL+"#toolbar=1&view=FitH";$("#rst").textContent="";$("#rdl").disabled=false}
+ catch(e){console.error(e);$("#rst").textContent=t("rp_err")+" ["+(e&&e.message?e.message:e)+"]"}}
+$("#rep").onclick=openReport;$("#rcl").onclick=()=>{$("#rm").hidden=true};
+$("#rdl").onclick=()=>{if(!RURL)return;const a=document.createElement("a");a.href=RURL;a.download="PasOptim-"+rid()+".pdf";a.click()};
+
 /* ---------- animacions per scroll (escenes fixes, entrades pels costats) ---------- */
 const RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),ease=v=>1-Math.pow(1-v,3),cl=v=>Math.max(0,Math.min(1,v));
 let tk=false;
