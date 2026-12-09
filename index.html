@@ -261,6 +261,8 @@ h1{font-size:clamp(2.2rem,4.8vw,4.1rem);line-height:1.06}h2{font-size:clamp(1.55
 .cnote{margin:0;padding:0 14px 10px;font-size:.68rem;color:var(--mut)}
 @media(max-width:560px){.cbtn .cl{display:none}.cbtn{padding:14px}.cpan{left:10px;bottom:76px;width:calc(100vw - 20px)}}
 @media(prefers-reduced-motion:reduce){.cpan,.cm{transition:none;animation:none}}
+.fm .chk{flex-direction:row;align-items:flex-start;gap:8px;color:var(--ink);font-size:.85rem}.fm .chk input{width:auto;margin-top:3px}
+.cctx{display:flex;gap:8px;align-items:center;padding:0 14px 8px;font-size:.72rem;color:var(--mut)}.cctx[hidden]{display:none}
 </style>
 </head>
 <body id="top">
@@ -416,7 +418,9 @@ h1{font-size:clamp(2.2rem,4.8vw,4.1rem);line-height:1.06}h2{font-size:clamp(1.55
   <label><span data-t="fm_mail"></span><input name="mail" type="email" required></label>
   <label><span data-t="fm_role"></span><select name="role"><option data-t="r5"></option><option data-t="r1"></option><option data-t="r2"></option><option data-t="r3"></option><option data-t="r4"></option></select></label>
   <label><span data-t="fm_msg"></span><textarea name="msg" rows="4"></textarea></label>
-  <button class="btn" type="submit" data-t="fm_send"></button><div id="cfm" class="src"></div>
+  <label class="chk"><input type="checkbox" name="ok" required><span data-t="fm_priv"></span></label>
+  <input name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <button class="btn" type="submit" data-t="fm_send"></button><div id="cfm" class="src" role="status"></div>
  </form>
 </div></section>
 
@@ -431,6 +435,7 @@ h1{font-size:clamp(2.2rem,4.8vw,4.1rem);line-height:1.06}h2{font-size:clamp(1.55
 <div class="chat" id="chat"><button class="cbtn" id="cbtn" type="button" aria-expanded="false" aria-controls="cpan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg><span class="cl" data-t="c_open"></span></button>
 <section class="cpan" id="cpan" role="dialog" aria-label="Chat"><header class="chd"><div><b data-t="c_title"></b><small data-t="c_sub"></small></div><button id="ccl" type="button">×</button></header>
 <div class="cmsg" id="cmsg" aria-live="polite"></div><div class="cchips" id="cchips"></div>
+<label class="cctx" id="cctxw" hidden><input type="checkbox" id="cctx"><span data-t="c_ctx"></span></label>
 <form class="cf2" id="cform"><input id="cin" autocomplete="off" data-ph="c_ph"><button class="btn sm" data-t="c_send"></button></form><p class="cnote" data-t="c_note"></p></section></div>
 <div class="rm" id="rm" hidden><div class="rbox"><div class="rbar"><b data-t="rp_t"></b><span id="rst"></span><button class="btn sm" id="rdl" disabled data-t="rp_dl"></button><button class="ghost2" id="rcl" style="margin:0" data-t="rp_close"></button></div>
 <div class="rbody"><iframe id="rfr" title="PDF"></iframe><div class="rlinks"><h4 data-t="rp_vids"></h4><div id="rlk" style="display:flex;gap:8px;flex-wrap:wrap"></div></div></div></div></div>
@@ -739,6 +744,14 @@ kf_contact:["Màxima separació dels turmells (contacte)","Máxima separación d
 kf_pelv:["Màxima inclinació de la pelvis","Máxima inclinación de la pelvis","Maximum pelvic tilt"],kf_val:["Màxim genoll cap endins","Máxima rodilla hacia dentro","Maximum knee collapse"],kf_heel:["Màxima inclinació del taló","Máxima inclinación del talón","Maximum heel tilt"]
 });
 
+Object.assign(D,{
+c_ctx:["Comparteix els meus resultats amb l'assistent","Comparte mis resultados con el asistente","Share my results with the assistant"],
+c_note_ai:["Assistent amb IA: les preguntes s'envien a un servei d'IA per respondre-les; els vídeos mai. No és un metge.","Asistente con IA: las preguntas se envían a un servicio de IA para responderlas; los vídeos nunca. No es un médico.","AI assistant: questions are sent to an AI service to answer them; videos never are. Not a doctor."],
+c_limit:["Has arribat al límit de preguntes d'aquesta sessió. Escriu-nos pel formulari de contacte.","Has llegado al límite de preguntas de esta sesión. Escríbenos por el formulario de contacto.","You have reached this session's question limit. Please write to us via the contact form."],
+fm_sending:["Enviant…","Enviando…","Sending…"],fm_ok:["Missatge enviat! Et respondrem aviat.","¡Mensaje enviado! Te responderemos pronto.","Message sent! We will reply soon."],
+fm_err:["No s'ha pogut enviar el missatge.","No se ha podido enviar el mensaje.","The message could not be sent."],fm_fb:["Obre el teu correu","Abre tu correo","Open your email app"],
+fm_priv:["Accepto que s'utilitzin el meu nom i correu només per respondre'm.","Acepto que se usen mi nombre y correo solo para responderme.","I agree my name and email are used only to reply to me."]
+});
 async function load(prec=0){
  const hosts=["https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14","https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision","https://unpkg.com/@mediapipe/tasks-vision@0.10.14"];
  const base="https://storage.googleapis.com/mediapipe-models/pose_landmarker/",models=(prec?["heavy","full","lite"]:["full","lite"]).map(n=>base+"pose_landmarker_"+n+"/float16/1/pose_landmarker_"+n+".task");
@@ -1155,9 +1168,17 @@ if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>es.fo
 
 /* ---------- formulari de contacte ---------- */
 const MAIL="janalexandre.cantarero@ies.car.edu";
-$("#cf").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
- if(!MAIL){$("#cfm").textContent=t("fm_nomail");return}
- location.href=`mailto:${MAIL}?subject=${encodeURIComponent("PasÒptim · "+f.get("role"))}&body=${encodeURIComponent(f.get("name")+" ("+f.get("mail")+")\n\n"+f.get("msg"))}`};
+$("#cf").onsubmit=async e=>{e.preventDefault();const form=e.target,f=new FormData(form),out=$("#cfm"),btn=form.querySelector("button[type=submit]");
+ if(f.get("_honey"))return;
+ if(btn)btn.disabled=true;out.textContent=t("fm_sending");
+ const subj="PasÒptim · "+f.get("role")+" · "+f.get("name"),mailto=`mailto:${MAIL}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(f.get("name")+" ("+f.get("mail")+")\n\n"+f.get("msg"))}`;
+ try{const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),20000);
+  const r=await fetch("https://formsubmit.co/ajax/"+MAIL,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},signal:ctrl.signal,body:JSON.stringify({name:f.get("name"),email:f.get("mail"),role:f.get("role"),message:f.get("msg"),_subject:subj,_replyto:f.get("mail"),_template:"table",_captcha:"false"})});
+  clearTimeout(to);const d=await r.json().catch(()=>({}));
+  if(!r.ok||String(d.success)==="false")throw new Error(d.message||("HTTP "+r.status));
+  out.textContent=t("fm_ok");form.reset()}
+ catch(err){console.error(err);out.innerHTML=esc(t("fm_err"))+` <a href="${mailto}">${esc(t("fm_fb"))}</a>`}
+ if(btn)btn.disabled=false};
 
 /* ---------- vídeos i botó d'analitzar ---------- */
 function chk(){
@@ -1420,14 +1441,33 @@ function chatContact(q){$("#cpan").classList.remove("open");$("#cbtn").setAttrib
  const ta=document.querySelector("#cf [name=msg]");if(ta&&q)ta.value=t("c_pre")+q;const p=$("#pilot");if(p&&p.scrollIntoView)p.scrollIntoView({behavior:"smooth"})}
 function chatAnswer(e,q){const btns=[];if(e&&e.go)btns.push([t("c_go"),()=>{const s=$(e.go);if(s&&s.scrollIntoView)s.scrollIntoView({behavior:"smooth"})}]);
  if(!e||e.ct)btns.push([t("c_ct"),()=>chatContact(q)]);
+ if(e){CH.push({role:"user",content:q},{role:"assistant",content:e.a[LI]});if(CH.length>12)CH.splice(0,CH.length-12)}
  chatAdd("b",esc(e?e.a[LI]:t("c_unk")),btns)}
-function chatAsk(text,id){text=String(text||"").trim();if(!text)return;chatAdd("u",esc(text));
- const typ=chatAdd("b",'<span class="dots3"><i></i><i></i><i></i></span>');
- setTimeout(()=>{typ.remove();const n=normT(text);
+/* IA: posa aquí l'adreça del teu Worker de Cloudflare (vegeu ia/LLEGEIX.txt). Si està buida, el xat només fa servir les respostes preparades. */
+const AI_URL="";
+const CH=[];let chatBusy=false,chatCount=0;
+const fmtAI=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
+function ctxSummary(){if(!last)return null;const {r,P}=last;
+ return {mode:P.ai?"running":"walking",score:Math.max(0,100-r.bad.reduce((n,b)=>n+b.sev*7,0)),
+  issues:r.bad.map(b=>({name:b.e.t[0],severity:b.sev,value:+b.v.toFixed(2)})),
+  measures:Object.fromEntries(Object.entries(r.V).filter(([k,v])=>isFinite(v)&&k!="narrow"&&k!="bwd").map(([k,v])=>[k,+v.toFixed(2)])),
+  pain_areas:P.mol,recent_injury:!!P.prev,pain_over_15_days:!!P.long}}
+async function aiAsk(text){CH.push({role:"user",content:text});
+ const ctrl=new AbortController(),to=setTimeout(()=>ctrl.abort(),25000);
+ try{const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:CH.slice(-10),lang:["ca","es","en"][LI],ctx:$("#cctx").checked?ctxSummary():null}),signal:ctrl.signal});
+  if(!r.ok)throw new Error("HTTP "+r.status);const d=await r.json();if(!d.reply)throw new Error("empty");
+  CH.push({role:"assistant",content:d.reply});if(CH.length>12)CH.splice(0,CH.length-12);return d.reply}
+ finally{clearTimeout(to)}}
+function chatAsk(text,id){text=String(text||"").trim();if(!text||chatBusy)return;if(++chatCount>25){chatAdd("b",esc(t("c_limit")));return}
+ chatAdd("u",esc(text));chatBusy=true;const typ=chatAdd("b",'<span class="dots3"><i></i><i></i><i></i></span>'),n=normT(text);
+ const done=fn=>{typ.remove();chatBusy=false;fn()};
+ const local=()=>{
   if(/^(hola|hello|hi|hey|bon dia|bona tarda|buenas|buenos dias)\b/.test(n)){chatAdd("b",esc(t("c_hi")));return}
   if(/\b(gracies|gracias|thanks|thank you|merci)\b/.test(n)){chatAdd("b",esc(t("c_thx")));return}
   if(/\b(adeu|adios|bye|hasta luego|fins aviat)\b/.test(n)){chatAdd("b",esc(t("c_bye")));return}
-  chatAnswer(id?KB.find(e=>e.id==id):matchKB(text),text)},id?380:560)}
+  chatAnswer(id?KB.find(e=>e.id==id):matchKB(text),text)};
+ if(AI_URL&&!id){aiAsk(text).then(reply=>done(()=>{const ct=/\[\[CONTACT\]\]/.test(reply);chatAdd("b",fmtAI(reply.replace(/\[\[CONTACT\]\]/g,"").trim()),ct?[[t("c_ct"),()=>chatContact(text)]]:[])})).catch(err=>{console.warn(err);setTimeout(()=>done(local),150)});return}
+ setTimeout(()=>done(local),id?380:560)}
 function renderChat(){
  $("#cchips").innerHTML=KB.filter(e=>e.c).map(e=>`<button type="button" data-id="${e.id}">${esc(e.q[LI])}</button>`).join("");
  $$("#cchips button").forEach(b=>b.onclick=()=>chatAsk(KB.find(e=>e.id==b.dataset.id).q[LI],b.dataset.id));
@@ -1438,6 +1478,7 @@ function chatToggle(open){const p=$("#cpan"),o=open??!p.classList.contains("open
 $("#cbtn").onclick=()=>chatToggle();$("#ccl").onclick=()=>chatToggle(false);
 $("#cform").onsubmit=e=>{e.preventDefault();const i=$("#cin");chatAsk(i.value);i.value=""};
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&$("#cpan").classList.contains("open"))chatToggle(false)});
+$("#cctxw").hidden=!AI_URL;{const cn=document.querySelector(".cnote");if(cn)cn.dataset.t=AI_URL?"c_note_ai":"c_note"}
 
 /* ---------- animacions per scroll (escenes fixes, entrades pels costats) ---------- */
 const RM=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches),ease=v=>1-Math.pow(1-v,3),cl=v=>Math.max(0,Math.min(1,v));
