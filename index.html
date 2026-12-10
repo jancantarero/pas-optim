@@ -1444,7 +1444,7 @@ function chatAnswer(e,q){const btns=[];if(e&&e.go)btns.push([t("c_go"),()=>{cons
  if(e){CH.push({role:"user",content:q},{role:"assistant",content:e.a[LI]});if(CH.length>12)CH.splice(0,CH.length-12)}
  chatAdd("b",esc(e?e.a[LI]:t("c_unk")),btns)}
 /* IA: posa aquí l'adreça del teu Worker de Cloudflare (vegeu ia/LLEGEIX.txt). Si està buida, el xat només fa servir les respostes preparades. */
-const AI_URL="";
+const AI_URL="xat-pasoptim.janalexandre-cantarero.workers.dev";
 const CH=[];let chatBusy=false,chatCount=0;
 const fmtAI=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\n/g,"<br>");
 function ctxSummary(){if(!last)return null;const {r,P}=last;
